@@ -1,0 +1,17 @@
+Commit: 127af5caf19e7d29c346f5ca8a9c7ef3004b664b
+Suíte SHA-256: 2cfb41bd5f2ea55067893aca14c4bb5da407b0caf672f94cec84af3d6622c818
+................................F........                                [100%]
+=================================== FAILURES ===================================
+___________ test_formato_personalizado_sem_total_tem_barra_em_branco ___________
+test_gerado.py:131: in test_formato_personalizado_sem_total_tem_barra_em_branco
+    assert (
+E   AssertionError: assert '[   ] 5/? 0%' == '[    ] 5/? 0%'
+E     - [    ] 5/? 0%
+E     ?     -
+E     + [   ] 5/? 0%
+----------- generated xml file: /private/tmp/tmpycw5keye/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_formato_personalizado_sem_total_tem_barra_em_branco
+1 failed, 40 passed in 0.13s
+
+Código de saída: 1

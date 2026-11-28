@@ -1,0 +1,34 @@
+Commit: d877c1dfb4739852105f7b967a8fceb869ac5042
+Suíte SHA-256: dfab4c222fc8b59ea89a0ae8f3579c711a2ef54b5d79c9c7af208cae7ee95303
+F..F.......F.....F...F....                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_tqdm_basic_iteration ___________________________
+test_gerado.py:41: in test_tqdm_basic_iteration
+    assert "100%" in output
+E   AssertionError: assert '100%' in '\r  0%| | 0/3 [00:00<?, ?it/s]\r                            \r'
+______________________________ test_tqdm_disable _______________________________
+test_gerado.py:58: in test_tqdm_disable
+    with tqdm(range(3), total=3, file=stream, disable=True) as t:
+E   AttributeError: __enter__
+_______________________ test_tqdm_desc_prefix_in_output ________________________
+test_gerado.py:144: in test_tqdm_desc_prefix_in_output
+    with tqdm(range(2), desc="Loading", file=stream, ncols=20) as t:
+E   AttributeError: __enter__
+__________________________ test_tqdm_ascii_uses_hash ___________________________
+test_gerado.py:200: in test_tqdm_ascii_uses_hash
+    assert "#" in out
+E   AssertionError: assert '#' in '\r  0%|  | 0/10 [00:00<?, ?it/s]\r 50%|5| 5/10 [00:00<00:00, 2330168.89it/s]'
+_______________________ test_tqdm_context_manager_closes _______________________
+test_gerado.py:238: in test_tqdm_context_manager_closes
+    with tqdm(total=1, file=stream, ncols=10, leave=True) as t:
+E   AttributeError: __enter__
+----------- generated xml file: /private/tmp/tmppq4hn_5y/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_tqdm_basic_iteration - AssertionError: assert '10...
+FAILED test_gerado.py::test_tqdm_disable - AttributeError: __enter__
+FAILED test_gerado.py::test_tqdm_desc_prefix_in_output - AttributeError: __en...
+FAILED test_gerado.py::test_tqdm_ascii_uses_hash - AssertionError: assert '#'...
+FAILED test_gerado.py::test_tqdm_context_manager_closes - AttributeError: __e...
+5 failed, 21 passed in 0.22s
+
+Código de saída: 1

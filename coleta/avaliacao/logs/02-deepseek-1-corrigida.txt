@@ -1,0 +1,38 @@
+Commit: 127af5caf19e7d29c346f5ca8a9c7ef3004b664b
+Suíte SHA-256: 46d03120a5b1fa6514d38ef8cde557a861aa82c244405590f6bf7e0037f06341
+....F....F.........F..................................F.                 [100%]
+=================================== FAILURES ===================================
+___________ TestFormatMeterBasics.test_no_total_shows_question_mark ____________
+test_gerado.py:41: in test_no_total_shows_question_mark
+    assert "5/?" in out
+E   AssertionError: assert '5/?' in '5it [00:01,  5.00it/s]'
+______________ TestFormatMeterBasics.test_n_ge_total_resets_total ______________
+test_gerado.py:65: in test_n_ge_total_resets_total
+    assert "11/?" in out
+E   AssertionError: assert '11/?' in '11it [00:01, 11.00it/s]'
+_________________ TestFormatMeterNcols.test_ncols_zero_no_bar __________________
+test_gerado.py:125: in test_ncols_zero_no_bar
+    assert "|" in out
+E   AssertionError: assert '|' in ' 50% 5/10 [00:01<00:01,  5.00it/s]'
+________________________ TestFormatInterval.test_hours _________________________
+test_gerado.py:310: in test_hours
+    assert tqdm.format_interval(3665) == "01:01:05"
+E   AssertionError: assert '1:01:05' == '01:01:05'
+E     - 01:01:05
+E     ? -
+E     + 1:01:05
+=============================== warnings summary ===============================
+test_gerado.py::TestFormatMeterBasics::test_float_imprecision_allowed
+  /private/tmp/tmpcipy5jxs/tqdm/std.py:480: TqdmWarning: clamping frac to range [0, 1]
+    full_bar = Bar(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /private/tmp/tmpcipy5jxs/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::TestFormatMeterBasics::test_no_total_shows_question_mark
+FAILED test_gerado.py::TestFormatMeterBasics::test_n_ge_total_resets_total - ...
+FAILED test_gerado.py::TestFormatMeterNcols::test_ncols_zero_no_bar - Asserti...
+FAILED test_gerado.py::TestFormatInterval::test_hours - AssertionError: asser...
+4 failed, 52 passed, 1 warning in 0.15s
+
+Código de saída: 1

@@ -1,0 +1,40 @@
+Commit do código: c2599e3cd6087429f48bae34347ec5d2473c8392
+Commit do teste: 73962a47026dd980ac0758820efc9c41cbf938e0
+Testes: ['tqdm/tests/tests_tqdm.py::test_bool']
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_bool ___________________________________
+tqdm/tests/tests_tqdm.py:1742: in test_bool
+    internal(our_file, False)
+tqdm/tests/tests_tqdm.py:1730: in internal
+    assert get_bool_for_tqdm((x for x in []))
+tqdm/tests/tests_tqdm.py:1724: in get_bool_for_tqdm
+    return bool(t)
+E   TypeError: 'NoneType' object cannot be interpreted as an integer
+=============================== warnings summary ===============================
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142: DeprecationWarning: invalid escape sequence \.
+    """nose configuration.
+
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    from imp import find_module, load_module, acquire_lock, release_lock
+
+tqdm/tests/tests_tqdm.py::test_bool
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/_pytest/nose.py:24: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tqdm/tests/tests_tqdm.py::test_bool is using nose method: `pretest` (setup)
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    call_optional(func.obj, "setup", func.nodeid)
+
+tqdm/tests/tests_tqdm.py::test_bool
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/_pytest/nose.py:25: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tqdm/tests/tests_tqdm.py::test_bool is using nose method: `posttest` (teardown)
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    func.addfinalizer(lambda: call_optional(func.obj, "teardown", func.nodeid))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tqdm/tests/tests_tqdm.py::test_bool - TypeError: 'NoneType' object can...
+1 failed, 4 warnings in 0.72s
+
+Código de saída: 1

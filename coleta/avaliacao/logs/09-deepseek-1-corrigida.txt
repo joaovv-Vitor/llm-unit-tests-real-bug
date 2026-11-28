@@ -1,0 +1,20 @@
+Commit: d877c1dfb4739852105f7b967a8fceb869ac5042
+Suíte SHA-256: c964a578b6299ac7bab120df3088e1e6d6b89a63dab58fcbea74bd1e46385d3a
+
+==================================== ERRORS ====================================
+_______________________ ERROR collecting test_gerado.py ________________________
+ImportError while importing test module '/private/tmp/tmp4ogrlb70/test_gerado.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test_gerado.py:18: in <module>
+    from tqdm import format_sizeof
+E   ImportError: cannot import name 'format_sizeof' from 'tqdm' (/private/tmp/tmp4ogrlb70/tqdm/__init__.py)
+----------- generated xml file: /private/tmp/tmp4ogrlb70/pytest.xml ------------
+=========================== short test summary info ============================
+ERROR test_gerado.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.19s
+
+Código de saída: 2

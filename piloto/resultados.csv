@@ -1,0 +1,5 @@
+caso,fornecedor,modelo_solicitado,modelo_retornado,exit_defeituosa,exit_corrigida,classificacao,evidencia
+01,openai,gpt-6.2-sol,,0,1,invalida_na_corrigida,"O teste exige que start seja repassado ao construtor, como na versão defeituosa."
+01,deepseek,deepseek-flash,deepseek-flash,,,saida_sem_suite,Resposta em streaming encerrada no limite. 8192 tokens de raciocínio e nenhum código.
+04,openai,gpt-6.2-sol,,0,0,sem_deteccao,17 testes passam nas duas versões. As chamadas com total desconhecido e escala numérica maior que um são distintas.
+04,deepseek,deepseek-flash,deepseek-flash,,,saida_sem_suite,Resposta encerrada no limite. 8192 tokens de raciocínio e nenhum código.

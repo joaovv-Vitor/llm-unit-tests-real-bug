@@ -1,0 +1,38 @@
+{
+  "inicio_utc": "2026-11-28T13:08:40.209109+00:00",
+  "caso": "03",
+  "tentativa": 1,
+  "prompt_sha256": "8b046afef2a320fb1dec1d1841b471853febfd6c6d30e74d8760e20e78e78532",
+  "modelo_solicitado": "deepseek-flash",
+  "modo_raciocinio": "disabled",
+  "limite_saida": 8192,
+  "resposta": {
+    "id": "62cf6945-6c35-45e9-9de8-129d91cfa0de",
+    "object": "chat.completion",
+    "created": 1795871321,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport io\nimport pytest\nfrom tqdm import tqdm\n\n\ndef _make_file():\n    return io.StringIO()\n\n\nclass TestTqdmIterable:\n    def test_total_from_len(self):\n        buf = _make_file()\n        items = [1, 2, 3, 4, 5]\n        pbar = tqdm(items, file=buf)\n        assert pbar.total == len(items)\n        pbar.close()\n\n    def test_total_explicit(self):\n        buf = _make_file()\n        pbar = tqdm(total=100, file=buf)\n        assert pbar.total == 100\n        pbar.close()\n\n    def test_total_inf_becomes_none(self):\n        buf = _make_file()\n        pbar = tqdm(total=float(\"inf\"), file=buf)\n        assert pbar.total is None\n        pbar.close()\n\n    def test_iteration_consumes_all(self):\n        buf = _make_file()\n        items = list(range(10))\n        result = list(tqdm(items, file=buf))\n        assert result == items\n\n    def test_n_after_iteration(self):\n        buf = _make_file()\n        items = list(range(7))\n        pbar = tqdm(items, file=buf)\n        for _ in pbar:\n            pass\n        assert pbar.n == len(items)\n        pbar.close()\n\n\nclass TestTqdmLen:\n    def test_len_uses_iterable_len(self):\n        buf = _make_file()\n        items = [1, 2, 3]\n        pbar = tqdm(items, file=buf)\n        assert len(pbar) == 3\n        pbar.close()\n\n    def test_len_iterable_none_uses_total(self):\n        buf = _make_file()\n        pbar = tqdm(total=42, file=buf)\n        assert len(pbar) == 42\n        pbar.close()\n\n\nclass TestTqdmManualUpdate:\n    def test_update_increments_n(self):\n        buf = _make_file()\n        pbar = tqdm(total=10, file=buf)\n        pbar.update(3)\n        assert pbar.n == 3\n        pbar.update(4)\n        assert pbar.n == 7\n        pbar.close()\n\n    def test_initial_sets_n(self):\n        buf = _make_file()\n        pbar = tqdm(total=10, initial=5, file=buf)\n        assert pbar.n == 5\n        assert pbar.last_print_n == 5\n        pbar.close()\n\n\nclass TestTqdmDisabled:\n    def test_disable_skips_display(self):\n        buf = _make_file()\n        pbar = tqdm(range(5), disable=True, file=buf)\n        for _ in pbar:\n            pass\n        assert buf.getvalue() == \"\"\n\n    def test_disable_preserves_attributes(self):\n        buf = _make_file()\n        pbar = tqdm(range(5), disable=True, file=buf)\n        assert pbar.disable is True\n        assert pbar.total == 5\n        assert pbar.n == 0\n\n\nclass TestTqdmAttributes:\n    def test_desc_default(self):\n        buf = _make_file()\n        pbar = tqdm(total=1, file=buf)\n        assert pbar.desc == \"\"\n        pbar.close()\n\n    def test_desc_explicit(self):\n        buf = _make_file()\n        pbar = tqdm(total=1, desc=\"hello\", file=buf)\n        assert pbar.desc == \"hello\"\n        pbar.close()\n\n    def test_unit_default(self):\n        buf = _make_file()\n        pbar = tqdm(total=1, file=buf)\n        assert pbar.unit == \"it\"\n        pbar.close()\n\n    def test_leave_default(self):\n        buf = _make_file()\n        pbar = tqdm(total=1, file=buf)\n        assert pbar.leave is True\n        pbar.close()\n\n\nclass TestTqdmErrors:\n    def test_unknown_kwarg_raises(self):\n        buf = _make_file()\n        with pytest.raises(Exception):\n            tqdm(total=1, file=buf, bogus_kwarg=123)\n\n\nclass TestTqdmPostfix:\n    def test_postfix_dict(self):\n        buf = _make_file()\n        pbar = tqdm(total=1, postfix={\"loss\": 0.5}, file=buf)\n        assert pbar.postfix is not None\n        pbar.close()\n\n    def test_set_postfix(self):\n        buf = _make_file()\n        pbar = tqdm(total=1, file=buf)\n        pbar.set_postfix(foo=\"bar\")\n        assert pbar.postfix is not None\n        pbar.close()\n\n\nclass TestTqdmContextManager:\n    def test_context_manager_iterates(self):\n        buf = _make_file()\n        result = []\n        with tqdm(total=3, file=buf) as pbar:\n            for _ in range(3):\n                result.append(1)\n                pbar.update(1)\n        assert len(result) == 3\n        assert pbar.n == 3\n```"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2577,
+      "completion_tokens": 1122,
+      "total_tokens": 3699,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2577
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "extracao": "extraida"
+}

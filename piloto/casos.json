@@ -1,0 +1,18 @@
+{
+  "01": {
+    "benchmark": "tqdm-1",
+    "defeituosa": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+    "corrigida": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+    "arquivo": "tqdm/contrib/__init__.py",
+    "funcao": "tenumerate",
+    "interface": "from tqdm.contrib import tenumerate"
+  },
+  "04": {
+    "benchmark": "tqdm-4",
+    "defeituosa": "03b347646492131d889871939b40457d29147216",
+    "corrigida": "964dee631d0ed30e2f799b42fc58ba5e73795a08",
+    "arquivo": "tqdm/_tqdm.py",
+    "funcao": "format_meter",
+    "interface": "from tqdm import tqdm\n# Chame tqdm.format_meter diretamente."
+  }
+}

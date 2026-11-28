@@ -1,0 +1,44 @@
+Commit: 127af5caf19e7d29c346f5ca8a9c7ef3004b664b
+Suíte SHA-256: 1d438b8f14c2c625f23b6fb6830c903e3e553c836f8ac2604a8791cfd7eed4fa
+..............F...FF.............F.....F...                              [100%]
+=================================== FAILURES ===================================
+______________ TestFormatMeterWithTotal.test_prefix_colon_already ______________
+test_gerado.py:92: in test_prefix_colon_already
+    assert 'Epoch: 10%' in result
+E   AssertionError: assert 'Epoch: 10%' in 'Epoch:  10%|███▌                               | 10/100 [00:01<00:09, 10.00it/s]'
+_______________ TestFormatMeterWithTotal.test_postfix_non_string _______________
+test_gerado.py:113: in test_postfix_non_string
+    assert '}' in result  # aparece como string dentro do r_bar
+E   AssertionError: assert '}' in ' 10%|████                                    | 10/100 [00:01<00:09, 10.00it/s42]'
+_______________ TestFormatMeterWithTotal.test_ncols_zero_no_bar ________________
+test_gerado.py:120: in test_ncols_zero_no_bar
+    assert result.startswith('50%')
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x1067b1a50>('50%')
+E    +    where <built-in method startswith of str object at 0x1067b1a50> = ' 50% 50/100 [00:01<00:01, 50.00it/s]'.startswith
+_____________ TestRateAndRemaining.test_no_remaining_without_total _____________
+test_gerado.py:226: in test_no_remaining_without_total
+    assert '?' in result
+E   AssertionError: assert '?' in '50it [00:05, 10.00it/s]'
+___________________ TestNcols.test_ncols_zero_returns_stats ____________________
+test_gerado.py:276: in test_ncols_zero_returns_stats
+    assert result.startswith('50%')
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x1067c2750>('50%')
+E    +    where <built-in method startswith of str object at 0x1067c2750> = ' 50% 50/100 [00:01<00:01, 50.00it/s]'.startswith
+=============================== warnings summary ===============================
+test_gerado.py::TestFormatMeterWithTotal::test_n_just_below_tolerance
+  /private/tmp/tmprzk602od/tqdm/std.py:480: TqdmWarning: clamping frac to range [0, 1]
+    full_bar = Bar(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /private/tmp/tmprzk602od/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::TestFormatMeterWithTotal::test_prefix_colon_already - ...
+FAILED test_gerado.py::TestFormatMeterWithTotal::test_postfix_non_string - As...
+FAILED test_gerado.py::TestFormatMeterWithTotal::test_ncols_zero_no_bar - Ass...
+FAILED test_gerado.py::TestRateAndRemaining::test_no_remaining_without_total
+FAILED test_gerado.py::TestNcols::test_ncols_zero_returns_stats - AssertionEr...
+5 failed, 38 passed, 1 warning in 0.15s
+
+Código de saída: 1

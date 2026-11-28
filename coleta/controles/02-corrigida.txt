@@ -1,0 +1,17 @@
+Commit do código: 127af5caf19e7d29c346f5ca8a9c7ef3004b664b
+Commit do teste: 127af5caf19e7d29c346f5ca8a9c7ef3004b664b
+Testes: ['tqdm/tests/tests_tqdm.py::test_format_meter']
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142: DeprecationWarning: invalid escape sequence \.
+    """nose configuration.
+
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    from imp import find_module, load_module, acquire_lock, release_lock
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 2 warnings in 0.74s
+
+Código de saída: 0

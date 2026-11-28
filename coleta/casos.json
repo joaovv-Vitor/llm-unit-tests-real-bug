@@ -1,0 +1,140 @@
+{
+  "02": {
+    "defeituosa": "bef86db56654d271838b145ad77f7040a73a7b4d",
+    "corrigida": "127af5caf19e7d29c346f5ca8a9c7ef3004b664b",
+    "referencias": [
+      "tqdm/tests/tests_tqdm.py::test_format_meter"
+    ],
+    "controles": {
+      "defeituosa": 1,
+      "corrigida": 0
+    },
+    "fontes": [
+      [
+        "tqdm/std.py",
+        [
+          "tqdm.format_meter"
+        ]
+      ],
+      [
+        "tqdm/utils.py",
+        [
+          "disp_trim"
+        ]
+      ]
+    ],
+    "prompt_sha256": "17dde20431507cd8da535c2c80a83f1bdc373c4ab8fcff5e8d4770c0cf22abad"
+  },
+  "03": {
+    "defeituosa": "c2599e3cd6087429f48bae34347ec5d2473c8392",
+    "corrigida": "73962a47026dd980ac0758820efc9c41cbf938e0",
+    "referencias": [
+      "tqdm/tests/tests_tqdm.py::test_bool"
+    ],
+    "controles": {
+      "defeituosa": 1,
+      "corrigida": 0
+    },
+    "fontes": [
+      [
+        "tqdm/_tqdm.py",
+        [
+          "tqdm.__init__",
+          "tqdm.__len__"
+        ]
+      ]
+    ],
+    "prompt_sha256": "8b046afef2a320fb1dec1d1841b471853febfd6c6d30e74d8760e20e78e78532"
+  },
+  "05": {
+    "defeituosa": "19b08ab34fdbfa0275bc5cb2430436c724c7e759",
+    "corrigida": "4f340697af69b71850aad496387c9c5aa1904136",
+    "referencias": [
+      "tqdm/tests/tests_tqdm.py::test_bool"
+    ],
+    "controles": {
+      "defeituosa": 1,
+      "corrigida": 0
+    },
+    "fontes": [
+      [
+        "tqdm/_tqdm.py",
+        [
+          "tqdm.__init__",
+          "tqdm.__len__"
+        ]
+      ]
+    ],
+    "prompt_sha256": "a4e4f88c0c426919c76317d8546d0fe6f419a24ea216e6938750f1f321329dff"
+  },
+  "07": {
+    "defeituosa": "caefe02fd6f3165e5634460ab20caf4c60400120",
+    "corrigida": "4efd35246c924236f34d8130b1055a3c3ba78605",
+    "referencias": [
+      "tqdm/tests/tests_main.py::test_main"
+    ],
+    "controles": {
+      "defeituosa": 1,
+      "corrigida": 0
+    },
+    "fontes": [
+      [
+        "tqdm/_main.py",
+        [
+          "RE_OPTS",
+          "RE_SHLEX",
+          "UNSUPPORTED_OPTS",
+          "cast",
+          "posix_pipe",
+          "main"
+        ]
+      ]
+    ],
+    "prompt_sha256": "2e5b866b73f61cca277ade4ca7f0ff1907d5e4065dcedc29d3bfaa3c8b732564"
+  },
+  "08": {
+    "defeituosa": "08b8ad1ff3bd003ef8309faaa0cc108ffa40317d",
+    "corrigida": "cae9d139c6df5614be3bf6e25ccbd600ee3286dc",
+    "referencias": [
+      "tqdm/tests/tests_tqdm.py::test_format_meter"
+    ],
+    "controles": {
+      "defeituosa": 1,
+      "corrigida": 0
+    },
+    "fontes": [
+      [
+        "tqdm/_tqdm.py",
+        [
+          "tqdm.format_meter"
+        ]
+      ]
+    ],
+    "prompt_sha256": "79f89a0324b7945da3b32a02accdd526654d43c753a4a6de04d7fa355440a091"
+  },
+  "09": {
+    "defeituosa": "9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c",
+    "corrigida": "d877c1dfb4739852105f7b967a8fceb869ac5042",
+    "referencias": [
+      "tqdm/tests/tests_tqdm.py::test_si_format",
+      "tqdm/tests/tests_tqdm.py::test_update"
+    ],
+    "controles": {
+      "defeituosa": 1,
+      "corrigida": 0
+    },
+    "fontes": [
+      [
+        "tqdm/_tqdm.py",
+        [
+          "format_sizeof",
+          "format_meter",
+          "tqdm.__init__",
+          "tqdm.__len__",
+          "tqdm.update"
+        ]
+      ]
+    ],
+    "prompt_sha256": "9b621db54e04edca964295c2e2e47594ac5eeeb2fa58441d7ab17bddfb93b9f1"
+  }
+}

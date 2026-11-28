@@ -1,0 +1,28 @@
+Commit: 73962a47026dd980ac0758820efc9c41cbf938e0
+Suíte SHA-256: 52e1b0aa395704b6f8ff20c05c01edaada15b5ec116c0b1609bbfc0f7f4b5980
+........F......F.......F                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_disable_none_with_tty_like_file _____________________
+test_gerado.py:75: in test_disable_none_with_tty_like_file
+    assert bar.disable is False
+E   assert None is False
+E    +  where None =   0%|          | 0/3 [00:00<?, ?it/s].disable
+__________________________ test_postfix_dict_applied ___________________________
+test_gerado.py:125: in test_postfix_dict_applied
+    assert isinstance(bar.postfix, dict)
+E   AssertionError: assert False
+E    +  where False = isinstance('loss=0.5', dict)
+E    +    where 'loss=0.5' =   0%|          | 0/5 [00:00<?, ?it/s, loss=0.5].postfix
+_______________________ test_returns_self_when_iterated ________________________
+test_gerado.py:183: in test_returns_self_when_iterated
+    assert iter(bar) is bar
+E   assert <generator object tqdm.__iter__ at 0x10a87b200> is   0%|          | 0/3 [00:00<?, ?it/s]
+E    +  where <generator object tqdm.__iter__ at 0x10a87b200> = iter(  0%|          | 0/3 [00:00<?, ?it/s])
+----------- generated xml file: /private/tmp/tmpllch5d0m/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_disable_none_with_tty_like_file - assert None is ...
+FAILED test_gerado.py::test_postfix_dict_applied - AssertionError: assert False
+FAILED test_gerado.py::test_returns_self_when_iterated - assert <generator ob...
+3 failed, 21 passed in 0.17s
+
+Código de saída: 1

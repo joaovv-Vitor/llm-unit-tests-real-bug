@@ -1,0 +1,19 @@
+Commit: c0dcf39b046d1b4ff6de14ac99ad9a1b10487512
+Suíte SHA-256: 76bb701f990a2728da2563d1d1fd4d07d60031f5519e5de80ec16507a7578be1
+....Fsss                                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_wraps_regular_iterable_before_enumerating ________________
+test_gerado.py:44: in test_wraps_regular_iterable_before_enumerating
+    wrapper.assert_called_once_with(items, 7, desc="items", disable=True)
+/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py:919: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py:907: in assert_called_with
+    raise AssertionError(_error_message()) from cause
+E   AssertionError: expected call not found.
+E   Expected: mock(['original'], 7, desc='items', disable=True)
+E   Actual: mock(['original'], desc='items', disable=True)
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_wraps_regular_iterable_before_enumerating - Asser...
+1 failed, 4 passed, 3 skipped in 0.15s
+
+Código de saída: 1

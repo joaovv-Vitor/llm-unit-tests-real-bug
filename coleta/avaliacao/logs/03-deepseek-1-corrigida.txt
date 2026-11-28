@@ -1,0 +1,7 @@
+Commit: 73962a47026dd980ac0758820efc9c41cbf938e0
+Suíte SHA-256: d8243cad6862ce6d20ecc633af26176cffe1dfaadca535c751fd426b011e6b19
+...................                                                      [100%]
+----------- generated xml file: /private/tmp/tmpfewretzo/pytest.xml ------------
+19 passed in 0.15s
+
+Código de saída: 0

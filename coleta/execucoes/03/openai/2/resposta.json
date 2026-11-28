@@ -1,0 +1,43 @@
+{
+  "inicio_utc": "2026-11-28T13:08:40.498942+00:00",
+  "caso": "03",
+  "tentativa": 2,
+  "prompt_sha256": "8b046afef2a320fb1dec1d1841b471853febfd6c6d30e74d8760e20e78e78532",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "modo_raciocinio": "low",
+  "limite_saida": null,
+  "resposta": {
+    "texto": "```python\nfrom io import StringIO\n\nimport pytest\nfrom tqdm import tqdm\n\n\nclass ShapedIterable:\n    shape = (7, 2)\n\n    def __iter__(self):\n        return iter((\"a\", \"b\", \"c\"))\n\n    def __len__(self):\n        return 3\n\n\n@pytest.mark.parametrize(\"disable\", [False, True])\n@pytest.mark.parametrize(\"total\", [None, 10, float(\"inf\")])\ndef test_len_uses_sized_iterable_even_with_explicit_total(disable, total):\n    with tqdm(range(4), total=total, disable=disable, file=StringIO()) as progress:\n        assert len(progress) == 4\n\n\ndef test_len_prefers_first_shape_dimension_to_iterable_length():\n    with tqdm(ShapedIterable(), total=12, file=StringIO()) as progress:\n        assert len(progress) == 7\n\n\n@pytest.mark.parametrize(\"disable\", [False, True])\ndef test_len_uses_explicit_total_for_unsized_iterable(disable):\n    source = (item for item in (\"a\", \"b\", \"c\"))\n    with tqdm(source, total=8, disable=disable, file=StringIO()) as progress:\n        assert len(progress) == 8\n        assert tuple(progress) == (\"a\", \"b\", \"c\")\n\n\n@pytest.mark.parametrize(\"total\", [None, float(\"inf\")])\n@pytest.mark.parametrize(\"manual\", [False, True])\ndef test_len_raises_type_error_when_length_is_unknown(total, manual):\n    source = None if manual else iter(range(3))\n    with tqdm(source, total=total, file=StringIO()) as progress:\n        with pytest.raises(TypeError):\n            len(progress)\n\n\n@pytest.mark.parametrize(\"total\", [0, 5])\ndef test_len_returns_manual_total(total):\n    with tqdm(total=total, file=StringIO()) as progress:\n        assert len(progress) == total\n\n\ndef test_len_keeps_original_length_after_iterator_advances():\n    with tqdm(range(3), file=StringIO()) as progress:\n        iterator = iter(progress)\n        assert next(iterator) == 0\n        assert len(progress) == 3\n        assert tuple(iterator) == (1, 2)\n\n\ndef test_iteration_preserves_item_identity_order_and_duplicates():\n    first = object()\n    second = object()\n    with tqdm([first, second, first], file=StringIO()) as progress:\n        iterator = iter(progress)\n        assert next(iterator) is first\n        assert next(iterator) is second\n        assert next(iterator) is first\n        with pytest.raises(StopIteration):\n            next(iterator)\n\n\n@pytest.mark.parametrize(\"disable\", [True, None])\ndef test_disabled_bar_yields_values_without_writing_to_non_tty(disable):\n    output = StringIO()\n    with tqdm(range(3), disable=disable, file=output) as progress:\n        assert tuple(progress) == (0, 1, 2)\n\n    assert output.getvalue() == \"\"\n\n\ndef test_custom_format_displays_initial_count_and_inferred_total():\n    output = StringIO()\n    with tqdm(\n        range(5),\n        desc=\"Import\",\n        initial=2,\n        unit=\"rows\",\n        bar_format=\"{desc}|{n}/{total}|{unit}\",\n        file=output,\n        disable=False,\n    ) as progress:\n        assert len(progress) == 5\n        assert \"Import|2/5|rows\" in output.getvalue()\n```",
+    "eventos": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a22245-ac11-77f0-ad50-8ad99522d9a7"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "```python\nfrom io import StringIO\n\nimport pytest\nfrom tqdm import tqdm\n\n\nclass ShapedIterable:\n    shape = (7, 2)\n\n    def __iter__(self):\n        return iter((\"a\", \"b\", \"c\"))\n\n    def __len__(self):\n        return 3\n\n\n@pytest.mark.parametrize(\"disable\", [False, True])\n@pytest.mark.parametrize(\"total\", [None, 10, float(\"inf\")])\ndef test_len_uses_sized_iterable_even_with_explicit_total(disable, total):\n    with tqdm(range(4), total=total, disable=disable, file=StringIO()) as progress:\n        assert len(progress) == 4\n\n\ndef test_len_prefers_first_shape_dimension_to_iterable_length():\n    with tqdm(ShapedIterable(), total=12, file=StringIO()) as progress:\n        assert len(progress) == 7\n\n\n@pytest.mark.parametrize(\"disable\", [False, True])\ndef test_len_uses_explicit_total_for_unsized_iterable(disable):\n    source = (item for item in (\"a\", \"b\", \"c\"))\n    with tqdm(source, total=8, disable=disable, file=StringIO()) as progress:\n        assert len(progress) == 8\n        assert tuple(progress) == (\"a\", \"b\", \"c\")\n\n\n@pytest.mark.parametrize(\"total\", [None, float(\"inf\")])\n@pytest.mark.parametrize(\"manual\", [False, True])\ndef test_len_raises_type_error_when_length_is_unknown(total, manual):\n    source = None if manual else iter(range(3))\n    with tqdm(source, total=total, file=StringIO()) as progress:\n        with pytest.raises(TypeError):\n            len(progress)\n\n\n@pytest.mark.parametrize(\"total\", [0, 5])\ndef test_len_returns_manual_total(total):\n    with tqdm(total=total, file=StringIO()) as progress:\n        assert len(progress) == total\n\n\ndef test_len_keeps_original_length_after_iterator_advances():\n    with tqdm(range(3), file=StringIO()) as progress:\n        iterator = iter(progress)\n        assert next(iterator) == 0\n        assert len(progress) == 3\n        assert tuple(iterator) == (1, 2)\n\n\ndef test_iteration_preserves_item_identity_order_and_duplicates():\n    first = object()\n    second = object()\n    with tqdm([first, second, first], file=StringIO()) as progress:\n        iterator = iter(progress)\n        assert next(iterator) is first\n        assert next(iterator) is second\n        assert next(iterator) is first\n        with pytest.raises(StopIteration):\n            next(iterator)\n\n\n@pytest.mark.parametrize(\"disable\", [True, None])\ndef test_disabled_bar_yields_values_without_writing_to_non_tty(disable):\n    output = StringIO()\n    with tqdm(range(3), disable=disable, file=output) as progress:\n        assert tuple(progress) == (0, 1, 2)\n\n    assert output.getvalue() == \"\"\n\n\ndef test_custom_format_displays_initial_count_and_inferred_total():\n    output = StringIO()\n    with tqdm(\n        range(5),\n        desc=\"Import\",\n        initial=2,\n        unit=\"rows\",\n        bar_format=\"{desc}|{n}/{total}|{unit}\",\n        file=output,\n        disable=False,\n    ) as progress:\n        assert len(progress) == 5\n        assert \"Import|2/5|rows\" in output.getvalue()\n```"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 14881,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 798,
+          "reasoning_output_tokens": 80
+        }
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "versao_codex": "codex-cli 0.172.0"
+  },
+  "extracao": "extraida"
+}

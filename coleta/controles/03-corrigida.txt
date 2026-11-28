@@ -1,0 +1,29 @@
+Commit do código: 73962a47026dd980ac0758820efc9c41cbf938e0
+Commit do teste: 73962a47026dd980ac0758820efc9c41cbf938e0
+Testes: ['tqdm/tests/tests_tqdm.py::test_bool']
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142: DeprecationWarning: invalid escape sequence \.
+    """nose configuration.
+
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    from imp import find_module, load_module, acquire_lock, release_lock
+
+tqdm/tests/tests_tqdm.py::test_bool
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/_pytest/nose.py:24: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tqdm/tests/tests_tqdm.py::test_bool is using nose method: `pretest` (setup)
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    call_optional(func.obj, "setup", func.nodeid)
+
+tqdm/tests/tests_tqdm.py::test_bool
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/_pytest/nose.py:25: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tqdm/tests/tests_tqdm.py::test_bool is using nose method: `posttest` (teardown)
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    func.addfinalizer(lambda: call_optional(func.obj, "teardown", func.nodeid))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 4 warnings in 0.53s
+
+Código de saída: 0

@@ -1,0 +1,54 @@
+Commit: 08b8ad1ff3bd003ef8309faaa0cc108ffa40317d
+Suíte SHA-256: 83e5aee70635d513ba6ed8a70a984dc97e2bb3c51175cfd1f6ffc007b41b7018
+.....................F...F......F.FF.F....                               [100%]
+=================================== FAILURES ===================================
+____________________ TestRateAndElapsed.test_rate_override _____________________
+test_gerado.py:156: in test_rate_override
+    assert '0:01:30' in out
+E   AssertionError: assert '0:01:30' in ' 10%|█         | 10/100 [00:02<01:30,  1.00it/s]'
+_______________________ TestUnitScale.test_unit_scale_n ________________________
+test_gerado.py:181: in test_unit_scale_n
+    assert '10.00K' in out
+E   AssertionError: assert '10.00K' in ' 15%|█▌        | 1.50K/10.0K [00:10<00:56, 150it/s]'
+______________________ TestRemaining.test_remaining_known ______________________
+test_gerado.py:233: in test_remaining_known
+    assert '0:00:10' in out
+E   AssertionError: assert '0:00:10' in ' 50%|█████     | 50/100 [00:10<00:10,  5.00it/s]'
+_____________________ TestFormatInterval.test_seconds_only _____________________
+test_gerado.py:244: in test_seconds_only
+    assert tqdm.format_interval(45) == '0:00:45'
+E   AssertionError: assert '00:45' == '0:00:45'
+E     - 0:00:45
+E     ? --
+E     + 00:45
+_______________________ TestFormatInterval.test_minutes ________________________
+test_gerado.py:247: in test_minutes
+    assert tqdm.format_interval(125) == '0:02:05'
+E   AssertionError: assert '02:05' == '0:02:05'
+E     - 0:02:05
+E     ? --
+E     + 02:05
+________________________ TestFormatInterval.test_float _________________________
+test_gerado.py:253: in test_float
+    assert tqdm.format_interval(1.5) == '0:00:01'
+E   AssertionError: assert '00:01' == '0:00:01'
+E     - 0:00:01
+E     ? --
+E     + 00:01
+=============================== warnings summary ===============================
+tqdm/_main.py:59
+  /private/tmp/tmpjw4nnl6u/tqdm/_main.py:59: DeprecationWarning: invalid escape sequence \s
+    argv = re.split('\s*(--\S+)[=\s]*', ' '.join(sys.argv[1:]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /private/tmp/tmpjw4nnl6u/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::TestRateAndElapsed::test_rate_override - AssertionErro...
+FAILED test_gerado.py::TestUnitScale::test_unit_scale_n - AssertionError: ass...
+FAILED test_gerado.py::TestRemaining::test_remaining_known - AssertionError: ...
+FAILED test_gerado.py::TestFormatInterval::test_seconds_only - AssertionError...
+FAILED test_gerado.py::TestFormatInterval::test_minutes - AssertionError: ass...
+FAILED test_gerado.py::TestFormatInterval::test_float - AssertionError: asser...
+6 failed, 36 passed, 1 warning in 0.52s
+
+Código de saída: 1

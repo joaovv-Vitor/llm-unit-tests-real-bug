@@ -1,0 +1,5 @@
+Commit do código: 6dad2e89019317e875c46d5a3a82a811ad6de2f9
+Commit do teste: 6dad2e89019317e875c46d5a3a82a811ad6de2f9
+Testes: ['tqdm/tests/tests_synchronisation.py::test_imap']
+
+Código de saída: timeout

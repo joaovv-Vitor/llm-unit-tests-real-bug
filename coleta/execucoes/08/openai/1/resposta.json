@@ -1,0 +1,43 @@
+{
+  "inicio_utc": "2026-11-28T13:09:25.176287+00:00",
+  "caso": "08",
+  "tentativa": 1,
+  "prompt_sha256": "79f89a0324b7945da3b32a02accdd526654d43c753a4a6de04d7fa355440a091",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "modo_raciocinio": "low",
+  "limite_saida": null,
+  "resposta": {
+    "texto": "```python\nimport pytest\nfrom tqdm import tqdm\n\n\n@pytest.mark.parametrize(\n    \"ascii_mode, filled_bar\",\n    [\n        pytest.param(True, \"##5\" + \" \" * 7, id=\"ascii\"),\n        pytest.param(False, \"██▌\" + \" \" * 7, id=\"unicode\"),\n    ],\n)\ndef test_default_bar_shows_fractional_progress(ascii_mode, filled_bar):\n    result = tqdm.format_meter(5, 20, 2, ascii=ascii_mode)\n\n    assert result == f\" 25%|{filled_bar}| 5/20 [00:02<00:06,  2.50it/s]\"\n\n\n@pytest.mark.parametrize(\n    \"n, percentage, bar, elapsed, remaining, speed\",\n    [\n        pytest.param(0, \"  0%\", \" \" * 10, 0, \"?\", \"?it/s\", id=\"start\"),\n        pytest.param(10, \"100%\", \"#\" * 10, 5, \"00:00\", \" 2.00it/s\", id=\"complete\"),\n    ],\n)\ndef test_bar_at_start_and_completion(n, percentage, bar, elapsed, remaining, speed):\n    result = tqdm.format_meter(n, 10, elapsed, ascii=True)\n\n    assert result == (\n        f\"{percentage}|{bar}| {n}/10 [00:{elapsed:02d}<{remaining}, {speed}]\"\n    )\n\n\ndef test_ncols_includes_prefix_and_statistics():\n    left = \"Carga:  50%|\"\n    right = \"| 5/10 [00:05<00:05,  1.00it/s]\"\n    width = len(left) + 6 + len(right)\n\n    result = tqdm.format_meter(5, 10, 5, ncols=width, prefix=\"Carga: \", ascii=True)\n\n    assert len(result) == width\n    assert result == left + \"###   \" + right\n\n\ndef test_zero_columns_displays_only_statistics():\n    result = tqdm.format_meter(5, 10, 5, ncols=0, prefix=\"Carga: \", ascii=True)\n\n    assert result == \"Carga:  50% 5/10 [00:05<00:05,  1.00it/s]\"\n\n\n@pytest.mark.parametrize(\"total\", [None, 0, 4], ids=[\"unknown\", \"zero\", \"exceeded\"])\ndef test_unusable_total_displays_count_and_rate_only(total):\n    result = tqdm.format_meter(5, total, 2, prefix=\"Carga: \", unit=\"item\")\n\n    assert result == \"Carga: 5item [00:02,  2.50item/s]\"\n\n\ndef test_manual_rate_overrides_average_and_sets_eta():\n    result = tqdm.format_meter(10, 30, 5, ncols=0, unit=\"item\", rate=4)\n\n    assert result == \" 33% 10/30 [00:05<00:05,  4.00item/s]\"\n\n\ndef test_slow_rate_is_displayed_as_seconds_per_iteration():\n    result = tqdm.format_meter(2, 6, 4, ncols=0, unit=\"item\")\n\n    assert result == \" 33% 2/6 [00:04<00:08,  2.00s/item]\"\n\n\ndef test_zero_elapsed_without_manual_rate_leaves_rate_and_eta_unknown():\n    result = tqdm.format_meter(2, 6, 0, ncols=0)\n\n    assert result == \" 33% 2/6 [00:00<?, ?it/s]\"\n\n\ndef test_unit_scale_applies_to_counts_and_rate():\n    result = tqdm.format_meter(1500, 3000, 1, ncols=0, unit=\"B\", unit_scale=True)\n\n    assert result.replace(\"K\", \"k\") == \" 50% 1.50k/3.00k [00:01<00:01, 1.50kB/s]\"\n\n\ndef test_custom_format_without_bar_interpolates_progress_fields():\n    result = tqdm.format_meter(\n        3,\n        8,\n        3,\n        prefix=\"Carga: \",\n        bar_format=\"{desc}{n}/{total} ({percentage:.1f}%) {elapsed} + {remaining}\",\n    )\n\n    assert result == \"Carga: 3/8 (37.5%) 00:03 + 00:05\"\n\n\ndef test_custom_format_sizes_bar_between_formatted_fields():\n    result = tqdm.format_meter(\n        5, 10, 5, ncols=12, ascii=True, bar_format=\"[{bar}] {n}\"\n    )\n\n    assert result == \"[####    ] 5\"\n```",
+    "eventos": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a22246-594b-7680-93d9-47b35740d100"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "```python\nimport pytest\nfrom tqdm import tqdm\n\n\n@pytest.mark.parametrize(\n    \"ascii_mode, filled_bar\",\n    [\n        pytest.param(True, \"##5\" + \" \" * 7, id=\"ascii\"),\n        pytest.param(False, \"██▌\" + \" \" * 7, id=\"unicode\"),\n    ],\n)\ndef test_default_bar_shows_fractional_progress(ascii_mode, filled_bar):\n    result = tqdm.format_meter(5, 20, 2, ascii=ascii_mode)\n\n    assert result == f\" 25%|{filled_bar}| 5/20 [00:02<00:06,  2.50it/s]\"\n\n\n@pytest.mark.parametrize(\n    \"n, percentage, bar, elapsed, remaining, speed\",\n    [\n        pytest.param(0, \"  0%\", \" \" * 10, 0, \"?\", \"?it/s\", id=\"start\"),\n        pytest.param(10, \"100%\", \"#\" * 10, 5, \"00:00\", \" 2.00it/s\", id=\"complete\"),\n    ],\n)\ndef test_bar_at_start_and_completion(n, percentage, bar, elapsed, remaining, speed):\n    result = tqdm.format_meter(n, 10, elapsed, ascii=True)\n\n    assert result == (\n        f\"{percentage}|{bar}| {n}/10 [00:{elapsed:02d}<{remaining}, {speed}]\"\n    )\n\n\ndef test_ncols_includes_prefix_and_statistics():\n    left = \"Carga:  50%|\"\n    right = \"| 5/10 [00:05<00:05,  1.00it/s]\"\n    width = len(left) + 6 + len(right)\n\n    result = tqdm.format_meter(5, 10, 5, ncols=width, prefix=\"Carga: \", ascii=True)\n\n    assert len(result) == width\n    assert result == left + \"###   \" + right\n\n\ndef test_zero_columns_displays_only_statistics():\n    result = tqdm.format_meter(5, 10, 5, ncols=0, prefix=\"Carga: \", ascii=True)\n\n    assert result == \"Carga:  50% 5/10 [00:05<00:05,  1.00it/s]\"\n\n\n@pytest.mark.parametrize(\"total\", [None, 0, 4], ids=[\"unknown\", \"zero\", \"exceeded\"])\ndef test_unusable_total_displays_count_and_rate_only(total):\n    result = tqdm.format_meter(5, total, 2, prefix=\"Carga: \", unit=\"item\")\n\n    assert result == \"Carga: 5item [00:02,  2.50item/s]\"\n\n\ndef test_manual_rate_overrides_average_and_sets_eta():\n    result = tqdm.format_meter(10, 30, 5, ncols=0, unit=\"item\", rate=4)\n\n    assert result == \" 33% 10/30 [00:05<00:05,  4.00item/s]\"\n\n\ndef test_slow_rate_is_displayed_as_seconds_per_iteration():\n    result = tqdm.format_meter(2, 6, 4, ncols=0, unit=\"item\")\n\n    assert result == \" 33% 2/6 [00:04<00:08,  2.00s/item]\"\n\n\ndef test_zero_elapsed_without_manual_rate_leaves_rate_and_eta_unknown():\n    result = tqdm.format_meter(2, 6, 0, ncols=0)\n\n    assert result == \" 33% 2/6 [00:00<?, ?it/s]\"\n\n\ndef test_unit_scale_applies_to_counts_and_rate():\n    result = tqdm.format_meter(1500, 3000, 1, ncols=0, unit=\"B\", unit_scale=True)\n\n    assert result.replace(\"K\", \"k\") == \" 50% 1.50k/3.00k [00:01<00:01, 1.50kB/s]\"\n\n\ndef test_custom_format_without_bar_interpolates_progress_fields():\n    result = tqdm.format_meter(\n        3,\n        8,\n        3,\n        prefix=\"Carga: \",\n        bar_format=\"{desc}{n}/{total} ({percentage:.1f}%) {elapsed} + {remaining}\",\n    )\n\n    assert result == \"Carga: 3/8 (37.5%) 00:03 + 00:05\"\n\n\ndef test_custom_format_sizes_bar_between_formatted_fields():\n    result = tqdm.format_meter(\n        5, 10, 5, ncols=12, ascii=True, bar_format=\"[{bar}] {n}\"\n    )\n\n    assert result == \"[####    ] 5\"\n```"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 14034,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1188,
+          "reasoning_output_tokens": 196
+        }
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "versao_codex": "codex-cli 0.172.0"
+  },
+  "extracao": "extraida"
+}

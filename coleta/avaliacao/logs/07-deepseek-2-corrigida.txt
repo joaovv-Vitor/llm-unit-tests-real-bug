@@ -1,0 +1,51 @@
+Commit: 4efd35246c924236f34d8130b1055a3c3ba78605
+Suíte SHA-256: dd10cada193dbc61f74d7ab00dd3a55e1f258c4f8059b2d368bc6b70847203b8
+..........FF.F..FF.F..F......................                            [100%]
+=================================== FAILURES ===================================
+______________________ TestCustomDelim.test_custom_delim _______________________
+test_gerado.py:166: in test_custom_delim
+    assert r.exception is None
+E   AssertionError: assert TypeError('ord() expected a character, but string of length 2 found') is None
+E    +  where TypeError('ord() expected a character, but string of length 2 found') = <test_gerado.Holder object at 0x105d821f0>.exception
+________________ TestCustomDelim.test_custom_delim_no_trailing _________________
+test_gerado.py:172: in test_custom_delim_no_trailing
+    assert r.exception is None
+E   AssertionError: assert TypeError('ord() expected a character, but string of length 2 found') is None
+E    +  where TypeError('ord() expected a character, but string of length 2 found') = <test_gerado.Holder object at 0x1009271f0>.exception
+________ TestCosmeticOptions.test_cosmetic_opts_preserve_stdout[argv0] _________
+test_gerado.py:202: in test_cosmetic_opts_preserve_stdout
+    assert r.exception is None
+E   AssertionError: assert TqdmTypeError('=3 : int') is None
+E    +  where TqdmTypeError('=3 : int') = <test_gerado.Holder object at 0x106114d00>.exception
+________ TestCosmeticOptions.test_cosmetic_opts_preserve_stdout[argv3] _________
+test_gerado.py:202: in test_cosmetic_opts_preserve_stdout
+    assert r.exception is None
+E   AssertionError: assert TqdmTypeError('=80 : int') is None
+E    +  where TqdmTypeError('=80 : int') = <test_gerado.Holder object at 0x1061e6460>.exception
+________ TestCosmeticOptions.test_cosmetic_opts_preserve_stdout[argv4] _________
+test_gerado.py:202: in test_cosmetic_opts_preserve_stdout
+    assert r.exception is None
+E   AssertionError: assert TqdmTypeError('=0.1 : float') is None
+E    +  where TqdmTypeError('=0.1 : float') = <test_gerado.Holder object at 0x105d6e7f0>.exception
+________ TestCosmeticOptions.test_cosmetic_opts_preserve_stdout[argv6] _________
+test_gerado.py:202: in test_cosmetic_opts_preserve_stdout
+    assert r.exception is None
+E   assert TqdmKeyError("'nobar'") is None
+E    +  where TqdmKeyError("'nobar'") = <test_gerado.Holder object at 0x105b3d940>.exception
+________ TestCosmeticOptions.test_cosmetic_opts_preserve_stdout[argv9] _________
+test_gerado.py:202: in test_cosmetic_opts_preserve_stdout
+    assert r.exception is None
+E   AssertionError: assert TqdmTypeError('=3 : int') is None
+E    +  where TqdmTypeError('=3 : int') = <test_gerado.Holder object at 0x105b27940>.exception
+----------- generated xml file: /private/tmp/tmpow35dj3f/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::TestCustomDelim::test_custom_delim - AssertionError: a...
+FAILED test_gerado.py::TestCustomDelim::test_custom_delim_no_trailing - Asser...
+FAILED test_gerado.py::TestCosmeticOptions::test_cosmetic_opts_preserve_stdout[argv0]
+FAILED test_gerado.py::TestCosmeticOptions::test_cosmetic_opts_preserve_stdout[argv3]
+FAILED test_gerado.py::TestCosmeticOptions::test_cosmetic_opts_preserve_stdout[argv4]
+FAILED test_gerado.py::TestCosmeticOptions::test_cosmetic_opts_preserve_stdout[argv6]
+FAILED test_gerado.py::TestCosmeticOptions::test_cosmetic_opts_preserve_stdout[argv9]
+7 failed, 38 passed in 0.31s
+
+Código de saída: 1

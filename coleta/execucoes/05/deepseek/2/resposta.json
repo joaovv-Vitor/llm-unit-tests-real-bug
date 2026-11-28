@@ -1,0 +1,38 @@
+{
+  "inicio_utc": "2026-11-28T13:08:45.812003+00:00",
+  "caso": "05",
+  "tentativa": 2,
+  "prompt_sha256": "a4e4f88c0c426919c76317d8546d0fe6f419a24ea216e6938750f1f321329dff",
+  "modelo_solicitado": "deepseek-flash",
+  "modo_raciocinio": "disabled",
+  "limite_saida": 8192,
+  "resposta": {
+    "id": "49a1b536-5e04-4f5f-a706-2652542b4c3a",
+    "object": "chat.completion",
+    "created": 1795871326,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport io\nimport os\nimport pytest\nfrom tqdm import tqdm\n\n\n# ---------- Helpers ----------\n\nclass CaptureFile(io.StringIO):\n    \"\"\"StringIO with isatty=False so tqdm uses non-tty path.\"\"\"\n    def isatty(self):\n        return False\n\n\n@pytest.fixture\ndef capture_file():\n    return CaptureFile()\n\n\n# ---------- Tests: basic iteration ----------\n\ndef test_iterable_yields_all_items(capture_file):\n    items = list(range(10))\n    result = []\n    for x in tqdm(items, file=capture_file, disable=False):\n        result.append(x)\n    assert result == items\n\n\ndef test_iterable_default_total_equals_len(capture_file):\n    items = list(range(7))\n    bar = tqdm(items, file=capture_file, disable=False)\n    assert bar.total == 7\n\n\ndef test_iterable_total_none_when_no_len(capture_file):\n    def gen():\n        yield 1\n        yield 2\n    bar = tqdm(gen(), file=capture_file, disable=False)\n    assert bar.total is None\n\n\ndef test_explicit_total_overrides_len(capture_file):\n    items = list(range(5))\n    bar = tqdm(items, total=100, file=capture_file, disable=False)\n    assert bar.total == 100\n\n\n# ---------- Tests: len() ----------\n\ndef test_len_uses_iterable_len(capture_file):\n    items = [1, 2, 3, 4]\n    bar = tqdm(items, file=capture_file, disable=False)\n    assert len(bar) == 4\n\n\ndef test_len_uses_total_when_no_iterable(capture_file):\n    bar = tqdm(total=42, file=capture_file, disable=False)\n    assert len(bar) == 42\n\n\ndef test_len_uses_shape(capture_file):\n    class Arr:\n        shape = (3,)\n        def __iter__(self):\n            return iter([1, 2, 3])\n    bar = tqdm(Arr(), file=capture_file, disable=False)\n    assert len(bar) == 3\n\n\n# ---------- Tests: manual update ----------\n\ndef test_manual_update_increments_n(capture_file):\n    bar = tqdm(total=10, file=capture_file, disable=False)\n    bar.update(3)\n    assert bar.n == 3\n    bar.update(2)\n    assert bar.n == 5\n    bar.close()\n\n\ndef test_update_default_step_is_one(capture_file):\n    bar = tqdm(total=10, file=capture_file, disable=False)\n    bar.update()\n    assert bar.n == 1\n    bar.close()\n\n\ndef test_initial_sets_n(capture_file):\n    bar = tqdm(total=10, initial=4, file=capture_file, disable=False)\n    assert bar.n == 4\n    assert bar.last_print_n == 4\n    bar.close()\n\n\n# ---------- Tests: attributes from args ----------\n\ndef test_desc_default_empty(capture_file):\n    bar = tqdm(total=1, file=capture_file, disable=False)\n    assert bar.desc == ''\n    bar.close()\n\n\ndef test_desc_is_stored(capture_file):\n    bar = tqdm(total=1, desc=\"loading\", file=capture_file, disable=False)\n    assert bar.desc == \"loading\"\n    bar.close()\n\n\ndef test_unit_default_is_it(capture_file):\n    bar = tqdm(total=1, file=capture_file, disable=False)\n    assert bar.unit == \"it\"\n    bar.close()\n\n\ndef test_unit_scale_stored(capture_file):\n    bar = tqdm(total=1, unit_scale=True, file=capture_file, disable=False)\n    assert bar.unit_scale is True\n    bar.close()\n\n\ndef test_postfix_set_via_dict(capture_file):\n    bar = tqdm(total=1, postfix={\"a\": 1, \"b\": 2}, file=capture_file, disable=False)\n    assert bar.postfix is not None\n    assert bar.postfix.get(\"a\") == 1\n    assert bar.postfix.get(\"b\") == 2\n    bar.close()\n\n\n# ---------- Tests: disable behavior ----------\n\ndef test_disable_true_returns_iterable(capture_file):\n    items = [1, 2, 3]\n    bar = tqdm(items, file=capture_file, disable=True)\n    assert list(bar) == items\n\n\ndef test_disable_true_sets_n_to_initial(capture_file):\n    bar = tqdm(total=10, initial=5, file=capture_file, disable=True)\n    assert bar.n == 5\n    assert bar.disable is True\n\n\ndef test_disable_none_non_tty_disables(capture_file):\n    # capture_file.isatty() returns False\n    bar = tqdm(total=10, file=capture_file, disable=None)\n    assert bar.disable is True\n\n\ndef test_disable_none_tty_enables(capture_file, monkeypatch):\n    monkeypatch.setattr(capture_file, \"isatty\", lambda: True)\n    bar = tqdm(total=10, file=capture_file, disable=None)\n    assert bar.disable is False\n    bar.close()\n\n\n# ---------- Tests: unknown kwargs ----------\n\ndef test_unknown_kwargs_raises_keyerror(capture_file):\n    from tqdm import TqdmKeyError\n    with pytest.raises(TqdmKeyError):\n        tqdm(total=1, file=capture_file, disable=False, bogus_arg=123)\n\n\ndef test_nested_kwarg_raises_deprecation_warning(capture_file):\n    from tqdm import TqdmDeprecationWarning\n    with pytest.raises(TqdmDeprecationWarning):\n        tqdm(total=1, file=capture_file, disable=False, nested=True)\n\n\n# ---------- Tests: leaves counter / positions ----------\n\ndef test_close_is_safe(capture_file):\n    bar = tqdm(total=1, file=capture_file, disable=False)\n    bar.close()\n    bar.close()  # idempotent\n\n\ndef test_iterable_consumed_after_iteration(capture_file):\n    items = [1, 2, 3, 4, 5]\n    bar = tqdm(items, file=capture_file, disable=False)\n    taken = list(bar)\n    assert taken == items\n    assert bar.n == len(items)\n\n\n# ---------- Tests: mininterval / miniters defaults ----------\n\ndef test_miniters_auto_adjusts_dynamic(capture_file):\n    bar = tqdm(total=10, file=capture_file, disable=False)\n    # When miniters not provided, dynamic_miniters is True and miniters is 0\n    assert bar.dynamic_miniters is True\n    assert bar.miniters == 0\n    bar.close()\n\n\ndef test_explicit_miniters_disables_dynamic(capture_file):\n    bar = tqdm(total=10, miniters=5, file=capture_file, disable=False)\n    assert bar.dynamic_miniters is False\n    assert bar.miniters == 5\n    bar.close()\n\n\ndef test_default_mininterval(capture_file):\n    bar = tqdm(total=10, file=capture_file, disable=False)\n    assert bar.mininterval == 0.1\n    bar.close()\n```"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2388,
+      "completion_tokens": 1579,
+      "total_tokens": 3967,
+      "prompt_tokens_details": {
+        "cached_tokens": 2176
+      },
+      "prompt_cache_hit_tokens": 2176,
+      "prompt_cache_miss_tokens": 212
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "extracao": "extraida"
+}

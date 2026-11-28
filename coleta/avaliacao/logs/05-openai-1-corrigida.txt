@@ -1,0 +1,16 @@
+Commit: 4f340697af69b71850aad496387c9c5aa1904136
+Suíte SHA-256: 2eee71ba17523ede03eb05f2fb8c190b1744a7eae8e7f2c960501e09052a787e
+........F.....                                                           [100%]
+=================================== FAILURES ===================================
+___________________ test_iteravel_vazio_tem_comprimento_zero ___________________
+test_gerado.py:84: in test_iteravel_vazio_tem_comprimento_zero
+    assert "0/0" in saida.getvalue()
+E   AssertionError: assert '0/0' in '\r0it [00:00, ?it/s]\n'
+E    +  where '\r0it [00:00, ?it/s]\n' = <built-in method getvalue of _io.StringIO object at 0x108bddc10>()
+E    +    where <built-in method getvalue of _io.StringIO object at 0x108bddc10> = <_io.StringIO object at 0x108bddc10>.getvalue
+----------- generated xml file: /private/tmp/tmp1ilvx1kx/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_iteravel_vazio_tem_comprimento_zero - AssertionEr...
+1 failed, 13 passed in 0.21s
+
+Código de saída: 1

@@ -1,0 +1,102 @@
+Commit: 4efd35246c924236f34d8130b1055a3c3ba78605
+Suíte SHA-256: 492191d7e6e5684578a18a41c6b54329475aacf7e564b0137ee8920dc329c28d
+....FFFFFFF....                                                          [100%]
+=================================== FAILURES ===================================
+__ test_streams_input_and_reports_final_count[lines-with-blank-line-and-tail] __
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   ValueError: invalid literal for int() with base 10: '=3'
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:100: in test_streams_input_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:34: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =3 : int
+_____ test_streams_input_and_reports_final_count[lines-with-final-newline] _____
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   ValueError: invalid literal for int() with base 10: '=2'
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:100: in test_streams_input_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:34: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =2 : int
+___________ test_streams_input_and_reports_final_count[empty-input] ____________
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   ValueError: invalid literal for int() with base 10: '=0'
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:100: in test_streams_input_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:34: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =0 : int
+_ test_streams_input_and_reports_final_count[delimiter-with-empty-record-and-tail] _
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   ValueError: invalid literal for int() with base 10: '=3'
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:100: in test_streams_input_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:34: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =3 : int
+__ test_streams_input_and_reports_final_count[delimiter-with-final-separator] __
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   ValueError: invalid literal for int() with base 10: '=2'
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:100: in test_streams_input_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:34: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =2 : int
+__ test_streams_input_and_reports_final_count[bytes-with-partial-final-chunk] __
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   ValueError: invalid literal for int() with base 10: '=7'
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:100: in test_streams_input_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:34: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =7 : int
+______________ test_disable_passes_input_through_without_progress ______________
+test_gerado.py:110: in test_disable_passes_input_through_without_progress
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =True : bool
+----------- generated xml file: /private/tmp/tmpbdc05tko/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_streams_input_and_reports_final_count[lines-with-blank-line-and-tail]
+FAILED test_gerado.py::test_streams_input_and_reports_final_count[lines-with-final-newline]
+FAILED test_gerado.py::test_streams_input_and_reports_final_count[empty-input]
+FAILED test_gerado.py::test_streams_input_and_reports_final_count[delimiter-with-empty-record-and-tail]
+FAILED test_gerado.py::test_streams_input_and_reports_final_count[delimiter-with-final-separator]
+FAILED test_gerado.py::test_streams_input_and_reports_final_count[bytes-with-partial-final-chunk]
+FAILED test_gerado.py::test_disable_passes_input_through_without_progress - t...
+7 failed, 8 passed in 0.25s
+
+Código de saída: 1

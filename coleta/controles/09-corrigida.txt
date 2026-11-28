@@ -1,0 +1,7 @@
+Commit do código: d877c1dfb4739852105f7b967a8fceb869ac5042
+Commit do teste: d877c1dfb4739852105f7b967a8fceb869ac5042
+Testes: ['tqdm/tests/tests_tqdm.py::test_si_format', 'tqdm/tests/tests_tqdm.py::test_update']
+..                                                                       [100%]
+2 passed in 0.09s
+
+Código de saída: 0

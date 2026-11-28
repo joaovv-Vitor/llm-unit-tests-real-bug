@@ -1,0 +1,73 @@
+Commit: bef86db56654d271838b145ad77f7040a73a7b4d
+Suíte SHA-256: 2cfb41bd5f2ea55067893aca14c4bb5da407b0caf672f94cec84af3d6622c818
+FFF...FFFFF.....................F........                                [100%]
+=================================== FAILURES ===================================
+_ test_formatacao_padrao_e_sem_barra[options0- 50%|\u2588\u2588\u2588\u2588\u2588     | 5/10 [00:02<00:02,  2.50it/s]] _
+test_gerado.py:26: in test_formatacao_padrao_e_sem_barra
+    assert tqdm.format_meter(5, 10, 2, **options) == expected
+E   AssertionError: assert None == ' 50%|█████     | 5/10 [00:02<00:02,  2.50it/s]'
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(5, 10, 2, **{})
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+_ test_formatacao_padrao_e_sem_barra[options1- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]] _
+test_gerado.py:26: in test_formatacao_padrao_e_sem_barra
+    assert tqdm.format_meter(5, 10, 2, **options) == expected
+E   AssertionError: assert None == ' 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]'
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(5, 10, 2, **{'ascii': True})
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+_ test_formatacao_padrao_e_sem_barra[options2- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]] _
+test_gerado.py:26: in test_formatacao_padrao_e_sem_barra
+    assert tqdm.format_meter(5, 10, 2, **options) == expected
+E   AssertionError: assert None == ' 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]'
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(5, 10, 2, **{'ascii': ' .#'})
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+__________ test_preenchimento_fracionario[False-\u2588\u258c        ] __________
+test_gerado.py:34: in test_preenchimento_fracionario
+    assert (
+E   AssertionError: assert None == '█▌        '
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(3, 20, 1, ascii=False, bar_format='{bar}')
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+_______________ test_preenchimento_fracionario[True-#5        ] ________________
+test_gerado.py:34: in test_preenchimento_fracionario
+    assert (
+E   AssertionError: assert None == '#5        '
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(3, 20, 1, ascii=True, bar_format='{bar}')
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+________________ test_preenchimento_fracionario[ .#-#.        ] ________________
+test_gerado.py:34: in test_preenchimento_fracionario
+    assert (
+E   AssertionError: assert None == '#.        '
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(3, 20, 1, ascii=' .#', bar_format='{bar}')
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+__________________ test_barra_vazia_e_completa[0-          ] ___________________
+test_gerado.py:44: in test_barra_vazia_e_completa
+    assert tqdm.format_meter(n, 10, 1, ascii=True, bar_format="{bar}") == expected
+E   AssertionError: assert None == '          '
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(0, 10, 1, ascii=True, bar_format='{bar}')
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+__________________ test_barra_vazia_e_completa[10-##########] __________________
+test_gerado.py:44: in test_barra_vazia_e_completa
+    assert tqdm.format_meter(n, 10, 1, ascii=True, bar_format="{bar}") == expected
+E   AssertionError: assert None == '##########'
+E    +  where None = <function tqdm.format_meter at 0x10a21d820>(10, 10, 1, ascii=True, bar_format='{bar}')
+E    +    where <function tqdm.format_meter at 0x10a21d820> = tqdm.format_meter
+___________ test_formato_personalizado_sem_total_tem_barra_em_branco ___________
+test_gerado.py:131: in test_formato_personalizado_sem_total_tem_barra_em_branco
+    assert (
+E   AssertionError: assert '[   ] 5/? 0%' == '[    ] 5/? 0%'
+E     - [    ] 5/? 0%
+E     ?     -
+E     + [   ] 5/? 0%
+----------- generated xml file: /private/tmp/tmpceqapaki/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_formatacao_padrao_e_sem_barra[options0- 50%|\u2588\u2588\u2588\u2588\u2588     | 5/10 [00:02<00:02,  2.50it/s]]
+FAILED test_gerado.py::test_formatacao_padrao_e_sem_barra[options1- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]]
+FAILED test_gerado.py::test_formatacao_padrao_e_sem_barra[options2- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]]
+FAILED test_gerado.py::test_preenchimento_fracionario[False-\u2588\u258c        ]
+FAILED test_gerado.py::test_preenchimento_fracionario[True-#5        ] - Asse...
+FAILED test_gerado.py::test_preenchimento_fracionario[ .#-#.        ] - Asser...
+FAILED test_gerado.py::test_barra_vazia_e_completa[0-          ] - AssertionE...
+FAILED test_gerado.py::test_barra_vazia_e_completa[10-##########] - Assertion...
+FAILED test_gerado.py::test_formato_personalizado_sem_total_tem_barra_em_branco
+9 failed, 32 passed in 0.13s
+
+Código de saída: 1

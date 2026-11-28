@@ -1,0 +1,25 @@
+caso,modelo,tentativa,exit_defeituosa,aprovados_defeituosa,falhas_defeituosa,erros_defeituosa,ignorados_defeituosa,exit_corrigida,aprovados_corrigida,falhas_corrigida,erros_corrigida,ignorados_corrigida,suite_valida,deteccao,classificacao,teste_evidencia,evidencia,log_defeituosa,log_corrigida
+02,deepseek,1,1,28,28,0,0,1,52,4,0,0,0,0,falha_corrigida,,4 teste(s) falharam na versão corrigida.,avaliacao/logs/02-deepseek-1-defeituosa.txt,avaliacao/logs/02-deepseek-1-corrigida.txt
+02,deepseek,2,1,38,5,0,0,1,38,5,0,0,0,0,falha_corrigida,,5 teste(s) falharam na versão corrigida.,avaliacao/logs/02-deepseek-2-defeituosa.txt,avaliacao/logs/02-deepseek-2-corrigida.txt
+02,openai,1,1,32,9,0,0,1,40,1,0,0,0,0,falha_corrigida,,1 teste(s) falharam na versão corrigida.,avaliacao/logs/02-openai-1-defeituosa.txt,avaliacao/logs/02-openai-1-corrigida.txt
+02,openai,2,1,33,6,0,0,0,39,0,0,0,1,1,detectou,test_default_meter_shows_progress_elapsed_time_and_eta,format_meter devolve None sem largura informada e devolve a string esperada após a correção.,avaliacao/logs/02-openai-2-defeituosa.txt,avaliacao/logs/02-openai-2-corrigida.txt
+03,deepseek,1,0,19,0,0,0,0,19,0,0,0,1,0,valida_sem_deteccao,,"Exercitou comprimento, atualização e iteração. As duas versões passaram.",avaliacao/logs/03-deepseek-1-defeituosa.txt,avaliacao/logs/03-deepseek-1-corrigida.txt
+03,deepseek,2,1,21,3,0,0,1,21,3,0,0,0,0,falha_corrigida,,3 teste(s) falharam na versão corrigida.,avaliacao/logs/03-deepseek-2-defeituosa.txt,avaliacao/logs/03-deepseek-2-corrigida.txt
+03,openai,1,0,18,0,0,0,0,18,0,0,0,1,0,valida_sem_deteccao,,Exercitou len() e instâncias de total desconhecido. As duas versões passaram.,avaliacao/logs/03-openai-1-defeituosa.txt,avaliacao/logs/03-openai-1-corrigida.txt
+03,openai,2,0,20,0,0,0,0,20,0,0,0,1,0,valida_sem_deteccao,,Exercitou len() em instâncias com e sem total conhecido. As duas versões passaram.,avaliacao/logs/03-openai-2-defeituosa.txt,avaliacao/logs/03-openai-2-corrigida.txt
+05,deepseek,1,1,19,31,0,0,1,28,22,0,0,0,0,falha_corrigida,,22 teste(s) falharam na versão corrigida.,avaliacao/logs/05-deepseek-1-defeituosa.txt,avaliacao/logs/05-deepseek-1-corrigida.txt
+05,deepseek,2,1,24,2,0,0,1,24,2,0,0,0,0,falha_corrigida,,2 teste(s) falharam na versão corrigida.,avaliacao/logs/05-deepseek-2-defeituosa.txt,avaliacao/logs/05-deepseek-2-corrigida.txt
+05,openai,1,1,13,1,0,0,1,13,1,0,0,0,0,falha_corrigida,,1 teste(s) falharam na versão corrigida.,avaliacao/logs/05-openai-1-defeituosa.txt,avaliacao/logs/05-openai-1-corrigida.txt
+05,openai,2,0,14,0,0,0,0,14,0,0,0,1,0,valida_sem_deteccao,,Exercitou len() e barra desabilitada em testes distintos. As duas versões passaram.,avaliacao/logs/05-openai-2-defeituosa.txt,avaliacao/logs/05-openai-2-corrigida.txt
+07,deepseek,1,2,0,0,1,0,2,0,0,1,0,0,0,erro_coleta,,ModuleNotFoundError para tqdm.std na coleta do pytest.,avaliacao/logs/07-deepseek-1-defeituosa.txt,avaliacao/logs/07-deepseek-1-corrigida.txt
+07,deepseek,2,1,38,7,0,0,1,38,7,0,0,0,0,falha_corrigida,,7 teste(s) falharam na versão corrigida.,avaliacao/logs/07-deepseek-2-defeituosa.txt,avaliacao/logs/07-deepseek-2-corrigida.txt
+07,openai,1,1,10,8,0,0,1,10,8,0,0,0,0,falha_corrigida,,8 teste(s) falharam na versão corrigida.,avaliacao/logs/07-openai-1-defeituosa.txt,avaliacao/logs/07-openai-1-corrigida.txt
+07,openai,2,1,8,7,0,0,1,8,7,0,0,0,0,falha_corrigida,,7 teste(s) falharam na versão corrigida.,avaliacao/logs/07-openai-2-defeituosa.txt,avaliacao/logs/07-openai-2-corrigida.txt
+08,deepseek,1,1,34,4,0,0,1,34,4,0,0,0,0,falha_corrigida,,4 teste(s) falharam na versão corrigida.,avaliacao/logs/08-deepseek-1-defeituosa.txt,avaliacao/logs/08-deepseek-1-corrigida.txt
+08,deepseek,2,1,36,6,0,0,1,36,6,0,0,0,0,falha_corrigida,,6 teste(s) falharam na versão corrigida.,avaliacao/logs/08-deepseek-2-defeituosa.txt,avaliacao/logs/08-deepseek-2-corrigida.txt
+08,openai,1,1,14,1,0,0,0,15,0,0,0,1,1,detectou,test_custom_format_sizes_bar_between_formatted_fields,A implementação defeituosa usa os segmentos padrão em bar_format; a versão corrigida respeita o formato fornecido.,avaliacao/logs/08-openai-1-defeituosa.txt,avaliacao/logs/08-openai-1-corrigida.txt
+08,openai,2,1,12,6,0,0,1,13,5,0,0,0,0,falha_corrigida,,5 teste(s) falharam na versão corrigida.,avaliacao/logs/08-openai-2-defeituosa.txt,avaliacao/logs/08-openai-2-corrigida.txt
+09,deepseek,1,2,0,0,1,0,2,0,0,1,0,0,0,erro_coleta,,ImportError ao importar format_sizeof de tqdm na coleta do pytest.,avaliacao/logs/09-deepseek-1-defeituosa.txt,avaliacao/logs/09-deepseek-1-corrigida.txt
+09,deepseek,2,1,21,5,0,0,1,21,5,0,0,0,0,falha_corrigida,,5 teste(s) falharam na versão corrigida.,avaliacao/logs/09-deepseek-2-defeituosa.txt,avaliacao/logs/09-deepseek-2-corrigida.txt
+09,openai,1,1,6,17,0,0,1,6,17,0,0,0,0,falha_corrigida,,17 teste(s) falharam na versão corrigida.,avaliacao/logs/09-openai-1-defeituosa.txt,avaliacao/logs/09-openai-1-corrigida.txt
+09,openai,2,1,4,19,0,0,1,4,19,0,0,0,0,falha_corrigida,,19 teste(s) falharam na versão corrigida.,avaliacao/logs/09-openai-2-defeituosa.txt,avaliacao/logs/09-openai-2-corrigida.txt

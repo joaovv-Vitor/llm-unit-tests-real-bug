@@ -1,0 +1,56 @@
+Commit: cae9d139c6df5614be3bf6e25ccbd600ee3286dc
+Suíte SHA-256: ccee59bac777da60949dd71e78a1f2c986e282d5697a68ea2b622eefd5e2fd47
+FFF..........F.F..                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_format_meter_ascii_bar[0-          ] ___________________
+test_gerado.py:18: in test_format_meter_ascii_bar
+    assert percentage == f"{n / 20:3.0%}"
+E   AssertionError: assert '  0%' == ' 0%'
+E     -  0%
+E     +   0%
+E     ? +
+__________________ test_format_meter_ascii_bar[1-5         ] ___________________
+test_gerado.py:18: in test_format_meter_ascii_bar
+    assert percentage == f"{n / 20:3.0%}"
+E   AssertionError: assert '  5%' == ' 5%'
+E     -  5%
+E     +   5%
+E     ? +
+__________________ test_format_meter_ascii_bar[5-##5       ] ___________________
+test_gerado.py:18: in test_format_meter_ascii_bar
+    assert percentage == f"{n / 20:3.0%}"
+E   AssertionError: assert ' 25%' == '25%'
+E     - 25%
+E     +  25%
+E     ? +
+_______________ test_format_meter_fits_bar_into_available_width ________________
+test_gerado.py:70: in test_format_meter_fits_bar_into_available_width
+    assert result == "Job:  50%|####5    | 4/8 [00:02<00:02,  2.00it/s]"
+E   AssertionError: assert 'Job:  50%|##...2,  2.00it/s]' == 'Job:  50%|##...2,  2.00it/s]'
+E     - Job:  50%|####5    | 4/8 [00:02<00:02,  2.00it/s]
+E     ?             -----
+E     + Job:  50%|##  | 4/8 [00:02<00:02,  2.00it/s]
+___________________ test_format_meter_scales_counts_and_rate ___________________
+test_gerado.py:85: in test_format_meter_scales_counts_and_rate
+    assert result == "1.50k/3.00M 1.50kB/s"
+E   AssertionError: assert '1.50K/3.00M 1.50KB/s' == '1.50k/3.00M 1.50kB/s'
+E     - 1.50k/3.00M 1.50kB/s
+E     ?     ^           ^
+E     + 1.50K/3.00M 1.50KB/s
+E     ?     ^           ^
+=============================== warnings summary ===============================
+tqdm/_main.py:59
+  /private/tmp/tmpwjo9cb7_/tqdm/_main.py:59: DeprecationWarning: invalid escape sequence \s
+    argv = re.split('\s*(--\S+)[=\s]*', ' '.join(sys.argv[1:]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /private/tmp/tmpwjo9cb7_/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_format_meter_ascii_bar[0-          ] - AssertionE...
+FAILED test_gerado.py::test_format_meter_ascii_bar[1-5         ] - AssertionE...
+FAILED test_gerado.py::test_format_meter_ascii_bar[5-##5       ] - AssertionE...
+FAILED test_gerado.py::test_format_meter_fits_bar_into_available_width - Asse...
+FAILED test_gerado.py::test_format_meter_scales_counts_and_rate - AssertionEr...
+5 failed, 13 passed, 1 warning in 0.37s
+
+Código de saída: 1

@@ -1,0 +1,172 @@
+Commit: 19b08ab34fdbfa0275bc5cb2430436c724c7e759
+Suíte SHA-256: d518f600bb58018215b62c5150210bee7638ba63d73880072df2316578e13080
+.FFFF.....FFFFFF..FFFFFFF.FFFF..FFF...F..F..FFFFF.                       [100%]
+=================================== FAILURES ===================================
+_____________ TestTqdmBasicBehavior.test_total_inferred_from_list ______________
+test_gerado.py:15: in test_total_inferred_from_list
+    assert bar.total == 5
+E   AttributeError: 'tqdm' object has no attribute 'total'
+_____________ TestTqdmBasicBehavior.test_total_inferred_from_tuple _____________
+test_gerado.py:20: in test_total_inferred_from_tuple
+    assert bar.total == 3
+E   AttributeError: 'tqdm' object has no attribute 'total'
+________ TestTqdmBasicBehavior.test_explicit_total_overrides_inference _________
+test_gerado.py:24: in test_explicit_total_overrides_inference
+    assert bar.total == 100
+E   AttributeError: 'tqdm' object has no attribute 'total'
+__________ TestTqdmBasicBehavior.test_total_none_for_unsized_iterator __________
+test_gerado.py:29: in test_total_none_for_unsized_iterator
+    assert bar.total is None
+E   AttributeError: 'tqdm' object has no attribute 'total'
+_____________________ TestTqdmAttributes.test_desc_stored ______________________
+test_gerado.py:70: in test_desc_stored
+    assert bar.desc == "my bar"
+E   AttributeError: 'tqdm' object has no attribute 'desc'
+__________________ TestTqdmAttributes.test_desc_default_empty __________________
+test_gerado.py:74: in test_desc_default_empty
+    assert bar.desc == ""
+E   AttributeError: 'tqdm' object has no attribute 'desc'
+_____________________ TestTqdmAttributes.test_unit_stored ______________________
+test_gerado.py:78: in test_unit_stored
+    assert bar.unit == "bytes"
+E   AttributeError: 'tqdm' object has no attribute 'unit'
+_____________________ TestTqdmAttributes.test_unit_default _____________________
+test_gerado.py:82: in test_unit_default
+    assert bar.unit == "it"
+E   AttributeError: 'tqdm' object has no attribute 'unit'
+_________________ TestTqdmAttributes.test_unit_divisor_stored __________________
+test_gerado.py:86: in test_unit_divisor_stored
+    assert bar.unit_divisor == 1024
+E   AttributeError: 'tqdm' object has no attribute 'unit_divisor'
+_________________ TestTqdmAttributes.test_unit_divisor_default _________________
+test_gerado.py:90: in test_unit_divisor_default
+    assert bar.unit_divisor == 1000
+E   AttributeError: 'tqdm' object has no attribute 'unit_divisor'
+_________________ TestTqdmAttributes.test_initial_beyond_total _________________
+test_gerado.py:103: in test_initial_beyond_total
+    assert bar.total == 3
+E   AttributeError: 'tqdm' object has no attribute 'total'
+__________________ TestTqdmAttributes.test_mininterval_stored __________________
+test_gerado.py:107: in test_mininterval_stored
+    assert bar.mininterval == 0.5
+E   AttributeError: 'tqdm' object has no attribute 'mininterval'
+__________________ TestTqdmAttributes.test_maxinterval_stored __________________
+test_gerado.py:111: in test_maxinterval_stored
+    assert bar.maxinterval == 5.0
+E   AttributeError: 'tqdm' object has no attribute 'maxinterval'
+___________________ TestTqdmAttributes.test_smoothing_stored ___________________
+test_gerado.py:115: in test_smoothing_stored
+    assert bar.smoothing == 0.5
+E   AttributeError: 'tqdm' object has no attribute 'smoothing'
+_____________________ TestTqdmAttributes.test_leave_stored _____________________
+test_gerado.py:119: in test_leave_stored
+    assert bar.leave is False
+E   AttributeError: 'tqdm' object has no attribute 'leave'
+__________________ TestTqdmAttributes.test_leave_default_true __________________
+test_gerado.py:123: in test_leave_default_true
+    assert bar.leave is True
+E   AttributeError: 'tqdm' object has no attribute 'leave'
+_____________________ TestTqdmAttributes.test_ascii_stored _____________________
+test_gerado.py:127: in test_ascii_stored
+    assert bar.ascii is True
+E   AttributeError: 'tqdm' object has no attribute 'ascii'
+___________________ TestTqdmUpdate.test_update_increments_n ____________________
+test_gerado.py:140: in test_update_increments_n
+    assert bar.n == 1
+E   assert 0 == 1
+E    +  where 0 = <[AttributeError("'tqdm' object has no attribute 'total'") raised in repr()] tqdm object at 0x105bec700>.n
+_________________ TestTqdmUpdate.test_update_with_default_one __________________
+test_gerado.py:148: in test_update_with_default_one
+    assert bar.n == 1
+E   assert 0 == 1
+E    +  where 0 = <[AttributeError("'tqdm' object has no attribute 'total'") raised in repr()] tqdm object at 0x105f8d8b0>.n
+_____________________ TestTqdmUpdate.test_update_negative ______________________
+test_gerado.py:154: in test_update_negative
+    assert bar.n == 3
+E   assert 5 == 3
+E    +  where 5 = <[AttributeError("'tqdm' object has no attribute 'total'") raised in repr()] tqdm object at 0x1058d02e0>.n
+_______________ TestTqdmUpdate.test_n_advances_during_iteration ________________
+test_gerado.py:162: in test_n_advances_during_iteration
+    assert seen == [1, 2, 3]
+E   assert [0, 0, 0] == [1, 2, 3]
+E     At index 0 diff: 0 != 1
+E     Use -v to get more diff
+_____________ TestTqdmSetPostfix.test_postfix_via_constructor_dict _____________
+test_gerado.py:180: in test_postfix_via_constructor_dict
+    assert bar.postfix is not None
+E   AttributeError: 'tqdm' object has no attribute 'postfix'
+____________ TestTqdmSetPostfix.test_postfix_via_constructor_string ____________
+test_gerado.py:184: in test_postfix_via_constructor_string
+    assert bar.postfix is not None
+E   AttributeError: 'tqdm' object has no attribute 'postfix'
+___________ TestTqdmContextManager.test_context_manager_returns_self ___________
+test_gerado.py:193: in test_context_manager_returns_self
+    assert bar.n == 1
+E   assert 0 == 1
+E    +  where 0 = <[AttributeError("'tqdm' object has no attribute 'total'") raised in repr()] tqdm object at 0x105d62d60>.n
+___________________ TestTqdmFormat.test_format_dict_contents ___________________
+test_gerado.py:217: in test_format_dict_contents
+    d = bar.format_dict
+E   AttributeError: 'tqdm' object has no attribute 'format_dict'
+___________________ TestTqdmFormat.test_repr_returns_string ____________________
+test_gerado.py:235: in test_repr_returns_string
+    r = repr(bar)
+tqdm/_tqdm.py:886: in __repr__
+    self.n, self.total,
+E   AttributeError: 'tqdm' object has no attribute 'total'
+________________ TestTqdmErrorsAndEdgeCases.test_empty_iterable ________________
+test_gerado.py:250: in test_empty_iterable
+    assert bar.total == 0
+E   AttributeError: 'tqdm' object has no attribute 'total'
+_______________ TestTqdmErrorsAndEdgeCases.test_string_iterable ________________
+test_gerado.py:255: in test_string_iterable
+    assert bar.total == 3
+E   AttributeError: 'tqdm' object has no attribute 'total'
+________________ TestTqdmErrorsAndEdgeCases.test_range_iterable ________________
+test_gerado.py:260: in test_range_iterable
+    assert bar.total == 10
+E   AttributeError: 'tqdm' object has no attribute 'total'
+________________ TestTqdmErrorsAndEdgeCases.test_dict_iterable _________________
+test_gerado.py:266: in test_dict_iterable
+    assert bar.total == 3
+E   AttributeError: 'tqdm' object has no attribute 'total'
+___________ TestTqdmErrorsAndEdgeCases.test_none_iterable_with_total ___________
+test_gerado.py:270: in test_none_iterable_with_total
+    assert bar.total == 5
+E   AttributeError: 'tqdm' object has no attribute 'total'
+----------- generated xml file: /private/tmp/tmpxs2_t0jo/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::TestTqdmBasicBehavior::test_total_inferred_from_list
+FAILED test_gerado.py::TestTqdmBasicBehavior::test_total_inferred_from_tuple
+FAILED test_gerado.py::TestTqdmBasicBehavior::test_explicit_total_overrides_inference
+FAILED test_gerado.py::TestTqdmBasicBehavior::test_total_none_for_unsized_iterator
+FAILED test_gerado.py::TestTqdmAttributes::test_desc_stored - AttributeError:...
+FAILED test_gerado.py::TestTqdmAttributes::test_desc_default_empty - Attribut...
+FAILED test_gerado.py::TestTqdmAttributes::test_unit_stored - AttributeError:...
+FAILED test_gerado.py::TestTqdmAttributes::test_unit_default - AttributeError...
+FAILED test_gerado.py::TestTqdmAttributes::test_unit_divisor_stored - Attribu...
+FAILED test_gerado.py::TestTqdmAttributes::test_unit_divisor_default - Attrib...
+FAILED test_gerado.py::TestTqdmAttributes::test_initial_beyond_total - Attrib...
+FAILED test_gerado.py::TestTqdmAttributes::test_mininterval_stored - Attribut...
+FAILED test_gerado.py::TestTqdmAttributes::test_maxinterval_stored - Attribut...
+FAILED test_gerado.py::TestTqdmAttributes::test_smoothing_stored - AttributeE...
+FAILED test_gerado.py::TestTqdmAttributes::test_leave_stored - AttributeError...
+FAILED test_gerado.py::TestTqdmAttributes::test_leave_default_true - Attribut...
+FAILED test_gerado.py::TestTqdmAttributes::test_ascii_stored - AttributeError...
+FAILED test_gerado.py::TestTqdmUpdate::test_update_increments_n - assert 0 == 1
+FAILED test_gerado.py::TestTqdmUpdate::test_update_with_default_one - assert ...
+FAILED test_gerado.py::TestTqdmUpdate::test_update_negative - assert 5 == 3
+FAILED test_gerado.py::TestTqdmUpdate::test_n_advances_during_iteration - ass...
+FAILED test_gerado.py::TestTqdmSetPostfix::test_postfix_via_constructor_dict
+FAILED test_gerado.py::TestTqdmSetPostfix::test_postfix_via_constructor_string
+FAILED test_gerado.py::TestTqdmContextManager::test_context_manager_returns_self
+FAILED test_gerado.py::TestTqdmFormat::test_format_dict_contents - AttributeE...
+FAILED test_gerado.py::TestTqdmFormat::test_repr_returns_string - AttributeEr...
+FAILED test_gerado.py::TestTqdmErrorsAndEdgeCases::test_empty_iterable - Attr...
+FAILED test_gerado.py::TestTqdmErrorsAndEdgeCases::test_string_iterable - Att...
+FAILED test_gerado.py::TestTqdmErrorsAndEdgeCases::test_range_iterable - Attr...
+FAILED test_gerado.py::TestTqdmErrorsAndEdgeCases::test_dict_iterable - Attri...
+FAILED test_gerado.py::TestTqdmErrorsAndEdgeCases::test_none_iterable_with_total
+31 failed, 19 passed in 0.47s
+
+Código de saída: 1

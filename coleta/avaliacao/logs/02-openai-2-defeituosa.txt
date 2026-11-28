@@ -1,0 +1,47 @@
+Commit: bef86db56654d271838b145ad77f7040a73a7b4d
+Suíte SHA-256: 11162612fb8df5117424508abab97fbdce7b5b25615bb21393810fc44a22470f
+FFFFF............F.....................                                  [100%]
+=================================== FAILURES ===================================
+____________ test_default_meter_shows_progress_elapsed_time_and_eta ____________
+test_gerado.py:8: in test_default_meter_shows_progress_elapsed_time_and_eta
+    assert result == " 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]"
+E   AssertionError: assert None == ' 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]'
+_ test_default_bar_has_ten_columns_and_uses_requested_charset[options0-\u2588\u2588\u2588\u2588\u2588     ] _
+test_gerado.py:20: in test_default_bar_has_ten_columns_and_uses_requested_charset
+    assert tqdm.format_meter(5, 10, 2, bar_format="{bar}", **options) == expected
+E   AssertionError: assert None == '█████     '
+E    +  where None = <function tqdm.format_meter at 0x1083a2940>(5, 10, 2, bar_format='{bar}', **{})
+E    +    where <function tqdm.format_meter at 0x1083a2940> = tqdm.format_meter
+_ test_default_bar_has_ten_columns_and_uses_requested_charset[options1-#####     ] _
+test_gerado.py:20: in test_default_bar_has_ten_columns_and_uses_requested_charset
+    assert tqdm.format_meter(5, 10, 2, bar_format="{bar}", **options) == expected
+E   AssertionError: assert None == '#####     '
+E    +  where None = <function tqdm.format_meter at 0x1083a2940>(5, 10, 2, bar_format='{bar}', **{'ascii': True})
+E    +    where <function tqdm.format_meter at 0x1083a2940> = tqdm.format_meter
+_ test_default_bar_has_ten_columns_and_uses_requested_charset[options2-#####     ] _
+test_gerado.py:20: in test_default_bar_has_ten_columns_and_uses_requested_charset
+    assert tqdm.format_meter(5, 10, 2, bar_format="{bar}", **options) == expected
+E   AssertionError: assert None == '#####     '
+E    +  where None = <function tqdm.format_meter at 0x1083a2940>(5, 10, 2, bar_format='{bar}', **{'ascii': ' .#'})
+E    +    where <function tqdm.format_meter at 0x1083a2940> = tqdm.format_meter
+____________ test_partial_ascii_cell_represents_fractional_progress ____________
+test_gerado.py:24: in test_partial_ascii_cell_represents_fractional_progress
+    assert tqdm.format_meter(1, 4, 2, ascii=True, bar_format="{bar}") == "##5       "
+E   AssertionError: assert None == '##5       '
+E    +  where None = <function tqdm.format_meter at 0x1083a2940>(1, 4, 2, ascii=True, bar_format='{bar}')
+E    +    where <function tqdm.format_meter at 0x1083a2940> = tqdm.format_meter
+____ test_custom_bar_is_blank_when_total_is_unknown[None-[          ] 0% ?] ____
+test_gerado.py:105: in test_custom_bar_is_blank_when_total_is_unknown
+    assert result == expected
+E   AssertionError: assert None == '[          ] 0% ?'
+----------- generated xml file: /private/tmp/tmphbr3g7d8/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_default_meter_shows_progress_elapsed_time_and_eta
+FAILED test_gerado.py::test_default_bar_has_ten_columns_and_uses_requested_charset[options0-\u2588\u2588\u2588\u2588\u2588     ]
+FAILED test_gerado.py::test_default_bar_has_ten_columns_and_uses_requested_charset[options1-#####     ]
+FAILED test_gerado.py::test_default_bar_has_ten_columns_and_uses_requested_charset[options2-#####     ]
+FAILED test_gerado.py::test_partial_ascii_cell_represents_fractional_progress
+FAILED test_gerado.py::test_custom_bar_is_blank_when_total_is_unknown[None-[          ] 0% ?]
+6 failed, 33 passed in 0.14s
+
+Código de saída: 1

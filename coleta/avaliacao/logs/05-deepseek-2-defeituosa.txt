@@ -1,0 +1,42 @@
+Commit: 19b08ab34fdbfa0275bc5cb2430436c724c7e759
+Suíte SHA-256: bd9fe9492a8e798582daa206ab25b35a49789e29c78be8d5554e54bf1ff488ed
+..............F...F.......                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_postfix_set_via_dict ___________________________
+test_gerado.py:126: in test_postfix_set_via_dict
+    assert bar.postfix.get("a") == 1
+E   AttributeError: 'str' object has no attribute 'get'
+________________________ test_disable_none_tty_enables _________________________
+test_gerado.py:154: in test_disable_none_tty_enables
+    assert bar.disable is False
+E   assert None is False
+E    +  where None =   0%|          | 0/10 [00:00<?, ?it/s].disable
+----------- generated xml file: /private/tmp/tmp1pdkmnc4/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_postfix_set_via_dict - AttributeError: 'str' obje...
+FAILED test_gerado.py::test_disable_none_tty_enables - assert None is False
+2 failed, 24 passed in 0.21s
+Exception ignored in: <function tqdm.__del__ at 0x1062253a0>
+Traceback (most recent call last):
+  File "/private/tmp/tmp1pdkmnc4/tqdm/_tqdm.py", line 882, in __del__
+    self.close()
+  File "/private/tmp/tmp1pdkmnc4/tqdm/_tqdm.py", line 1087, in close
+    self._decr_instances(self)
+  File "/private/tmp/tmp1pdkmnc4/tqdm/_tqdm.py", line 439, in _decr_instances
+    cls._instances.remove(instance)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/_weakrefset.py", line 110, in remove
+    self.data.remove(ref(item))
+KeyError: <weakref at 0x10621f220; to 'tqdm' at 0x1060d41f0>
+Exception ignored in: <function tqdm.__del__ at 0x1062253a0>
+Traceback (most recent call last):
+  File "/private/tmp/tmp1pdkmnc4/tqdm/_tqdm.py", line 882, in __del__
+    self.close()
+  File "/private/tmp/tmp1pdkmnc4/tqdm/_tqdm.py", line 1087, in close
+    self._decr_instances(self)
+  File "/private/tmp/tmp1pdkmnc4/tqdm/_tqdm.py", line 439, in _decr_instances
+    cls._instances.remove(instance)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/_weakrefset.py", line 110, in remove
+    self.data.remove(ref(item))
+KeyError: <weakref at 0x10621fef0; to 'tqdm' at 0x105bfb4f0>
+
+Código de saída: 1

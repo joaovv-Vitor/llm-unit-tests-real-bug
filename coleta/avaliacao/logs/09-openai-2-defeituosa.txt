@@ -1,0 +1,104 @@
+Commit: 9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c
+Suíte SHA-256: d84d86a2e7e5df8916581a6a04e67f7abee65c9bda93cfe987fe3525ee6db39e
+FFFFFFFFFFFFFFFFFFF....                                                  [100%]
+=================================== FAILURES ===================================
+_________________________ test_format_sizeof[1--1.00] __________________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+_______________________ test_format_sizeof[9.5-B-9.50B] ________________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+________________________ test_format_sizeof[10-B-10.0B] ________________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+________________________ test_format_sizeof[100-B-100B] ________________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+________________________ test_format_sizeof[999-B-999B] ________________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+______________________ test_format_sizeof[1000-B-1.00kB] _______________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+______________________ test_format_sizeof[1500-B-1.50kB] _______________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+_____________________ test_format_sizeof[-1250-B--1.25kB] ______________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+_____________________ test_format_sizeof[1000000-B-1.00MB] _____________________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+____________ test_format_sizeof[1000000000000000000000000-B-1.0YB] _____________
+test_gerado.py:24: in test_format_sizeof
+    assert tqdm.format_sizeof(number, suffix).replace("K", "k") == expected
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+________ test_format_meter_renders_fractional_progress[True-##5       ] ________
+test_gerado.py:32: in test_format_meter_renders_fractional_progress
+    meter = tqdm.format_meter(1, 4, 2, ascii=ascii_mode, unit="item")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+_ test_format_meter_renders_fractional_progress[False-\u2588\u2588\u258c       ] _
+test_gerado.py:32: in test_format_meter_renders_fractional_progress
+    meter = tqdm.format_meter(1, 4, 2, ascii=ascii_mode, unit="item")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+__________________ test_format_meter_respects_requested_width __________________
+test_gerado.py:38: in test_format_meter_respects_requested_width
+    meter = tqdm.format_meter(5, 10, 5, ncols=46, ascii=True)
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+__________ test_format_meter_with_zero_columns_shows_only_statistics ___________
+test_gerado.py:49: in test_format_meter_with_zero_columns_shows_only_statistics
+    meter = tqdm.format_meter(2, 4, 2, ncols=0, ascii=True)
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+____ test_format_meter_without_usable_total_omits_percentage_and_eta[None] _____
+test_gerado.py:56: in test_format_meter_without_usable_total_omits_percentage_and_eta
+    meter = tqdm.format_meter(3, total, 2, unit="item")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+______ test_format_meter_without_usable_total_omits_percentage_and_eta[0] ______
+test_gerado.py:56: in test_format_meter_without_usable_total_omits_percentage_and_eta
+    meter = tqdm.format_meter(3, total, 2, unit="item")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+______ test_format_meter_without_usable_total_omits_percentage_and_eta[2] ______
+test_gerado.py:56: in test_format_meter_without_usable_total_omits_percentage_and_eta
+    meter = tqdm.format_meter(3, total, 2, unit="item")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+_______ test_format_meter_before_first_update_uses_unknown_rate_and_eta ________
+test_gerado.py:62: in test_format_meter_before_first_update_uses_unknown_rate_and_eta
+    meter = tqdm.format_meter(0, 4, 0, ncols=0)
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+________________ test_format_meter_scales_count_total_and_rate _________________
+test_gerado.py:68: in test_format_meter_scales_count_total_and_rate
+    meter = tqdm.format_meter(
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+----------- generated xml file: /private/tmp/tmpnezoy8w4/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_format_sizeof[1--1.00] - AttributeError: type obj...
+FAILED test_gerado.py::test_format_sizeof[9.5-B-9.50B] - AttributeError: type...
+FAILED test_gerado.py::test_format_sizeof[10-B-10.0B] - AttributeError: type ...
+FAILED test_gerado.py::test_format_sizeof[100-B-100B] - AttributeError: type ...
+FAILED test_gerado.py::test_format_sizeof[999-B-999B] - AttributeError: type ...
+FAILED test_gerado.py::test_format_sizeof[1000-B-1.00kB] - AttributeError: ty...
+FAILED test_gerado.py::test_format_sizeof[1500-B-1.50kB] - AttributeError: ty...
+FAILED test_gerado.py::test_format_sizeof[-1250-B--1.25kB] - AttributeError: ...
+FAILED test_gerado.py::test_format_sizeof[1000000-B-1.00MB] - AttributeError:...
+FAILED test_gerado.py::test_format_sizeof[1000000000000000000000000-B-1.0YB]
+FAILED test_gerado.py::test_format_meter_renders_fractional_progress[True-##5       ]
+FAILED test_gerado.py::test_format_meter_renders_fractional_progress[False-\u2588\u2588\u258c       ]
+FAILED test_gerado.py::test_format_meter_respects_requested_width - Attribute...
+FAILED test_gerado.py::test_format_meter_with_zero_columns_shows_only_statistics
+FAILED test_gerado.py::test_format_meter_without_usable_total_omits_percentage_and_eta[None]
+FAILED test_gerado.py::test_format_meter_without_usable_total_omits_percentage_and_eta[0]
+FAILED test_gerado.py::test_format_meter_without_usable_total_omits_percentage_and_eta[2]
+FAILED test_gerado.py::test_format_meter_before_first_update_uses_unknown_rate_and_eta
+FAILED test_gerado.py::test_format_meter_scales_count_total_and_rate - Attrib...
+19 failed, 4 passed in 0.21s
+
+Código de saída: 1

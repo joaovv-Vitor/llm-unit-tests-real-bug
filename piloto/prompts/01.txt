@@ -1,0 +1,24 @@
+Escreva uma suíte de testes unitários em Python usando pytest para a função apresentada abaixo. Use a interface pública indicada e verifique o comportamento esperado. O ambiente usa Python 3.9 e disponibiliza a biblioteca apresentada, pytest e a biblioteca padrão. Retorne apenas o conteúdo do arquivo de testes, em código Python.
+
+Interface pública
+from tqdm.contrib import tenumerate
+
+Implementação
+def tenumerate(iterable, start=0, total=None, tqdm_class=tqdm_auto,
+               **tqdm_kwargs):
+    """
+    Equivalent of `numpy.ndenumerate` or builtin `enumerate`.
+
+    Parameters
+    ----------
+    tqdm_class  : [default: tqdm.auto.tqdm].
+    """
+    try:
+        import numpy as np
+    except ImportError:
+        pass
+    else:
+        if isinstance(iterable, np.ndarray):
+            return tqdm_class(np.ndenumerate(iterable),
+                              total=total or len(iterable), **tqdm_kwargs)
+    return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))

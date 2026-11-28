@@ -1,0 +1,38 @@
+{
+  "inicio_utc": "2026-11-28T13:08:40.220706+00:00",
+  "caso": "03",
+  "tentativa": 2,
+  "prompt_sha256": "8b046afef2a320fb1dec1d1841b471853febfd6c6d30e74d8760e20e78e78532",
+  "modelo_solicitado": "deepseek-flash",
+  "modo_raciocinio": "disabled",
+  "limite_saida": 8192,
+  "resposta": {
+    "id": "0d9be719-22b8-42f4-90b1-2f795f15661e",
+    "object": "chat.completion",
+    "created": 1795871321,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport io\nimport sys\nimport pytest\nfrom tqdm import tqdm\n\n\n@pytest.fixture\ndef buf():\n    return io.StringIO()\n\n\ndef test_iterable_iteration_yields_all_items(buf):\n    items = list(range(10))\n    result = list(tqdm(items, file=buf, disable=False))\n    assert result == items\n\n\ndef test_iterable_len_used_as_total(buf):\n    items = [1, 2, 3, 4, 5]\n    bar = tqdm(items, file=buf, disable=False)\n    assert bar.total == 5\n    bar.close()\n\n\ndef test_iterable_without_len_total_is_none(buf):\n    class NoLen:\n        def __init__(self):\n            self._it = iter([1, 2, 3])\n        def __iter__(self):\n            return self._it\n    bar = tqdm(NoLen(), file=buf, disable=False)\n    assert bar.total is None\n    bar.close()\n\n\ndef test_explicit_total_overrides_len(buf):\n    items = [1, 2, 3, 4, 5]\n    bar = tqdm(items, total=100, file=buf, disable=False)\n    assert bar.total == 100\n    bar.close()\n\n\ndef test_infinite_total_is_normalized_to_none(buf):\n    bar = tqdm(total=float(\"inf\"), file=buf, disable=False)\n    assert bar.total is None\n    bar.close()\n\n\ndef test_initial_value_sets_n(buf):\n    bar = tqdm(total=10, initial=3, file=buf, disable=False)\n    assert bar.n == 3\n    assert bar.last_print_n == 3\n    bar.close()\n\n\ndef test_disable_true_short_circuits(buf):\n    bar = tqdm([1, 2, 3], disable=True, file=buf)\n    assert bar.disable is True\n    # When disabled, nothing is written\n    assert buf.getvalue() == \"\"\n\n\ndef test_disable_none_with_non_tty(buf):\n    # StringIO is not a TTY, so disable=None should toggle disable to True\n    bar = tqdm([1, 2, 3], disable=None, file=buf)\n    assert bar.disable is True\n\n\ndef test_disable_none_with_tty_like_file(buf):\n    class FakeTTY(io.StringIO):\n        def isatty(self):\n            return True\n    tty = FakeTTY()\n    bar = tqdm([1, 2, 3], disable=None, file=tty)\n    assert bar.disable is False\n    bar.close()\n\n\ndef test_desc_stored_and_written(buf):\n    bar = tqdm(total=5, desc=\"Processing\", file=buf, disable=False)\n    assert bar.desc == \"Processing\"\n    bar.refresh()\n    bar.close()\n    assert \"Processing\" in buf.getvalue()\n\n\ndef test_empty_desc_default(buf):\n    bar = tqdm(total=5, file=buf, disable=False)\n    assert bar.desc == \"\"\n    bar.close()\n\n\ndef test_progress_increments_n(buf):\n    bar = tqdm(total=5, file=buf, disable=False)\n    for _ in range(5):\n        bar.update(1)\n    assert bar.n == 5\n    bar.close()\n\n\ndef test_len_method_with_total(buf):\n    bar = tqdm(total=7, file=buf, disable=False)\n    assert len(bar) == 7\n    bar.close()\n\n\ndef test_len_method_with_iterable(buf):\n    bar = tqdm([1, 2, 3, 4], file=buf, disable=False)\n    assert len(bar) == 4\n    bar.close()\n\n\ndef test_len_method_with_shape_object(buf):\n    class Shaped:\n        shape = (42,)\n        def __iter__(self):\n            return iter(range(42))\n    bar = tqdm(Shaped(), file=buf, disable=False)\n    assert len(bar) == 42\n    bar.close()\n\n\ndef test_postfix_dict_applied(buf):\n    bar = tqdm(total=5, postfix={\"loss\": 0.5}, file=buf, disable=False)\n    assert isinstance(bar.postfix, dict)\n    assert bar.postfix.get(\"loss\") == 0.5\n    bar.close()\n\n\ndef test_unknown_kwarg_raises(buf):\n    from tqdm import TqdmKeyError\n    with pytest.raises(TqdmKeyError):\n        tqdm(total=5, unknown_option=True, file=buf, disable=False)\n\n\ndef test_nested_kwarg_raises_deprecation(buf):\n    from tqdm import TqdmDeprecationWarning\n    with pytest.raises(TqdmDeprecationWarning):\n        tqdm(total=5, nested=True, file=buf, disable=False)\n\n\ndef test_defaults_ascii_on_stringio(buf):\n    # StringIO likely triggers non-unicode support -> ascii True\n    bar = tqdm(total=5, file=buf, disable=False)\n    # ascii should be a bool-like value; just ensure attribute exists\n    assert hasattr(bar, \"ascii\")\n    bar.close()\n\n\ndef test_iteration_emits_progress_content(buf):\n    list(tqdm(range(3), file=buf, disable=False, mininterval=0, miniters=1))\n    output = buf.getvalue()\n    # At minimum the bar writes something to the file\n    assert len(output) > 0\n\n\ndef test_leave_false_clears_bar(buf):\n    for _ in tqdm(range(3), leave=False, file=buf, disable=False,\n                  mininterval=0, miniters=1):\n        pass\n    # With leave=False, final output should be cleared (ends with '\\r' + spaces\n    # or just a '\\r'), so simply verify it doesn't crash and produced output.\n    assert isinstance(buf.getvalue(), str)\n\n\ndef test_total_none_iterable_returns_items(buf):\n    class NoLen:\n        def __iter__(self):\n            return iter([\"a\", \"b\", \"c\"])\n    result = list(tqdm(NoLen(), file=buf, disable=False))\n    assert result == [\"a\", \"b\", \"c\"]\n\n\ndef test_unit_stored(buf):\n    bar = tqdm(total=10, unit=\"files\", file=buf, disable=False)\n    assert bar.unit == \"files\"\n    bar.close()\n\n\ndef test_returns_self_when_iterated(buf):\n    items = [1, 2, 3]\n    bar = tqdm(items, file=buf, disable=False)\n    assert iter(bar) is bar\n    bar.close()\n```"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2577,
+      "completion_tokens": 1447,
+      "total_tokens": 4024,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2577
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "extracao": "extraida"
+}

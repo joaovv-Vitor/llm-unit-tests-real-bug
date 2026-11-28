@@ -1,0 +1,81 @@
+Commit: caefe02fd6f3165e5634460ab20caf4c60400120
+Suíte SHA-256: 372b36b65d13fdec1446b9fc17b92a1873dfb59b07a2080fb5ef9394d0d24256
+.....FFFFFFF.F....                                                       [100%]
+=================================== FAILURES ===================================
+______ test_passes_input_through_and_reports_final_count[extra_args0--0] _______
+test_gerado.py:77: in test_passes_input_through_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =False : bool
+_ test_passes_input_through_and_reports_final_count[extra_args1-alfa\n\nbeta-3] _
+test_gerado.py:77: in test_passes_input_through_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =False : bool
+_ test_passes_input_through_and_reports_final_count[extra_args2-alfa\nbeta\n-2] _
+test_gerado.py:77: in test_passes_input_through_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =False : bool
+_ test_passes_input_through_and_reports_final_count[extra_args3-abc;;def;ghi-4] _
+test_gerado.py:77: in test_passes_input_through_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =False : bool
+____ test_passes_input_through_and_reports_final_count[extra_args4-a;b;-2] _____
+test_gerado.py:77: in test_passes_input_through_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =False : bool
+__ test_passes_input_through_and_reports_final_count[extra_args5-ab\ncdef-7] ___
+test_gerado.py:77: in test_passes_input_through_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =False : bool
+__ test_passes_input_through_and_reports_final_count[extra_args6-ab\ncdef-2] ___
+test_gerado.py:77: in test_passes_input_through_and_reports_final_count
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =False : bool
+_________ test_disable_suppresses_progress_and_preserves_output[flag1] _________
+test_gerado.py:90: in test_disable_suppresses_progress_and_preserves_output
+    main(fp=progress)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =True : bool
+----------- generated xml file: /private/tmp/tmp3b8r50kv/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_passes_input_through_and_reports_final_count[extra_args0--0]
+FAILED test_gerado.py::test_passes_input_through_and_reports_final_count[extra_args1-alfa\n\nbeta-3]
+FAILED test_gerado.py::test_passes_input_through_and_reports_final_count[extra_args2-alfa\nbeta\n-2]
+FAILED test_gerado.py::test_passes_input_through_and_reports_final_count[extra_args3-abc;;def;ghi-4]
+FAILED test_gerado.py::test_passes_input_through_and_reports_final_count[extra_args4-a;b;-2]
+FAILED test_gerado.py::test_passes_input_through_and_reports_final_count[extra_args5-ab\ncdef-7]
+FAILED test_gerado.py::test_passes_input_through_and_reports_final_count[extra_args6-ab\ncdef-2]
+FAILED test_gerado.py::test_disable_suppresses_progress_and_preserves_output[flag1]
+8 failed, 10 passed in 0.22s
+
+Código de saída: 1

@@ -1,0 +1,22 @@
+Commit do código: 9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c
+Commit do teste: d877c1dfb4739852105f7b967a8fceb869ac5042
+Testes: ['tqdm/tests/tests_tqdm.py::test_si_format', 'tqdm/tests/tests_tqdm.py::test_update']
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_si_format ________________________________
+tqdm/tests/tests_tqdm.py:52: in test_si_format
+    assert '10.0K ' in format_meter(1, 9999, 1, unit_scale=True)
+E   AssertionError: assert '10.0K ' in '  0%|          | 1.00/10.00K [00:01<2:46:38, 1.00it/s]'
+E    +  where '  0%|          | 1.00/10.00K [00:01<2:46:38, 1.00it/s]' = format_meter(1, 9999, 1, unit_scale=True)
+_________________________________ test_update __________________________________
+tqdm/tests/tests_tqdm.py:195: in test_update
+    assert len(progressbar) == 2
+/var/folders/nq/gl05y6_n1h53wwmn8gj0hh3c0000gn/T/tmpkpucwi9_/tqdm/_tqdm.py:363: in __len__
+    return len(self.iterable)
+E   TypeError: object of type 'NoneType' has no len()
+=========================== short test summary info ============================
+FAILED tqdm/tests/tests_tqdm.py::test_si_format - AssertionError: assert '10....
+FAILED tqdm/tests/tests_tqdm.py::test_update - TypeError: object of type 'Non...
+2 failed in 0.15s
+
+Código de saída: 1

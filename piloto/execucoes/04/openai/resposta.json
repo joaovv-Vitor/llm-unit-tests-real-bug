@@ -1,0 +1,41 @@
+{
+  "inicio_utc": "2026-11-28T12:04:20.909185+00:00",
+  "prompt_sha256": "99dfce0b4d6b46772b98eb9ee0b7c3b737abd463ebbfe42af18b1caa906debdf",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "interface": "Codex CLI",
+  "limite_saida": null,
+  "raciocinio_solicitado": "low",
+  "resposta": {
+    "texto": "import pytest\nfrom tqdm import tqdm\n\n\n@pytest.mark.parametrize(\n    (\"ascii_bar\", \"expected_bar\"),\n    [\n        (False, \"██▌       \"),\n        (True, \"##5       \"),\n    ],\n)\ndef test_default_bar_renders_fractional_progress(ascii_bar, expected_bar):\n    assert tqdm.format_meter(1, 4, 2, ascii=ascii_bar) == (\n        f\" 25%|{expected_bar}| 1/4 [00:02<00:06,  2.00s/it]\"\n    )\n\n\n@pytest.mark.parametrize(\n    (\"n\", \"expected\"),\n    [\n        (0, \"  0%|          | 0/4 [00:00<?, ?it/s]\"),\n        (4, \"100%|██████████| 4/4 [00:02<00:00,  2.00it/s]\"),\n    ],\n)\ndef test_bar_at_start_and_completion(n, expected):\n    assert tqdm.format_meter(n, 4, 0 if n == 0 else 2) == expected\n\n\n@pytest.mark.parametrize(\"prefix\", [\"Download\", \"Download: \"])\ndef test_zero_columns_shows_only_statistics(prefix):\n    assert tqdm.format_meter(\n        2, 8, 4, ncols=0, prefix=prefix, unit=\"file\", postfix=\"cached\"\n    ) == \"Download:  25% 2/8 [00:04<00:12,  2.00s/file, cached]\"\n\n\n@pytest.mark.parametrize(\"total\", [None, 0, 2])\ndef test_missing_zero_or_exceeded_total_shows_basic_statistics(total):\n    assert tqdm.format_meter(\n        3, total, 2, prefix=\"Read\", unit=\"row\", postfix=\"cached\"\n    ) == \"Read: 3row [00:02,  1.50row/s, cached]\"\n\n\ndef test_manual_rate_controls_display_and_eta():\n    assert tqdm.format_meter(4, 10, 2, ncols=0, rate=1) == (\n        \" 40% 4/10 [00:02<00:06,  1.00it/s]\"\n    )\n\n\ndef test_explicit_zero_rate_leaves_eta_unknown():\n    assert tqdm.format_meter(4, 10, 2, ncols=0, rate=0) == (\n        \" 40% 4/10 [00:02<?, ?it/s]\"\n    )\n\n\n@pytest.mark.parametrize(\n    (\"unit_divisor\", \"expected\"),\n    [\n        (1000, \"2.05k/4.10k\"),\n        (1024, \"2.00k/4.00k\"),\n    ],\n)\ndef test_si_scaling_respects_divisor_for_counts(unit_divisor, expected):\n    assert tqdm.format_meter(\n        2048,\n        4096,\n        2,\n        unit_scale=True,\n        unit_divisor=unit_divisor,\n        bar_format=\"{n_fmt}/{total_fmt}\",\n    ) == expected\n\n\ndef test_numeric_scaling_applies_to_counts_and_manual_rate():\n    assert tqdm.format_meter(\n        2, 8, 4, ncols=0, unit_scale=2.5, rate=2, unit=\"B\"\n    ) == \" 25% 5.0/20.0 [00:04<00:03,  5.00B/s]\"\n\n\n@pytest.mark.parametrize(\n    (\"prefix\", \"expected\"),\n    [\n        (\"\", \"2/8 (25%) 4s/12s rows [batch 3]\"),\n        (\"Read\", \"Read: 2/8 (25%) 4s/12s rows [batch 3]\"),\n    ],\n)\ndef test_custom_format_uses_public_fields_and_extra_values(prefix, expected):\n    assert tqdm.format_meter(\n        2,\n        8,\n        4,\n        prefix=prefix,\n        unit=\"rows\",\n        bar_format=(\n            \"{desc}: {n}/{total} ({percentage:.0f}%) \"\n            \"{elapsed_s:g}s/{remaining_s:g}s {unit} [batch {batch}]\"\n        ),\n        batch=3,\n    ) == expected\n\n\ndef test_custom_bar_uses_columns_left_after_surrounding_text():\n    meter = tqdm.format_meter(\n        3, 8, 2, ncols=6, ascii=True, bar_format=\"[{bar}]\"\n    )\n\n    assert meter == \"[#5  ]\"\n    assert len(meter) == 6",
+    "eventos": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a2220a-c5db-72a1-8a48-52d303000f29"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "import pytest\nfrom tqdm import tqdm\n\n\n@pytest.mark.parametrize(\n    (\"ascii_bar\", \"expected_bar\"),\n    [\n        (False, \"██▌       \"),\n        (True, \"##5       \"),\n    ],\n)\ndef test_default_bar_renders_fractional_progress(ascii_bar, expected_bar):\n    assert tqdm.format_meter(1, 4, 2, ascii=ascii_bar) == (\n        f\" 25%|{expected_bar}| 1/4 [00:02<00:06,  2.00s/it]\"\n    )\n\n\n@pytest.mark.parametrize(\n    (\"n\", \"expected\"),\n    [\n        (0, \"  0%|          | 0/4 [00:00<?, ?it/s]\"),\n        (4, \"100%|██████████| 4/4 [00:02<00:00,  2.00it/s]\"),\n    ],\n)\ndef test_bar_at_start_and_completion(n, expected):\n    assert tqdm.format_meter(n, 4, 0 if n == 0 else 2) == expected\n\n\n@pytest.mark.parametrize(\"prefix\", [\"Download\", \"Download: \"])\ndef test_zero_columns_shows_only_statistics(prefix):\n    assert tqdm.format_meter(\n        2, 8, 4, ncols=0, prefix=prefix, unit=\"file\", postfix=\"cached\"\n    ) == \"Download:  25% 2/8 [00:04<00:12,  2.00s/file, cached]\"\n\n\n@pytest.mark.parametrize(\"total\", [None, 0, 2])\ndef test_missing_zero_or_exceeded_total_shows_basic_statistics(total):\n    assert tqdm.format_meter(\n        3, total, 2, prefix=\"Read\", unit=\"row\", postfix=\"cached\"\n    ) == \"Read: 3row [00:02,  1.50row/s, cached]\"\n\n\ndef test_manual_rate_controls_display_and_eta():\n    assert tqdm.format_meter(4, 10, 2, ncols=0, rate=1) == (\n        \" 40% 4/10 [00:02<00:06,  1.00it/s]\"\n    )\n\n\ndef test_explicit_zero_rate_leaves_eta_unknown():\n    assert tqdm.format_meter(4, 10, 2, ncols=0, rate=0) == (\n        \" 40% 4/10 [00:02<?, ?it/s]\"\n    )\n\n\n@pytest.mark.parametrize(\n    (\"unit_divisor\", \"expected\"),\n    [\n        (1000, \"2.05k/4.10k\"),\n        (1024, \"2.00k/4.00k\"),\n    ],\n)\ndef test_si_scaling_respects_divisor_for_counts(unit_divisor, expected):\n    assert tqdm.format_meter(\n        2048,\n        4096,\n        2,\n        unit_scale=True,\n        unit_divisor=unit_divisor,\n        bar_format=\"{n_fmt}/{total_fmt}\",\n    ) == expected\n\n\ndef test_numeric_scaling_applies_to_counts_and_manual_rate():\n    assert tqdm.format_meter(\n        2, 8, 4, ncols=0, unit_scale=2.5, rate=2, unit=\"B\"\n    ) == \" 25% 5.0/20.0 [00:04<00:03,  5.00B/s]\"\n\n\n@pytest.mark.parametrize(\n    (\"prefix\", \"expected\"),\n    [\n        (\"\", \"2/8 (25%) 4s/12s rows [batch 3]\"),\n        (\"Read\", \"Read: 2/8 (25%) 4s/12s rows [batch 3]\"),\n    ],\n)\ndef test_custom_format_uses_public_fields_and_extra_values(prefix, expected):\n    assert tqdm.format_meter(\n        2,\n        8,\n        4,\n        prefix=prefix,\n        unit=\"rows\",\n        bar_format=(\n            \"{desc}: {n}/{total} ({percentage:.0f}%) \"\n            \"{elapsed_s:g}s/{remaining_s:g}s {unit} [batch {batch}]\"\n        ),\n        batch=3,\n    ) == expected\n\n\ndef test_custom_bar_uses_columns_left_after_surrounding_text():\n    meter = tqdm.format_meter(\n        3, 8, 2, ncols=6, ascii=True, bar_format=\"[{bar}]\"\n    )\n\n    assert meter == \"[#5  ]\"\n    assert len(meter) == 6"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 14444,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1115,
+          "reasoning_output_tokens": 163
+        }
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "versao_codex": "codex-cli 0.172.0"
+  }
+}

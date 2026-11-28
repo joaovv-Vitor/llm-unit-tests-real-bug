@@ -1,0 +1,30 @@
+Commit do código: 08b8ad1ff3bd003ef8309faaa0cc108ffa40317d
+Commit do teste: cae9d139c6df5614be3bf6e25ccbd600ee3286dc
+Testes: ['tqdm/tests/tests_tqdm.py::test_format_meter']
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_format_meter _______________________________
+tqdm/tests/tests_tqdm.py:218: in test_format_meter
+    assert format_meter(20, 100, 12, ncols=13, rate=8.1,
+E   AssertionError: assert ' 20%|▏| 20/1...9,  8.10it/s]' == ' 20%|▏|20/100'
+E     -  20%|▏|20/100
+E     +  20%|▏| 20/100 [00:12<00:09,  8.10it/s]
+=============================== warnings summary ===============================
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142: DeprecationWarning: invalid escape sequence \.
+    """nose configuration.
+
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    from imp import find_module, load_module, acquire_lock, release_lock
+
+../../../../../../../var/folders/nq/gl05y6_n1h53wwmn8gj0hh3c0000gn/T/tmpq99yl9l7/tqdm/_main.py:59
+  /var/folders/nq/gl05y6_n1h53wwmn8gj0hh3c0000gn/T/tmpq99yl9l7/tqdm/_main.py:59: DeprecationWarning: invalid escape sequence \s
+    argv = re.split('\s*(--\S+)[=\s]*', ' '.join(sys.argv[1:]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tqdm/tests/tests_tqdm.py::test_format_meter - AssertionError: assert '...
+1 failed, 3 warnings in 0.76s
+
+Código de saída: 1

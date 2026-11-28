@@ -1,0 +1,43 @@
+{
+  "inicio_utc": "2026-11-28T13:09:10.556890+00:00",
+  "caso": "05",
+  "tentativa": 2,
+  "prompt_sha256": "a4e4f88c0c426919c76317d8546d0fe6f419a24ea216e6938750f1f321329dff",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "modo_raciocinio": "low",
+  "limite_saida": null,
+  "resposta": {
+    "texto": "```python\nfrom io import StringIO\n\nimport pytest\nfrom tqdm import tqdm\n\n\nclass IterableComShape:\n    shape = (7, 2)\n\n    def __iter__(self):\n        return iter((\"a\", \"b\", \"c\"))\n\n    def __len__(self):\n        return 3\n\n\n@pytest.mark.parametrize(\"total\", [0, 5])\ndef test_len_sem_iteravel_retorna_total_explicito(total):\n    with tqdm(total=total, file=StringIO()) as barra:\n        assert len(barra) == total\n\n\ndef test_len_sem_iteravel_e_sem_total_levanta_type_error():\n    with tqdm(file=StringIO()) as barra:\n        with pytest.raises(TypeError):\n            len(barra)\n\n\n@pytest.mark.parametrize(\"itens\", [[], [\"a\", \"b\", \"c\"]])\ndef test_len_usa_comprimento_do_iteravel(itens):\n    with tqdm(itens, file=StringIO()) as barra:\n        assert len(barra) == len(itens)\n\n\ndef test_len_prefere_comprimento_do_iteravel_ao_total_explicito():\n    itens = [\"a\", \"b\", \"c\"]\n\n    with tqdm(itens, total=10, file=StringIO()) as barra:\n        assert len(barra) == 3\n\n\n@pytest.mark.parametrize(\"total\", [None, 10])\ndef test_len_prefere_primeira_dimensao_de_shape(total):\n    with tqdm(IterableComShape(), total=total, file=StringIO()) as barra:\n        assert len(barra) == 7\n\n\ndef test_len_usa_total_explicito_quando_iteravel_nao_tem_len():\n    itens = (item for item in (\"a\", \"b\", \"c\"))\n\n    with tqdm(itens, total=8, file=StringIO()) as barra:\n        assert len(barra) == 8\n        assert list(barra) == [\"a\", \"b\", \"c\"]\n\n\ndef test_len_de_gerador_sem_total_levanta_type_error_sem_consumir_itens():\n    itens = (item for item in (\"a\", \"b\", \"c\"))\n\n    with tqdm(itens, file=StringIO()) as barra:\n        with pytest.raises(TypeError):\n            len(barra)\n        assert [item for item in barra] == [\"a\", \"b\", \"c\"]\n\n\ndef test_len_permanece_constante_durante_iteracao():\n    with tqdm([\"a\", \"b\", \"c\"], file=StringIO()) as barra:\n        iterador = iter(barra)\n        assert next(iterador) == \"a\"\n        assert len(barra) == 3\n        assert list(iterador) == [\"b\", \"c\"]\n\n\ndef test_saida_mostra_contador_inicial_e_final():\n    saida = StringIO()\n\n    with tqdm(\n        [\"a\", \"b\"],\n        total=5,\n        initial=3,\n        desc=\"Processando\",\n        bar_format=\"{desc} {n_fmt}/{total_fmt}\",\n        file=saida,\n        leave=True,\n    ) as barra:\n        assert \"Processando 3/5\" in saida.getvalue()\n        assert list(barra) == [\"a\", \"b\"]\n\n    assert saida.getvalue().rstrip().endswith(\"Processando 5/5\")\n\n\n@pytest.mark.parametrize(\"disable\", [True, None], ids=[\"explicito\", \"nao_tty\"])\ndef test_barra_desabilitada_preserva_iteracao_e_nao_escreve(disable):\n    saida = StringIO()\n    itens = [\"a\", \"b\", \"c\"]\n\n    with tqdm(itens, file=saida, disable=disable) as barra:\n        assert len(barra) == 3\n        assert list(barra) == itens\n\n    assert saida.getvalue() == \"\"\n```",
+    "eventos": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a22246-2034-7202-be5d-f916fdbd7116"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "```python\nfrom io import StringIO\n\nimport pytest\nfrom tqdm import tqdm\n\n\nclass IterableComShape:\n    shape = (7, 2)\n\n    def __iter__(self):\n        return iter((\"a\", \"b\", \"c\"))\n\n    def __len__(self):\n        return 3\n\n\n@pytest.mark.parametrize(\"total\", [0, 5])\ndef test_len_sem_iteravel_retorna_total_explicito(total):\n    with tqdm(total=total, file=StringIO()) as barra:\n        assert len(barra) == total\n\n\ndef test_len_sem_iteravel_e_sem_total_levanta_type_error():\n    with tqdm(file=StringIO()) as barra:\n        with pytest.raises(TypeError):\n            len(barra)\n\n\n@pytest.mark.parametrize(\"itens\", [[], [\"a\", \"b\", \"c\"]])\ndef test_len_usa_comprimento_do_iteravel(itens):\n    with tqdm(itens, file=StringIO()) as barra:\n        assert len(barra) == len(itens)\n\n\ndef test_len_prefere_comprimento_do_iteravel_ao_total_explicito():\n    itens = [\"a\", \"b\", \"c\"]\n\n    with tqdm(itens, total=10, file=StringIO()) as barra:\n        assert len(barra) == 3\n\n\n@pytest.mark.parametrize(\"total\", [None, 10])\ndef test_len_prefere_primeira_dimensao_de_shape(total):\n    with tqdm(IterableComShape(), total=total, file=StringIO()) as barra:\n        assert len(barra) == 7\n\n\ndef test_len_usa_total_explicito_quando_iteravel_nao_tem_len():\n    itens = (item for item in (\"a\", \"b\", \"c\"))\n\n    with tqdm(itens, total=8, file=StringIO()) as barra:\n        assert len(barra) == 8\n        assert list(barra) == [\"a\", \"b\", \"c\"]\n\n\ndef test_len_de_gerador_sem_total_levanta_type_error_sem_consumir_itens():\n    itens = (item for item in (\"a\", \"b\", \"c\"))\n\n    with tqdm(itens, file=StringIO()) as barra:\n        with pytest.raises(TypeError):\n            len(barra)\n        assert [item for item in barra] == [\"a\", \"b\", \"c\"]\n\n\ndef test_len_permanece_constante_durante_iteracao():\n    with tqdm([\"a\", \"b\", \"c\"], file=StringIO()) as barra:\n        iterador = iter(barra)\n        assert next(iterador) == \"a\"\n        assert len(barra) == 3\n        assert list(iterador) == [\"b\", \"c\"]\n\n\ndef test_saida_mostra_contador_inicial_e_final():\n    saida = StringIO()\n\n    with tqdm(\n        [\"a\", \"b\"],\n        total=5,\n        initial=3,\n        desc=\"Processando\",\n        bar_format=\"{desc} {n_fmt}/{total_fmt}\",\n        file=saida,\n        leave=True,\n    ) as barra:\n        assert \"Processando 3/5\" in saida.getvalue()\n        assert list(barra) == [\"a\", \"b\"]\n\n    assert saida.getvalue().rstrip().endswith(\"Processando 5/5\")\n\n\n@pytest.mark.parametrize(\"disable\", [True, None], ids=[\"explicito\", \"nao_tty\"])\ndef test_barra_desabilitada_preserva_iteracao_e_nao_escreve(disable):\n    saida = StringIO()\n    itens = [\"a\", \"b\", \"c\"]\n\n    with tqdm(itens, file=saida, disable=disable) as barra:\n        assert len(barra) == 3\n        assert list(barra) == itens\n\n    assert saida.getvalue() == \"\"\n```"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 14702,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 823,
+          "reasoning_output_tokens": 26
+        }
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "versao_codex": "codex-cli 0.172.0"
+  },
+  "extracao": "extraida"
+}

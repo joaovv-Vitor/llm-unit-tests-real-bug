@@ -1,0 +1,43 @@
+{
+  "inicio_utc": "2026-11-28T13:09:31.721532+00:00",
+  "caso": "08",
+  "tentativa": 2,
+  "prompt_sha256": "79f89a0324b7945da3b32a02accdd526654d43c753a4a6de04d7fa355440a091",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "modo_raciocinio": "low",
+  "limite_saida": null,
+  "resposta": {
+    "texto": "```python\nimport pytest\nfrom tqdm import tqdm\n\n\n@pytest.mark.parametrize(\n    (\"n\", \"expected_bar\"),\n    [\n        (0, \" \" * 10),\n        (1, \"5\" + \" \" * 9),\n        (5, \"##5\" + \" \" * 7),\n        (20, \"#\" * 10),\n    ],\n)\ndef test_format_meter_ascii_bar(n, expected_bar):\n    result = tqdm.format_meter(n, 20, 10, ascii=True, rate=2)\n\n    percentage, bar, _ = result.split(\"|\")\n    assert percentage == f\"{n / 20:3.0%}\"\n    assert bar == expected_bar\n\n\ndef test_format_meter_uses_unicode_by_default():\n    result = tqdm.format_meter(5, 20, 10, rate=2)\n\n    _, bar, _ = result.split(\"|\")\n    assert bar == \"██▌\" + \" \" * 7\n\n\n@pytest.mark.parametrize(\n    (\"rate\", \"expected\"),\n    [\n        (None, \" 50%|#####     | 4/8 [00:02<00:02,  2.00it/s]\"),\n        (1, \" 50%|#####     | 4/8 [00:02<00:04,  1.00it/s]\"),\n        (0.5, \" 50%|#####     | 4/8 [00:02<00:08,  2.00s/it]\"),\n    ],\n)\ndef test_format_meter_rate_and_eta(rate, expected):\n    assert tqdm.format_meter(4, 8, 2, ascii=True, rate=rate) == expected\n\n\ndef test_format_meter_reports_unknown_rate_and_eta_without_elapsed_time():\n    result = tqdm.format_meter(0, 8, 0, ascii=True)\n\n    assert result == \"  0%|          | 0/8 [00:00<?, ?it/s]\"\n\n\n@pytest.mark.parametrize(\"total\", [None, 0, 3])\ndef test_format_meter_shows_basic_stats_without_a_valid_total(total):\n    result = tqdm.format_meter(\n        4, total, 2, prefix=\"Cópia: \", unit=\"B\", ascii=True\n    )\n\n    assert result == \"Cópia: 4B [00:02,  2.00B/s]\"\n\n\ndef test_format_meter_omits_bar_when_ncols_is_zero():\n    result = tqdm.format_meter(\n        4, 8, 2, ncols=0, prefix=\"Cópia: \", unit=\"B\", ascii=True\n    )\n\n    assert result == \"Cópia:  50% 4/8 [00:02<00:02,  2.00B/s]\"\n\n\ndef test_format_meter_fits_bar_into_available_width():\n    result = tqdm.format_meter(\n        4, 8, 2, ncols=44, prefix=\"Job: \", ascii=True\n    )\n\n    assert len(result) == 44\n    assert result == \"Job:  50%|####5    | 4/8 [00:02<00:02,  2.00it/s]\"\n\n\ndef test_format_meter_keeps_at_least_one_bar_character():\n    result = tqdm.format_meter(4, 8, 2, ncols=1, ascii=True)\n\n    assert result == \" 50%|5| 4/8 [00:02<00:02,  2.00it/s]\"\n\n\ndef test_format_meter_scales_counts_and_rate():\n    result = tqdm.format_meter(\n        1500, 3_000_000, 1, unit=\"B\", unit_scale=True,\n        bar_format=\"{n_fmt}/{total_fmt} {rate_fmt}\",\n    )\n\n    assert result == \"1.50k/3.00M 1.50kB/s\"\n\n\ndef test_format_meter_exposes_stats_to_custom_format():\n    result = tqdm.format_meter(\n        3, 8, 2, prefix=\"Job\", unit=\"B\", rate=0.5,\n        bar_format=(\n            \"{desc} {n}/{total} {percentage:.1f}% \"\n            \"{elapsed}/{remaining} {rate:.2f} {rate_noinv:.2f} {rate_fmt}\"\n        ),\n    )\n\n    assert result == \"Job 3/8 37.5% 00:02/00:10 2.00 0.50  2.00s/B\"\n\n\ndef test_format_meter_fits_custom_bar_between_formatted_fields():\n    result = tqdm.format_meter(\n        4, 8, 2, ncols=12, ascii=True, bar_format=\"{n}[{bar}]{total}\"\n    )\n\n    assert result == \"4[####    ]8\"\n```",
+    "eventos": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a22246-72f6-7f80-8b48-56073fd1faff"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "```python\nimport pytest\nfrom tqdm import tqdm\n\n\n@pytest.mark.parametrize(\n    (\"n\", \"expected_bar\"),\n    [\n        (0, \" \" * 10),\n        (1, \"5\" + \" \" * 9),\n        (5, \"##5\" + \" \" * 7),\n        (20, \"#\" * 10),\n    ],\n)\ndef test_format_meter_ascii_bar(n, expected_bar):\n    result = tqdm.format_meter(n, 20, 10, ascii=True, rate=2)\n\n    percentage, bar, _ = result.split(\"|\")\n    assert percentage == f\"{n / 20:3.0%}\"\n    assert bar == expected_bar\n\n\ndef test_format_meter_uses_unicode_by_default():\n    result = tqdm.format_meter(5, 20, 10, rate=2)\n\n    _, bar, _ = result.split(\"|\")\n    assert bar == \"██▌\" + \" \" * 7\n\n\n@pytest.mark.parametrize(\n    (\"rate\", \"expected\"),\n    [\n        (None, \" 50%|#####     | 4/8 [00:02<00:02,  2.00it/s]\"),\n        (1, \" 50%|#####     | 4/8 [00:02<00:04,  1.00it/s]\"),\n        (0.5, \" 50%|#####     | 4/8 [00:02<00:08,  2.00s/it]\"),\n    ],\n)\ndef test_format_meter_rate_and_eta(rate, expected):\n    assert tqdm.format_meter(4, 8, 2, ascii=True, rate=rate) == expected\n\n\ndef test_format_meter_reports_unknown_rate_and_eta_without_elapsed_time():\n    result = tqdm.format_meter(0, 8, 0, ascii=True)\n\n    assert result == \"  0%|          | 0/8 [00:00<?, ?it/s]\"\n\n\n@pytest.mark.parametrize(\"total\", [None, 0, 3])\ndef test_format_meter_shows_basic_stats_without_a_valid_total(total):\n    result = tqdm.format_meter(\n        4, total, 2, prefix=\"Cópia: \", unit=\"B\", ascii=True\n    )\n\n    assert result == \"Cópia: 4B [00:02,  2.00B/s]\"\n\n\ndef test_format_meter_omits_bar_when_ncols_is_zero():\n    result = tqdm.format_meter(\n        4, 8, 2, ncols=0, prefix=\"Cópia: \", unit=\"B\", ascii=True\n    )\n\n    assert result == \"Cópia:  50% 4/8 [00:02<00:02,  2.00B/s]\"\n\n\ndef test_format_meter_fits_bar_into_available_width():\n    result = tqdm.format_meter(\n        4, 8, 2, ncols=44, prefix=\"Job: \", ascii=True\n    )\n\n    assert len(result) == 44\n    assert result == \"Job:  50%|####5    | 4/8 [00:02<00:02,  2.00it/s]\"\n\n\ndef test_format_meter_keeps_at_least_one_bar_character():\n    result = tqdm.format_meter(4, 8, 2, ncols=1, ascii=True)\n\n    assert result == \" 50%|5| 4/8 [00:02<00:02,  2.00it/s]\"\n\n\ndef test_format_meter_scales_counts_and_rate():\n    result = tqdm.format_meter(\n        1500, 3_000_000, 1, unit=\"B\", unit_scale=True,\n        bar_format=\"{n_fmt}/{total_fmt} {rate_fmt}\",\n    )\n\n    assert result == \"1.50k/3.00M 1.50kB/s\"\n\n\ndef test_format_meter_exposes_stats_to_custom_format():\n    result = tqdm.format_meter(\n        3, 8, 2, prefix=\"Job\", unit=\"B\", rate=0.5,\n        bar_format=(\n            \"{desc} {n}/{total} {percentage:.1f}% \"\n            \"{elapsed}/{remaining} {rate:.2f} {rate_noinv:.2f} {rate_fmt}\"\n        ),\n    )\n\n    assert result == \"Job 3/8 37.5% 00:02/00:10 2.00 0.50  2.00s/B\"\n\n\ndef test_format_meter_fits_custom_bar_between_formatted_fields():\n    result = tqdm.format_meter(\n        4, 8, 2, ncols=12, ascii=True, bar_format=\"{n}[{bar}]{total}\"\n    )\n\n    assert result == \"4[####    ]8\"\n```"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 14043,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1068,
+          "reasoning_output_tokens": 47
+        }
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "versao_codex": "codex-cli 0.172.0"
+  },
+  "extracao": "extraida"
+}

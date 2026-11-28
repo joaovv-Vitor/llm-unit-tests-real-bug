@@ -1,0 +1,165 @@
+Commit: bef86db56654d271838b145ad77f7040a73a7b4d
+Suíte SHA-256: 46d03120a5b1fa6514d38ef8cde557a861aa82c244405590f6bf7e0037f06341
+FFFFF.FFFFFFFFFFFFFF.....FFFFFFF..........F...........F.                 [100%]
+=================================== FAILURES ===================================
+__________________ TestFormatMeterBasics.test_returns_string ___________________
+test_gerado.py:22: in test_returns_string
+    assert isinstance(out, str)
+E   assert False
+E    +  where False = isinstance(None, str)
+________ TestFormatMeterBasics.test_simple_progress_contains_fractions _________
+test_gerado.py:26: in test_simple_progress_contains_fractions
+    assert "5/10" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+___________________ TestFormatMeterBasics.test_zero_progress ___________________
+test_gerado.py:31: in test_zero_progress
+    assert "0/10" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+___________________ TestFormatMeterBasics.test_full_progress ___________________
+test_gerado.py:36: in test_full_progress
+    assert "10/10" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+___________ TestFormatMeterBasics.test_no_total_shows_question_mark ____________
+test_gerado.py:41: in test_no_total_shows_question_mark
+    assert "5/?" in out
+E   AssertionError: assert '5/?' in '5it [00:01,  5.00it/s]'
+____________ TestFormatMeterBasics.test_total_none_with_bar_format _____________
+test_gerado.py:49: in test_total_none_with_bar_format
+    assert "5/?" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+__________________ TestFormatMeterBasics.test_prefix_appears ___________________
+test_gerado.py:53: in test_prefix_appears
+    assert "Loading" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_________ TestFormatMeterBasics.test_prefix_with_colon_not_duplicated __________
+test_gerado.py:59: in test_prefix_with_colon_not_duplicated
+    assert "Loading: :" not in out
+E   TypeError: argument of type 'NoneType' is not iterable
+______________ TestFormatMeterBasics.test_n_ge_total_resets_total ______________
+test_gerado.py:65: in test_n_ge_total_resets_total
+    assert "11/?" in out
+E   AssertionError: assert '11/?' in '11it [00:01, 11.00it/s]'
+_____________ TestFormatMeterBasics.test_float_imprecision_allowed _____________
+test_gerado.py:71: in test_float_imprecision_allowed
+    assert "10" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+__________________ TestFormatMeterTiming.test_elapsed_appears __________________
+test_gerado.py:82: in test_elapsed_appears
+    assert "00:03" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_________________ TestFormatMeterTiming.test_remaining_appears _________________
+test_gerado.py:87: in test_remaining_appears
+    assert "00:03<00:03" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_________ TestFormatMeterTiming.test_remaining_unknown_without_elapsed _________
+test_gerado.py:91: in test_remaining_unknown_without_elapsed
+    assert "?" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_______________ TestFormatMeterTiming.test_rate_manual_override ________________
+test_gerado.py:96: in test_rate_manual_override
+    assert "5.00it/s" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+___________ TestFormatMeterTiming.test_rate_computed_from_n_elapsed ____________
+test_gerado.py:101: in test_rate_computed_from_n_elapsed
+    assert "5.00it/s" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+__________ TestFormatMeterTiming.test_rate_inverse_when_less_than_one __________
+test_gerado.py:106: in test_rate_inverse_when_less_than_one
+    assert "s/it" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+________________ TestFormatMeterTiming.test_custom_unit_in_rate ________________
+test_gerado.py:110: in test_custom_unit_in_rate
+    assert "10.00B/s" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+________________ TestFormatMeterTiming.test_custom_unit_divisor ________________
+test_gerado.py:115: in test_custom_unit_divisor
+    assert "B/s" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_________________ TestFormatMeterNcols.test_ncols_zero_no_bar __________________
+test_gerado.py:125: in test_ncols_zero_no_bar
+    assert "|" in out
+E   AssertionError: assert '|' in ' 50% 5/10 [00:01<00:01,  5.00it/s]'
+_____ TestFormatMeterUnitScale.test_unit_scale_true_formats_large_numbers ______
+test_gerado.py:165: in test_unit_scale_true_formats_large_numbers
+    assert "k" in out.lower()
+E   AttributeError: 'NoneType' object has no attribute 'lower'
+___________ TestFormatMeterUnitScale.test_unit_scale_custom_numeric ____________
+test_gerado.py:171: in test_unit_scale_custom_numeric
+    assert "1000" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_________ TestFormatMeterUnitScale.test_unit_scale_false_plain_numbers _________
+test_gerado.py:175: in test_unit_scale_false_plain_numbers
+    assert "1500/3000" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+___________ TestFormatMeterUnitScale.test_unit_scale_custom_divisor ____________
+test_gerado.py:179: in test_unit_scale_custom_divisor
+    assert isinstance(out, str)
+E   assert False
+E    +  where False = isinstance(None, str)
+_______________ TestFormatMeterPostfix.test_postfix_string_added _______________
+test_gerado.py:188: in test_postfix_string_added
+    assert "loss=0.1" in out
+E   TypeError: argument of type 'NoneType' is not iterable
+___________ TestFormatMeterPostfix.test_postfix_dict_does_not_crash ____________
+test_gerado.py:193: in test_postfix_dict_does_not_crash
+    assert isinstance(out, str)
+E   assert False
+E    +  where False = isinstance(None, str)
+______________ TestFormatMeterPostfix.test_postfix_none_no_extra _______________
+test_gerado.py:197: in test_postfix_none_no_extra
+    assert isinstance(out, str)
+E   assert False
+E    +  where False = isinstance(None, str)
+________________ TestFormatMeterExtras.test_returns_str_always _________________
+test_gerado.py:258: in test_returns_str_always
+    assert isinstance(tqdm.format_meter(5, 10, 1.0), str)
+E   assert False
+E    +  where False = isinstance(None, str)
+E    +    where None = <function tqdm.format_meter at 0x10a409c10>(5, 10, 1.0)
+E    +      where <function tqdm.format_meter at 0x10a409c10> = tqdm.format_meter
+________________________ TestFormatInterval.test_hours _________________________
+test_gerado.py:310: in test_hours
+    assert tqdm.format_interval(3665) == "01:01:05"
+E   AssertionError: assert '1:01:05' == '01:01:05'
+E     - 01:01:05
+E     ? -
+E     + 1:01:05
+=============================== warnings summary ===============================
+test_gerado.py::TestFormatMeterBasics::test_float_imprecision_allowed
+  /private/tmp/tmp0hzks9d2/tqdm/std.py:480: TqdmWarning: clamping frac to range [0, 1]
+    full_bar = Bar(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /private/tmp/tmp0hzks9d2/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::TestFormatMeterBasics::test_returns_string - assert False
+FAILED test_gerado.py::TestFormatMeterBasics::test_simple_progress_contains_fractions
+FAILED test_gerado.py::TestFormatMeterBasics::test_zero_progress - TypeError:...
+FAILED test_gerado.py::TestFormatMeterBasics::test_full_progress - TypeError:...
+FAILED test_gerado.py::TestFormatMeterBasics::test_no_total_shows_question_mark
+FAILED test_gerado.py::TestFormatMeterBasics::test_total_none_with_bar_format
+FAILED test_gerado.py::TestFormatMeterBasics::test_prefix_appears - TypeError...
+FAILED test_gerado.py::TestFormatMeterBasics::test_prefix_with_colon_not_duplicated
+FAILED test_gerado.py::TestFormatMeterBasics::test_n_ge_total_resets_total - ...
+FAILED test_gerado.py::TestFormatMeterBasics::test_float_imprecision_allowed
+FAILED test_gerado.py::TestFormatMeterTiming::test_elapsed_appears - TypeErro...
+FAILED test_gerado.py::TestFormatMeterTiming::test_remaining_appears - TypeEr...
+FAILED test_gerado.py::TestFormatMeterTiming::test_remaining_unknown_without_elapsed
+FAILED test_gerado.py::TestFormatMeterTiming::test_rate_manual_override - Typ...
+FAILED test_gerado.py::TestFormatMeterTiming::test_rate_computed_from_n_elapsed
+FAILED test_gerado.py::TestFormatMeterTiming::test_rate_inverse_when_less_than_one
+FAILED test_gerado.py::TestFormatMeterTiming::test_custom_unit_in_rate - Type...
+FAILED test_gerado.py::TestFormatMeterTiming::test_custom_unit_divisor - Type...
+FAILED test_gerado.py::TestFormatMeterNcols::test_ncols_zero_no_bar - Asserti...
+FAILED test_gerado.py::TestFormatMeterUnitScale::test_unit_scale_true_formats_large_numbers
+FAILED test_gerado.py::TestFormatMeterUnitScale::test_unit_scale_custom_numeric
+FAILED test_gerado.py::TestFormatMeterUnitScale::test_unit_scale_false_plain_numbers
+FAILED test_gerado.py::TestFormatMeterUnitScale::test_unit_scale_custom_divisor
+FAILED test_gerado.py::TestFormatMeterPostfix::test_postfix_string_added - Ty...
+FAILED test_gerado.py::TestFormatMeterPostfix::test_postfix_dict_does_not_crash
+FAILED test_gerado.py::TestFormatMeterPostfix::test_postfix_none_no_extra - a...
+FAILED test_gerado.py::TestFormatMeterExtras::test_returns_str_always - asser...
+FAILED test_gerado.py::TestFormatInterval::test_hours - AssertionError: asser...
+28 failed, 28 passed, 1 warning in 0.35s
+
+Código de saída: 1

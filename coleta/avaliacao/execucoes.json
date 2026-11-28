@@ -1,0 +1,5418 @@
+[
+  {
+    "caso": "02",
+    "fornecedor": "deepseek",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_returns_string",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_simple_progress_contains_fractions",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_zero_progress",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_full_progress",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_no_total_shows_question_mark",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_no_total_has_no_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_none_with_bar_format",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_prefix_appears",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_prefix_with_colon_not_duplicated",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_n_ge_total_resets_total",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_float_imprecision_allowed",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_elapsed_appears",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_remaining_appears",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_remaining_unknown_without_elapsed",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_rate_manual_override",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_rate_computed_from_n_elapsed",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_rate_inverse_when_less_than_one",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_unit_in_rate",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_unit_divisor",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ncols_zero_no_bar",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ncols_limits_width",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_small_still_returns",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_uses_unicode_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_true_uses_ascii",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_custom_charset",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_true_formats_large_numbers",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_custom_numeric",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_false_plain_numbers",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_custom_divisor",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_postfix_string_added",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_postfix_dict_does_not_crash",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_postfix_none_no_extra",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_bar_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_uses_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_desc_colon_removed_when_no_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_no_bar_returns_as_is",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_percentage_var",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_remaining",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_l_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_extra_kwargs_accepted",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_returns_str_always",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_short_string_unchanged",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trims_to_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trims_ansi_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_ansi_trim_returns_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disp_len_counts_visible",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disp_len_ignores_ansi",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trim_exact_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trim_zero_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_seconds",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_minutes",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_hours",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_large_hours",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_returns_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_simple_progress_contains_fractions",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_progress",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_full_progress",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_shows_question_mark",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_no_total_has_no_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_none_with_bar_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_appears",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_with_colon_not_duplicated",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_ge_total_resets_total",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_float_imprecision_allowed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_elapsed_appears",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_appears",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_unknown_without_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_manual_override",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_computed_from_n_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_inverse_when_less_than_one",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_in_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_divisor",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero_no_bar",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ncols_limits_width",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_small_still_returns",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_uses_unicode_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_true_uses_ascii",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_custom_charset",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_true_formats_large_numbers",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_custom_numeric",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_false_plain_numbers",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_custom_divisor",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_string_added",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_dict_does_not_crash",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_none_no_extra",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_uses_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_desc_colon_removed_when_no_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_no_bar_returns_as_is",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_percentage_var",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_remaining",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_l_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_extra_kwargs_accepted",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_returns_str_always",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_short_string_unchanged",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trims_to_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trims_ansi_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_ansi_trim_returns_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disp_len_counts_visible",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disp_len_ignores_ansi",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trim_exact_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_trim_zero_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_seconds",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_minutes",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_hours",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_large_hours",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "02",
+    "fornecedor": "deepseek",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_basic_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_with_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_no_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_no_elapsed_no_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_manual_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_inverse_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_basic_with_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_full",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_rounding",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_greater_than_total_resets",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_equal_total_plus_half",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_just_below_tolerance",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_in_output",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_colon_already",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_empty_prefix_no_colon",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_prefixed_with_comma_space",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_non_string",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ncols_zero_no_bar",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_true",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_int_custom",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_false",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_no_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_with_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_desc_removed_when_empty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_desc_preserved_with_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_l_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_computed_from_n_over_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_override",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_rate_when_elapsed_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_shown_with_total_and_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_remaining_without_total",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_unit_it",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unicode_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_respects_width",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero_returns_stats",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_full_combo",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_none_with_prefix_and_postfix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_float_n_and_total",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_basic_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_with_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_no_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_no_elapsed_no_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_manual_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_inverse_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_basic_with_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_full",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_rounding",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_greater_than_total_resets",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_equal_total_plus_half",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_just_below_tolerance",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_in_output",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_colon_already",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_empty_prefix_no_colon",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_prefixed_with_comma_space",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_non_string",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ncols_zero_no_bar",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_true",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_int_custom",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_false",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_no_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_with_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_desc_removed_when_empty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_desc_preserved_with_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_format_l_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_computed_from_n_over_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_override",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_rate_when_elapsed_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_shown_with_total_and_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_remaining_without_total",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_unit_it",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unicode_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_respects_width",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero_returns_stats",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_full_combo",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_none_with_prefix_and_postfix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_float_n_and_total",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "02",
+    "fornecedor": "openai",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options0- 50%|\\u2588\\u2588\\u2588\\u2588\\u2588     | 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options1- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options2- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options3- 50% 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options4-Carga:  50% 5/10 [00:02<00:02,  2.50it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options5-Carga:  50% 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_preenchimento_fracionario[False-\\u2588\\u258c        ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_preenchimento_fracionario[True-#5        ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_preenchimento_fracionario[ .#-#.        ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_barra_vazia_e_completa[0-          ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_barra_vazia_e_completa[10-##########]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_sem_total_util_mostra_apenas_estatisticas[None-5-Carga: 5it [00:02,  2.50it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_total_util_mostra_apenas_estatisticas[0-5-Carga: 5it [00:02,  2.50it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_total_util_mostra_apenas_estatisticas[10-10.5-Carga: 10.5it [00:02,  5.25it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tolerancia_ao_exceder_o_total[10.49-10|104.9]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tolerancia_ao_exceder_o_total[10.5-?|0.0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-None-00:02|00:03| 2.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-4-00:02|00:01| 4.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-0.5-00:02|00:12| 2.00s/item]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-1-00:02|00:06| 1.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-0-00:02|?|?item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-0-None-00:00|?|?item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[0-2-None-00:02|?|?item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-0-2-00:00|00:03| 2.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-3661-1-1:01:01|00:06| 1.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[False-1024-1024/2048| 2.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[True-1000-1.02k/2.05k|2.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[1-1024-1.00k/2.00k|2.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[2-1000-2048/4096| 4.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[0.5-1000-512.0/1024.0| 1.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_com_campo_extra[-5/10 (50%) | lote A]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_com_campo_extra[Carga-Carga: 5/10 (50%) | lote A]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_sem_total_tem_barra_em_branco",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[None-]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[-]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[lote 1-, lote 1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[7-7]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_se_ajusta_a_largura_disponivel[10-[####    ]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_se_ajusta_a_largura_disponivel[1-[]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_largura_visual_ignora_ansi_e_conta_caracteres_largos",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_truncamento_preserva_o_reset_ansi",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options0- 50%|\\u2588\\u2588\\u2588\\u2588\\u2588     | 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options1- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options2- 50%|#####     | 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options3- 50% 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options4-Carga:  50% 5/10 [00:02<00:02,  2.50it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formatacao_padrao_e_sem_barra[options5-Carga:  50% 5/10 [00:02<00:02,  2.50it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_preenchimento_fracionario[False-\\u2588\\u258c        ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_preenchimento_fracionario[True-#5        ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_preenchimento_fracionario[ .#-#.        ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_vazia_e_completa[0-          ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_vazia_e_completa[10-##########]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_total_util_mostra_apenas_estatisticas[None-5-Carga: 5it [00:02,  2.50it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_total_util_mostra_apenas_estatisticas[0-5-Carga: 5it [00:02,  2.50it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_total_util_mostra_apenas_estatisticas[10-10.5-Carga: 10.5it [00:02,  5.25it/s, lote 1]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tolerancia_ao_exceder_o_total[10.49-10|104.9]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tolerancia_ao_exceder_o_total[10.5-?|0.0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-None-00:02|00:03| 2.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-4-00:02|00:01| 4.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-0.5-00:02|00:12| 2.00s/item]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-1-00:02|00:06| 1.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-2-0-00:02|?|?item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-0-None-00:00|?|?item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[0-2-None-00:02|?|?item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-0-2-00:00|00:03| 2.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_taxa_e_tempo_restante[4-3661-1-1:01:01|00:06| 1.00item/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[False-1024-1024/2048| 2.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[True-1000-1.02k/2.05k|2.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[1-1024-1.00k/2.00k|2.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[2-1000-2048/4096| 4.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_escala_dos_contadores_e_da_taxa[0.5-1000-512.0/1024.0| 1.00B/s]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_com_campo_extra[-5/10 (50%) | lote A]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_com_campo_extra[Carga-Carga: 5/10 (50%) | lote A]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_sem_total_tem_barra_em_branco",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[None-]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[-]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[lote 1-, lote 1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_aceita_strings_e_outros_valores[7-7]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_se_ajusta_a_largura_disponivel[10-[####    ]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_se_ajusta_a_largura_disponivel[1-[]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_largura_visual_ignora_ansi_e_conta_caracteres_largos",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_truncamento_preserva_o_reset_ansi",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "02",
+    "fornecedor": "openai",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_default_meter_shows_progress_elapsed_time_and_eta",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_default_bar_has_ten_columns_and_uses_requested_charset[options0-\\u2588\\u2588\\u2588\\u2588\\u2588     ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_default_bar_has_ten_columns_and_uses_requested_charset[options1-#####     ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_default_bar_has_ten_columns_and_uses_requested_charset[options2-#####     ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_partial_ascii_cell_represents_fractional_progress",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_known_total_prefix_has_one_colon[Baixando]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_known_total_prefix_has_one_colon[Baixando: ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_width_omits_bar_even_with_custom_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_width_accounts_for_surrounding_text",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_width_trims_output_when_surrounding_text_exceeds_it",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_width_counts_wide_characters_by_display_columns",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_missing_or_zero_total_shows_basic_statistics[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_missing_or_zero_total_shows_basic_statistics[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[10-10|100]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[10.49-10|105]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[10.5-?|0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[11-?|0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_is_blank_when_total_is_unknown[None-[          ] 0% ?]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_bar_is_blank_when_total_is_unknown[10-[   ] 0% ?]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_removes_colon_after_empty_description[-3/4]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_removes_colon_after_empty_description[Leitura-Leitura: 3/4]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_exposes_raw_values_and_extra_fields",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_rate_overrides_average_and_controls_eta",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_uses_inverse_display_below_one_iteration_per_second[0.5- 2.00s/it| 0.50it/s| 2.00s/it]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_uses_inverse_display_below_one_iteration_per_second[1- 1.00it/s| 1.00it/s| 1.00s/it]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_uses_inverse_display_below_one_iteration_per_second[2- 2.00it/s| 2.00it/s| 0.50s/it]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unavailable_or_zero_rate_leaves_eta_unknown[3-0-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unavailable_or_zero_rate_leaves_eta_unknown[0-2-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unavailable_or_zero_rate_leaves_eta_unknown[3-2-0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_can_produce_eta_at_zero_elapsed_time",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[None-2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[-2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[cache-2, cache]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[7-27]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1000-1.02k/2.05k-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1000-1.02k/2.05k-1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1024-1.00k/2.00k-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1024-1.00k/2.00k-1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_numeric_scale_applies_to_counts_and_explicit_rate",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_default_meter_shows_progress_elapsed_time_and_eta",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_has_ten_columns_and_uses_requested_charset[options0-\\u2588\\u2588\\u2588\\u2588\\u2588     ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_has_ten_columns_and_uses_requested_charset[options1-#####     ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_has_ten_columns_and_uses_requested_charset[options2-#####     ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_partial_ascii_cell_represents_fractional_progress",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_known_total_prefix_has_one_colon[Baixando]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_known_total_prefix_has_one_colon[Baixando: ]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_width_omits_bar_even_with_custom_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_width_accounts_for_surrounding_text",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_width_trims_output_when_surrounding_text_exceeds_it",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_width_counts_wide_characters_by_display_columns",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_missing_or_zero_total_shows_basic_statistics[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_missing_or_zero_total_shows_basic_statistics[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[10-10|100]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[10.49-10|105]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[10.5-?|0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_is_discarded_at_half_iteration_overrun[11-?|0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_is_blank_when_total_is_unknown[None-[          ] 0% ?]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_is_blank_when_total_is_unknown[10-[   ] 0% ?]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_removes_colon_after_empty_description[-3/4]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_removes_colon_after_empty_description[Leitura-Leitura: 3/4]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_exposes_raw_values_and_extra_fields",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_rate_overrides_average_and_controls_eta",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_uses_inverse_display_below_one_iteration_per_second[0.5- 2.00s/it| 0.50it/s| 2.00s/it]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_uses_inverse_display_below_one_iteration_per_second[1- 1.00it/s| 1.00it/s| 1.00s/it]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_uses_inverse_display_below_one_iteration_per_second[2- 2.00it/s| 2.00it/s| 0.50s/it]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unavailable_or_zero_rate_leaves_eta_unknown[3-0-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unavailable_or_zero_rate_leaves_eta_unknown[0-2-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unavailable_or_zero_rate_leaves_eta_unknown[3-2-0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_can_produce_eta_at_zero_elapsed_time",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[None-2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[-2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[cache-2, cache]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_handling[7-27]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1000-1.02k/2.05k-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1000-1.02k/2.05k-1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1024-1.00k/2.00k-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_si_scaling_respects_divisor_for_counts[1024-1.00k/2.00k-1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_numeric_scale_applies_to_counts_and_explicit_rate",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "03",
+    "fornecedor": "deepseek",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_total_from_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_explicit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_inf_becomes_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteration_consumes_all",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_after_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_iterable_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_iterable_none_uses_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_skips_display",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_preserves_attributes",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_explicit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_leave_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unknown_kwarg_raises",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_dict",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_set_postfix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_context_manager_iterates",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_total_from_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_explicit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_inf_becomes_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteration_consumes_all",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_after_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_iterable_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_iterable_none_uses_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_skips_display",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_preserves_attributes",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_explicit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_leave_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unknown_kwarg_raises",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_dict",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_set_postfix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_context_manager_iterates",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "03",
+    "fornecedor": "deepseek",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_iterable_iteration_yields_all_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_len_used_as_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_without_len_total_is_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_total_overrides_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_infinite_total_is_normalized_to_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_value_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_short_circuits",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_with_non_tty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_with_tty_like_file",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_desc_stored_and_written",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_desc_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_progress_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_method_with_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_method_with_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_method_with_shape_object",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_dict_applied",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unknown_kwarg_raises",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_kwarg_raises_deprecation",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_defaults_ascii_on_stringio",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteration_emits_progress_content",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_leave_false_clears_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_none_iterable_returns_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_returns_self_when_iterated",
+          "resultado": "failure"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_iterable_iteration_yields_all_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_len_used_as_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_without_len_total_is_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_total_overrides_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_infinite_total_is_normalized_to_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_value_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_short_circuits",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_with_non_tty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_with_tty_like_file",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_desc_stored_and_written",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_desc_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_progress_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_method_with_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_method_with_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_method_with_shape_object",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_dict_applied",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unknown_kwarg_raises",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_kwarg_raises_deprecation",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_defaults_ascii_on_stringio",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteration_emits_progress_content",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_leave_false_clears_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_none_iterable_returns_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_returns_self_when_iterated",
+          "resultado": "failure"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "03",
+    "fornecedor": "openai",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_len_de_barra_manual_retorna_total[False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_barra_manual_retorna_total[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_iteravel_usa_seu_comprimento_mesmo_com_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prioriza_primeira_dimensao_de_shape",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_gerador_com_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_barra_manual_com_total_desconhecido_gera_typeerror[omitido]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_barra_manual_com_total_desconhecido_gera_typeerror[infinito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_gerador_com_total_desconhecido_exibe_apenas_estatisticas[omitido]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_gerador_com_total_desconhecido_exibe_apenas_estatisticas[infinito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteracao_preserva_valores_e_exibe_total[total-inferido]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteracao_preserva_valores_e_exibe_total[total-explicito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_sem_escrever[explicito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_sem_escrever[sem-tty]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_exibe_descricao_contador_inicial_e_unidade",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero_exibe_contagem_sem_medidor",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_leave_false_limpa_a_linha_ao_sair",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_write_bytes_escreve_descricao_em_utf8",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_argumento_desconhecido_gera_keyerror",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_len_de_barra_manual_retorna_total[False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_barra_manual_retorna_total[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_iteravel_usa_seu_comprimento_mesmo_com_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prioriza_primeira_dimensao_de_shape",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_gerador_com_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_barra_manual_com_total_desconhecido_gera_typeerror[omitido]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_barra_manual_com_total_desconhecido_gera_typeerror[infinito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_gerador_com_total_desconhecido_exibe_apenas_estatisticas[omitido]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_gerador_com_total_desconhecido_exibe_apenas_estatisticas[infinito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteracao_preserva_valores_e_exibe_total[total-inferido]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteracao_preserva_valores_e_exibe_total[total-explicito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_sem_escrever[explicito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_sem_escrever[sem-tty]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_formato_personalizado_exibe_descricao_contador_inicial_e_unidade",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero_exibe_contagem_sem_medidor",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_leave_false_limpa_a_linha_ao_sair",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_write_bytes_escreve_descricao_em_utf8",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_argumento_desconhecido_gera_keyerror",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "03",
+    "fornecedor": "openai",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[None-False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[None-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[10-False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[10-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[inf-False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[inf-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefers_first_shape_dimension_to_iterable_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_explicit_total_for_unsized_iterable[False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_explicit_total_for_unsized_iterable[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[False-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[False-inf]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[True-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[True-inf]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_returns_manual_total[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_returns_manual_total[5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_keeps_original_length_after_iterator_advances",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteration_preserves_item_identity_order_and_duplicates",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disabled_bar_yields_values_without_writing_to_non_tty[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disabled_bar_yields_values_without_writing_to_non_tty[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_displays_initial_count_and_inferred_total",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[None-False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[None-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[10-False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[10-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[inf-False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_sized_iterable_even_with_explicit_total[inf-True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefers_first_shape_dimension_to_iterable_length",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_explicit_total_for_unsized_iterable[False]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_explicit_total_for_unsized_iterable[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[False-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[False-inf]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[True-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_raises_type_error_when_length_is_unknown[True-inf]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_returns_manual_total[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_returns_manual_total[5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_keeps_original_length_after_iterator_advances",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteration_preserves_item_identity_order_and_duplicates",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disabled_bar_yields_values_without_writing_to_non_tty[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disabled_bar_yields_values_without_writing_to_non_tty[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_displays_initial_count_and_inferred_total",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "05",
+    "fornecedor": "deepseek",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_iterable_wrapping_yields_all_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_inferred_from_list",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_total_inferred_from_tuple",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_explicit_total_overrides_inference",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_total_none_for_unsized_iterator",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_iteration_with_manual_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_sets_disable_attribute",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_false_keeps_bar_enabled",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_no_output",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_with_non_tty_disables",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_desc_default_empty",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_default",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_divisor_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_divisor_default",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_initial_value_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_default_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_beyond_total",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_mininterval_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_maxinterval_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_smoothing_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_leave_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_leave_default_true",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ascii_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_iterable_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_increments_n",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_update_with_default_one",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_update_negative",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_n_advances_during_iteration",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_set_postfix_dict_style",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_set_postfix_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_via_constructor_dict",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_postfix_via_constructor_string",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_context_manager_returns_self",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_context_manager_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_close_does_not_raise",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_close_idempotent",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_dict_contents",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_returns_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_zero_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_repr_returns_string",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unknown_kwargs_raises_key_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_kwarg_deprecated",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_iterable",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_string_iterable",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_range_iterable",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_dict_iterable",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_none_iterable_with_total",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_bool_disable",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_iterable_wrapping_yields_all_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_inferred_from_list",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_inferred_from_tuple",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_total_overrides_inference",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_none_for_unsized_iterator",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteration_with_manual_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_sets_disable_attribute",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_false_keeps_bar_enabled",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_no_output",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_with_non_tty_disables",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_desc_default_empty",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_default",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_divisor_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_divisor_default",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_initial_value_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_default_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_beyond_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_mininterval_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_maxinterval_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_smoothing_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_leave_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_leave_default_true",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ascii_stored",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_iterable_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_increments_n",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_update_with_default_one",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_update_negative",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_n_advances_during_iteration",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_set_postfix_dict_style",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_set_postfix_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_via_constructor_dict",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_postfix_via_constructor_string",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_context_manager_returns_self",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_context_manager_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_close_does_not_raise",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_close_idempotent",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_dict_contents",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_returns_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_zero_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_repr_returns_string",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unknown_kwargs_raises_key_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_kwarg_deprecated",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_string_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_range_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_dict_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_none_iterable_with_total",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_bool_disable",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "05",
+    "fornecedor": "deepseek",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_iterable_yields_all_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_default_total_equals_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_total_none_when_no_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_total_overrides_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_iterable_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_total_when_no_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_shape",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_update_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_default_step_is_one",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_default_empty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_is_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_default_is_it",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_set_via_dict",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_true_returns_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_sets_n_to_initial",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_non_tty_disables",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_tty_enables",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unknown_kwargs_raises_keyerror",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_kwarg_raises_deprecation_warning",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_close_is_safe",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_consumed_after_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_miniters_auto_adjusts_dynamic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_miniters_disables_dynamic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_mininterval",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_iterable_yields_all_items",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_default_total_equals_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_total_none_when_no_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_total_overrides_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_iterable_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_total_when_no_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_uses_shape",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_update_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_default_step_is_one",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_initial_sets_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_default_empty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_desc_is_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_default_is_it",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_stored",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_postfix_set_via_dict",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_true_returns_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_true_sets_n_to_initial",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_non_tty_disables",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_tty_enables",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unknown_kwargs_raises_keyerror",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_kwarg_raises_deprecation_warning",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_close_is_safe",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iterable_consumed_after_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_miniters_auto_adjusts_dynamic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_explicit_miniters_disables_dynamic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_mininterval",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "05",
+    "fornecedor": "openai",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_infere_total_de_iteravel_com_comprimento",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_explicito_controla_exibicao_com_iteravel_dimensionado",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_primeira_dimensao_do_shape_tem_prioridade_no_comprimento",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteravel_sem_len_usa_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteravel_sem_comprimento_e_sem_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_iteravel_len_retorna_total[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_iteravel_len_retorna_total[5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_iteravel_e_sem_total_len_levanta_type_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteravel_vazio_tem_comprimento_zero",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_descricao_contador_inicial_e_formato_personalizado",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desativada_preserva_iteracao_sem_escrever[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desativada_preserva_iteracao_sem_escrever[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_exibe_barra_em_terminal",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_argumento_desconhecido_levanta_key_error",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_infere_total_de_iteravel_com_comprimento",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_explicito_controla_exibicao_com_iteravel_dimensionado",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_primeira_dimensao_do_shape_tem_prioridade_no_comprimento",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteravel_sem_len_usa_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteravel_sem_comprimento_e_sem_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_iteravel_len_retorna_total[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_iteravel_len_retorna_total[5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_sem_iteravel_e_sem_total_len_levanta_type_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteravel_vazio_tem_comprimento_zero",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_descricao_contador_inicial_e_formato_personalizado",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desativada_preserva_iteracao_sem_escrever[True]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desativada_preserva_iteracao_sem_escrever[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_none_exibe_barra_em_terminal",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_argumento_desconhecido_levanta_key_error",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "05",
+    "fornecedor": "openai",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_len_sem_iteravel_retorna_total_explicito[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_sem_iteravel_retorna_total_explicito[5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_sem_iteravel_e_sem_total_levanta_type_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_usa_comprimento_do_iteravel[itens0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_usa_comprimento_do_iteravel[itens1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefere_comprimento_do_iteravel_ao_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefere_primeira_dimensao_de_shape[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefere_primeira_dimensao_de_shape[10]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_usa_total_explicito_quando_iteravel_nao_tem_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_gerador_sem_total_levanta_type_error_sem_consumir_itens",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_permanece_constante_durante_iteracao",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_saida_mostra_contador_inicial_e_final",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_e_nao_escreve[explicito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_e_nao_escreve[nao_tty]",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_len_sem_iteravel_retorna_total_explicito[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_sem_iteravel_retorna_total_explicito[5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_sem_iteravel_e_sem_total_levanta_type_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_usa_comprimento_do_iteravel[itens0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_usa_comprimento_do_iteravel[itens1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefere_comprimento_do_iteravel_ao_total_explicito",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefere_primeira_dimensao_de_shape[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_prefere_primeira_dimensao_de_shape[10]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_usa_total_explicito_quando_iteravel_nao_tem_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_de_gerador_sem_total_levanta_type_error_sem_consumir_itens",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_len_permanece_constante_durante_iteracao",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_saida_mostra_contador_inicial_e_final",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_e_nao_escreve[explicito]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_barra_desabilitada_preserva_iteracao_e_nao_escreve[nao_tty]",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "07",
+    "fornecedor": "deepseek",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 2,
+      "testes": [
+        {
+          "nome": "test_gerado",
+          "resultado": "error"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 2,
+      "testes": [
+        {
+          "nome": "test_gerado",
+          "resultado": "error"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "07",
+    "fornecedor": "deepseek",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_version_short",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_long",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_short",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_long",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_lists_parseable_options",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_excludes_unsupported",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_simple_passthrough",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_stdin",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_trailing_newline",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_single_line",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_delim",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_delim_no_trailing",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_bytes_mode_passthrough",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv3]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv4]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv6]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv7]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv8]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv9]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_outputs_only_data",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unknown_option_raises_key_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_bool_value",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_int_value",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_value_reports_usage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_true",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_false",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_empty_is_true",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_invalid",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_int",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_float",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_str",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_chr",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_or_int_first",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_or_fallback",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_or_all_fail",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_basic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_no_delim",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_custom_delim",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_empty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_log_option_removed_before_tqdm",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_log_option_does_not_break_passthrough",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_version_short",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_long",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_short",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_long",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_lists_parseable_options",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_excludes_unsupported",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_simple_passthrough",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_stdin",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_trailing_newline",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_single_line",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_delim",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_custom_delim_no_trailing",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_bytes_mode_passthrough",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv3]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv4]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv5]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv6]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv7]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv8]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cosmetic_opts_preserve_stdout[argv9]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_outputs_only_data",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unknown_option_raises_key_error",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_bool_value",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_int_value",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_value_reports_usage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_true",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_false",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_empty_is_true",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_bool_invalid",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_int",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_float",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_str",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_chr",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_or_int_first",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_or_fallback",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_cast_or_all_fail",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_basic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_no_delim",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_custom_delim",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_posix_pipe_empty",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_log_option_removed_before_tqdm",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_log_option_does_not_break_passthrough",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "07",
+    "fornecedor": "openai",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_help_prints_usage_and_exits[-h]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_prints_usage_and_exits[--help]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_installed_version_and_exits[args0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_installed_version_and_exits[args1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_installed_version_and_exits[args2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args0--0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args1-alfa\\n\\nbeta-3]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args2-alfa\\nbeta\\n-2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args3-abc;;def;ghi-4]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args4-a;b;-2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args5-ab\\ncdef-7]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args6-ab\\ncdef-2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_suppresses_progress_and_preserves_output[flag0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_suppresses_progress_and_preserves_output[flag1]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args0-TqdmKeyError-unknown-option]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args1-TqdmKeyError-file]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args2-TqdmTypeError-abc]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args3-TqdmTypeError-maybe]",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_help_prints_usage_and_exits[-h]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_prints_usage_and_exits[--help]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_installed_version_and_exits[args0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_installed_version_and_exits[args1]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_installed_version_and_exits[args2]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args0--0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args1-alfa\\n\\nbeta-3]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args2-alfa\\nbeta\\n-2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args3-abc;;def;ghi-4]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args4-a;b;-2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args5-ab\\ncdef-7]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_passes_input_through_and_reports_final_count[extra_args6-ab\\ncdef-2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_suppresses_progress_and_preserves_output[flag0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_suppresses_progress_and_preserves_output[flag1]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args0-TqdmKeyError-unknown-option]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args1-TqdmKeyError-file]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args2-TqdmTypeError-abc]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_options_report_error_and_forward_input[args3-TqdmTypeError-maybe]",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "07",
+    "fornecedor": "openai",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_help_prints_usage_and_exits_successfully[-h]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_prints_usage_and_exits_successfully[--help]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_package_version_and_exits_successfully[-v]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_package_version_and_exits_successfully[--version]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[lines-with-blank-line-and-tail]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[lines-with-final-newline]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[empty-input]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[delimiter-with-empty-record-and-tail]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[delimiter-with-final-separator]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[bytes-with-partial-final-chunk]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_passes_input_through_without_progress",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--unknown_option=1-TqdmKeyError-unknown_option]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--file=output-TqdmKeyError-file]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--total=invalid-TqdmTypeError-invalid]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--disable=maybe-TqdmTypeError-maybe]",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_help_prints_usage_and_exits_successfully[-h]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_help_prints_usage_and_exits_successfully[--help]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_package_version_and_exits_successfully[-v]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_version_prints_package_version_and_exits_successfully[--version]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[lines-with-blank-line-and-tail]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[lines-with-final-newline]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[empty-input]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[delimiter-with-empty-record-and-tail]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[delimiter-with-final-separator]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_streams_input_and_reports_final_count[bytes-with-partial-final-chunk]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_disable_passes_input_through_without_progress",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--unknown_option=1-TqdmKeyError-unknown_option]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--file=output-TqdmKeyError-file]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--total=invalid-TqdmTypeError-invalid]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_invalid_option_reports_usage_and_preserves_input[--disable=maybe-TqdmTypeError-maybe]",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "08",
+    "fornecedor": "deepseek",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_returns_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_contains_progress_count_and_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_used",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_prefix_included",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_eta_placeholder",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_displayed_when_elapsed_positive",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_question_mark_when_no_elapsed_and_no_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_greater_than_total_behaves_as_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_zero_treated_as_unknown",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_reflected",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_full_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_fraction_counts_in_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_eta_present_with_known_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_eta_unknown_without_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_override",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero_returns_only_stats",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_bar_display_ncols_zero_has_no_spaces_for_bar",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ascii_bar_uses_hash",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unicode_bar_uses_block",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_progress_bar_is_all_whitespace",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_full_bar_no_fraction_left",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_width_respected_with_ncols",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_width_without_ncols",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_simple_custom_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_placeholder_supported",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_format_with_desc",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_rate_noinv_available_in_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_placeholder",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_bar_no_truncation",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_formats_large_numbers",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_small_numbers_still_displayed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_unit_scale_plain",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_slow_rate_inverted_to_seconds_per_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_normal_rate_units_per_second",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unknown_rate_shows_question",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_is_static_method",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_returns_str_always",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_constructor_importable",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_returns_string",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_contains_progress_count_and_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_used",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_prefix_included",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_eta_placeholder",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_displayed_when_elapsed_positive",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_question_mark_when_no_elapsed_and_no_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_n_greater_than_total_behaves_as_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_zero_treated_as_unknown",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_reflected",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_full_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_fraction_counts_in_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_eta_present_with_known_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_eta_unknown_without_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_override",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero_returns_only_stats",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_bar_display_ncols_zero_has_no_spaces_for_bar",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_ascii_bar_uses_hash",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unicode_bar_uses_block",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_progress_bar_is_all_whitespace",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_full_bar_no_fraction_left",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_width_respected_with_ncols",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_width_without_ncols",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_simple_custom_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_placeholder_supported",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_nested_format_with_desc",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_rate_noinv_available_in_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_placeholder",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_bar_no_truncation",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_formats_large_numbers",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_small_numbers_still_displayed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_unit_scale_plain",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_slow_rate_inverted_to_seconds_per_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_normal_rate_units_per_second",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unknown_rate_shows_question",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_is_static_method",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_returns_str_always",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_constructor_importable",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "08",
+    "fornecedor": "deepseek",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_no_total_basic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_includes_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_unknown_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_basic_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_full",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_less_than_n_becomes_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_present",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unicode_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_no_bar_key",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_with_bar_key",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_desc",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_rate_noinv",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_limits_width",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_default_bar_length_10",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_derived_from_n_over_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_override",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_rate_zero_elapsed_unknown",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_slow_rate_uses_seconds_per_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_elapsed_format_in_output",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_n",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_disabled",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_in_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_in_l_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_known",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_remaining_unknown_when_no_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_seconds_only",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_minutes",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_hours",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_float",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_small",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_kilo",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_mega",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_giga",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_no_total_basic",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_includes_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_unknown_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_no_total_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_basic_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_percentage_full",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_less_than_n_becomes_none",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_present",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ascii_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unicode_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_no_bar_key",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_percentage",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_with_bar_key",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_desc",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_bar_format_rate_noinv",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_limits_width",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_default_bar_length_10",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_derived_from_n_over_elapsed",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_rate_override",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_rate_zero_elapsed_unknown",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_slow_rate_uses_seconds_per_unit",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_elapsed_format_in_output",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_n",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_unit_scale_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_disabled",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_in_r_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_unit_no_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_prefix_in_l_bar",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_empty_prefix",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_remaining_known",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_remaining_unknown_when_no_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_seconds_only",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_minutes",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_hours",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_float",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_small",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_kilo",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_mega",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_giga",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "08",
+    "fornecedor": "openai",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_default_bar_shows_fractional_progress[ascii]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_shows_fractional_progress[unicode]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_at_start_and_completion[start]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_at_start_and_completion[complete]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_includes_prefix_and_statistics",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_columns_displays_only_statistics",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unusable_total_displays_count_and_rate_only[unknown]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unusable_total_displays_count_and_rate_only[zero]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unusable_total_displays_count_and_rate_only[exceeded]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_overrides_average_and_sets_eta",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_slow_rate_is_displayed_as_seconds_per_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_elapsed_without_manual_rate_leaves_rate_and_eta_unknown",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_applies_to_counts_and_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_without_bar_interpolates_progress_fields",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_sizes_bar_between_formatted_fields",
+          "resultado": "failure"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 0,
+      "testes": [
+        {
+          "nome": "test_default_bar_shows_fractional_progress[ascii]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_default_bar_shows_fractional_progress[unicode]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_at_start_and_completion[start]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_bar_at_start_and_completion[complete]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_ncols_includes_prefix_and_statistics",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_columns_displays_only_statistics",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unusable_total_displays_count_and_rate_only[unknown]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unusable_total_displays_count_and_rate_only[zero]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unusable_total_displays_count_and_rate_only[exceeded]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_rate_overrides_average_and_sets_eta",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_slow_rate_is_displayed_as_seconds_per_iteration",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_zero_elapsed_without_manual_rate_leaves_rate_and_eta_unknown",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_unit_scale_applies_to_counts_and_rate",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_without_bar_interpolates_progress_fields",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_custom_format_sizes_bar_between_formatted_fields",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "08",
+    "fornecedor": "openai",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_format_meter_ascii_bar[0-          ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_ascii_bar[1-5         ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_ascii_bar[5-##5       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_ascii_bar[20-##########]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_uses_unicode_by_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_rate_and_eta[None- 50%|#####     | 4/8 [00:02<00:02,  2.00it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_rate_and_eta[1- 50%|#####     | 4/8 [00:02<00:04,  1.00it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_rate_and_eta[0.5- 50%|#####     | 4/8 [00:02<00:08,  2.00s/it]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_reports_unknown_rate_and_eta_without_elapsed_time",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_shows_basic_stats_without_a_valid_total[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_shows_basic_stats_without_a_valid_total[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_shows_basic_stats_without_a_valid_total[3]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_omits_bar_when_ncols_is_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_fits_bar_into_available_width",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_keeps_at_least_one_bar_character",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_scales_counts_and_rate",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_exposes_stats_to_custom_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_fits_custom_bar_between_formatted_fields",
+          "resultado": "failure"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_format_meter_ascii_bar[0-          ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_ascii_bar[1-5         ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_ascii_bar[5-##5       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_ascii_bar[20-##########]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_uses_unicode_by_default",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_rate_and_eta[None- 50%|#####     | 4/8 [00:02<00:02,  2.00it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_rate_and_eta[1- 50%|#####     | 4/8 [00:02<00:04,  1.00it/s]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_rate_and_eta[0.5- 50%|#####     | 4/8 [00:02<00:08,  2.00s/it]]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_reports_unknown_rate_and_eta_without_elapsed_time",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_shows_basic_stats_without_a_valid_total[None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_shows_basic_stats_without_a_valid_total[0]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_shows_basic_stats_without_a_valid_total[3]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_omits_bar_when_ncols_is_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_fits_bar_into_available_width",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_keeps_at_least_one_bar_character",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_scales_counts_and_rate",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_exposes_stats_to_custom_format",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_format_meter_fits_custom_bar_between_formatted_fields",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "09",
+    "fornecedor": "deepseek",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 2,
+      "testes": [
+        {
+          "nome": "test_gerado",
+          "resultado": "error"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 2,
+      "testes": [
+        {
+          "nome": "test_gerado",
+          "resultado": "error"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "09",
+    "fornecedor": "deepseek",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_tqdm_basic_iteration",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_total_from_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_disable",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_disable_update_no_effect",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_update_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_update_with_zero_or_negative",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_update_manual_mode",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_n_exceeds_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_close_writes_newline_when_leave",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_leave_false_no_trailing_newline_after_close",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_desc_prefix_in_output",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_desc_empty_no_colon",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_desc_adds_colon",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_unit_custom",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_unit_scale_with_large_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_ncols_zero_only_stats",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_ascii_uses_hash",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_unicode_not_ascii",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_iterates_correct_values",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_iterable_none_manual_mode",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_context_manager_closes",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_miniters_threshold",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_miniters_sets_mininterval_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_gui_parameter_accepted",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_small_total_no_unit_scale",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_tqdm_basic_iteration",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_total_from_iterable",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_len",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_disable",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_disable_update_no_effect",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_update_increments_n",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_update_with_zero_or_negative",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_update_manual_mode",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_n_exceeds_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_close_writes_newline_when_leave",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_leave_false_no_trailing_newline_after_close",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_desc_prefix_in_output",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_desc_empty_no_colon",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_desc_adds_colon",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_unit_custom",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_unit_scale_with_large_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_ncols_zero_only_stats",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_ascii_uses_hash",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_unicode_not_ascii",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_iterates_correct_values",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_iterable_none_manual_mode",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_context_manager_closes",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_tqdm_miniters_threshold",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_miniters_sets_mininterval_zero",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_gui_parameter_accepted",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_tqdm_small_total_no_unit_scale",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "09",
+    "fornecedor": "openai",
+    "tentativa": 1,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_format_sizeof[1.25--1.25]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[12.34--12.3]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[123.4-B-123B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[999--999]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000-B-1.00kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1250000-B-1.25MB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[-1250000-B--1.25MB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000000000000000000000000-B-1.0YB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renderiza_barra_parcial[True-##5       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renderiza_barra_parcial[False-\\u2588\\u2588\\u258c       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_respeita_largura",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_com_largura_zero_exibe_apenas_estatisticas",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_total_valido_omite_previsao[None]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_total_valido_omite_previsao[0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_total_valido_omite_previsao[2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_tempo_exibe_taxa_e_previsao_desconhecidas",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_escala_contadores_e_taxa",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_iteracao_preserva_elementos_e_infere_total_quando_possivel[<lambda>-3]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteracao_preserva_elementos_e_infere_total_quando_possivel[<lambda>-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_explicito_prevalece_sobre_tamanho_do_iteravel",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_acumula_incrementos_e_exibe_progresso",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_respeita_miniters_sem_perder_incrementos",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_suprime_saida_e_atualizacao_manual",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_format_sizeof[1.25--1.25]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[12.34--12.3]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[123.4-B-123B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[999--999]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000-B-1.00kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1250000-B-1.25MB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[-1250000-B--1.25MB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000000000000000000000000-B-1.0YB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renderiza_barra_parcial[True-##5       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renderiza_barra_parcial[False-\\u2588\\u2588\\u258c       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_respeita_largura",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_com_largura_zero_exibe_apenas_estatisticas",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_total_valido_omite_previsao[None]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_total_valido_omite_previsao[0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_total_valido_omite_previsao[2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_sem_tempo_exibe_taxa_e_previsao_desconhecidas",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_escala_contadores_e_taxa",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_iteracao_preserva_elementos_e_infere_total_quando_possivel[<lambda>-3]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_iteracao_preserva_elementos_e_infere_total_quando_possivel[<lambda>-None]",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_total_explicito_prevalece_sobre_tamanho_do_iteravel",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_acumula_incrementos_e_exibe_progresso",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_update_respeita_miniters_sem_perder_incrementos",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disable_suprime_saida_e_atualizacao_manual",
+          "resultado": "passed"
+        }
+      ]
+    }
+  },
+  {
+    "caso": "09",
+    "fornecedor": "openai",
+    "tentativa": 2,
+    "extracao": "extraida",
+    "defeituosa": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_format_sizeof[1--1.00]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[9.5-B-9.50B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[10-B-10.0B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[100-B-100B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[999-B-999B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000-B-1.00kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1500-B-1.50kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[-1250-B--1.25kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000000-B-1.00MB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000000000000000000000000-B-1.0YB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renders_fractional_progress[True-##5       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renders_fractional_progress[False-\\u2588\\u2588\\u258c       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_respects_requested_width",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_with_zero_columns_shows_only_statistics",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_without_usable_total_omits_percentage_and_eta[None]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_without_usable_total_omits_percentage_and_eta[0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_without_usable_total_omits_percentage_and_eta[2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_before_first_update_uses_unknown_rate_and_eta",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_scales_count_total_and_rate",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_iteration_preserves_items_and_infers_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_generator_without_explicit_total_shows_only_statistics",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_updates_accumulate_and_refresh_at_miniters",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disabled_progress_preserves_iteration_and_suppresses_output",
+          "resultado": "passed"
+        }
+      ]
+    },
+    "corrigida": {
+      "codigo": 1,
+      "testes": [
+        {
+          "nome": "test_format_sizeof[1--1.00]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[9.5-B-9.50B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[10-B-10.0B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[100-B-100B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[999-B-999B]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000-B-1.00kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1500-B-1.50kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[-1250-B--1.25kB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000000-B-1.00MB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_sizeof[1000000000000000000000000-B-1.0YB]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renders_fractional_progress[True-##5       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_renders_fractional_progress[False-\\u2588\\u2588\\u258c       ]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_respects_requested_width",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_with_zero_columns_shows_only_statistics",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_without_usable_total_omits_percentage_and_eta[None]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_without_usable_total_omits_percentage_and_eta[0]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_without_usable_total_omits_percentage_and_eta[2]",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_before_first_update_uses_unknown_rate_and_eta",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_format_meter_scales_count_total_and_rate",
+          "resultado": "failure"
+        },
+        {
+          "nome": "test_iteration_preserves_items_and_infers_total",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_generator_without_explicit_total_shows_only_statistics",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_manual_updates_accumulate_and_refresh_at_miniters",
+          "resultado": "passed"
+        },
+        {
+          "nome": "test_disabled_progress_preserves_iteration_and_suppresses_output",
+          "resultado": "passed"
+        }
+      ]
+    }
+  }
+]

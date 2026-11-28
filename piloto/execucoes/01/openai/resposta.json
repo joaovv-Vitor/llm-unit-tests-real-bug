@@ -1,0 +1,41 @@
+{
+  "inicio_utc": "2026-11-28T12:04:05.209726+00:00",
+  "prompt_sha256": "2c2074ff1b39f5aa4a8e2b1e1b22d7b82da223d3d3ddc8b0e381fdbe60a5e094",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "interface": "Codex CLI",
+  "limite_saida": null,
+  "raciocinio_solicitado": "low",
+  "resposta": {
+    "texto": "from unittest.mock import Mock\n\nimport pytest\n\nfrom tqdm.contrib import tenumerate\n\n\n@pytest.mark.parametrize(\n    (\"items\", \"expected\"),\n    [\n        ([], []),\n        ([\"a\"], [(0, \"a\")]),\n        ([\"a\", \"b\", \"a\"], [(0, \"a\"), (1, \"b\"), (2, \"a\")]),\n    ],\n)\ndef test_enumerates_lists(items, expected):\n    assert list(tenumerate(items, disable=True)) == expected\n\n\ndef test_enumerates_generator_lazily():\n    consumed = []\n\n    def values():\n        for value in (\"a\", \"b\"):\n            consumed.append(value)\n            yield value\n\n    result = tenumerate(values(), disable=True)\n\n    assert consumed == []\n    assert next(result) == (0, \"a\")\n    assert consumed == [\"a\"]\n    assert list(result) == [(1, \"b\")]\n\n\ndef test_wraps_regular_iterable_before_enumerating():\n    items = [\"original\"]\n    wrapper = Mock(return_value=iter([\"first\", \"second\"]))\n\n    result = tenumerate(\n        items, start=7, tqdm_class=wrapper, desc=\"items\", disable=True\n    )\n\n    wrapper.assert_called_once_with(items, 7, desc=\"items\", disable=True)\n    assert list(result) == [(0, \"first\"), (1, \"second\")]\n\n\n@pytest.mark.parametrize(\n    (\"total\", \"expected_total\"), [(None, 2), (0, 2), (10, 10)]\n)\ndef test_enumerates_numpy_array_with_coordinate_tuples(total, expected_total):\n    np = pytest.importorskip(\"numpy\")\n    array = np.array([[10, 20, 30], [40, 50, 60]])\n    wrapper = Mock(side_effect=lambda iterable, **kwargs: iterable)\n\n    result = tenumerate(array, total=total, tqdm_class=wrapper, disable=True)\n\n    wrapper.assert_called_once()\n    assert wrapper.call_args.kwargs == {\"total\": expected_total, \"disable\": True}\n    assert list(result) == [\n        ((0, 0), 10),\n        ((0, 1), 20),\n        ((0, 2), 30),\n        ((1, 0), 40),\n        ((1, 1), 50),\n        ((1, 2), 60),\n    ]",
+    "eventos": [
+      {
+        "type": "thread.started",
+        "thread_id": "01a2220a-88f5-7c21-9f72-cbfd58c1d217"
+      },
+      {
+        "type": "turn.started"
+      },
+      {
+        "type": "item.completed",
+        "item": {
+          "id": "item_0",
+          "type": "agent_message",
+          "text": "from unittest.mock import Mock\n\nimport pytest\n\nfrom tqdm.contrib import tenumerate\n\n\n@pytest.mark.parametrize(\n    (\"items\", \"expected\"),\n    [\n        ([], []),\n        ([\"a\"], [(0, \"a\")]),\n        ([\"a\", \"b\", \"a\"], [(0, \"a\"), (1, \"b\"), (2, \"a\")]),\n    ],\n)\ndef test_enumerates_lists(items, expected):\n    assert list(tenumerate(items, disable=True)) == expected\n\n\ndef test_enumerates_generator_lazily():\n    consumed = []\n\n    def values():\n        for value in (\"a\", \"b\"):\n            consumed.append(value)\n            yield value\n\n    result = tenumerate(values(), disable=True)\n\n    assert consumed == []\n    assert next(result) == (0, \"a\")\n    assert consumed == [\"a\"]\n    assert list(result) == [(1, \"b\")]\n\n\ndef test_wraps_regular_iterable_before_enumerating():\n    items = [\"original\"]\n    wrapper = Mock(return_value=iter([\"first\", \"second\"]))\n\n    result = tenumerate(\n        items, start=7, tqdm_class=wrapper, desc=\"items\", disable=True\n    )\n\n    wrapper.assert_called_once_with(items, 7, desc=\"items\", disable=True)\n    assert list(result) == [(0, \"first\"), (1, \"second\")]\n\n\n@pytest.mark.parametrize(\n    (\"total\", \"expected_total\"), [(None, 2), (0, 2), (10, 10)]\n)\ndef test_enumerates_numpy_array_with_coordinate_tuples(total, expected_total):\n    np = pytest.importorskip(\"numpy\")\n    array = np.array([[10, 20, 30], [40, 50, 60]])\n    wrapper = Mock(side_effect=lambda iterable, **kwargs: iterable)\n\n    result = tenumerate(array, total=total, tqdm_class=wrapper, disable=True)\n\n    wrapper.assert_called_once()\n    assert wrapper.call_args.kwargs == {\"total\": expected_total, \"disable\": True}\n    assert list(result) == [\n        ((0, 0), 10),\n        ((0, 1), 20),\n        ((0, 2), 30),\n        ((1, 0), 40),\n        ((1, 1), 50),\n        ((1, 2), 60),\n    ]"
+        }
+      },
+      {
+        "type": "turn.completed",
+        "usage": {
+          "input_tokens": 12652,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 567,
+          "reasoning_output_tokens": 65
+        }
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "versao_codex": "codex-cli 0.172.0"
+  }
+}

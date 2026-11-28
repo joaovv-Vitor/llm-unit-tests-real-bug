@@ -1,0 +1,94 @@
+Commit: 9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c
+Suíte SHA-256: 935bcdc7c892fa462eb798e7d2d55874f8cd2a5a13f87ac7bff59796dd025b43
+FFFFFFFFFFFFFFFFF......                                                  [100%]
+=================================== FAILURES ===================================
+________________________ test_format_sizeof[1.25--1.25] ________________________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+_______________________ test_format_sizeof[12.34--12.3] ________________________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+_______________________ test_format_sizeof[123.4-B-123B] _______________________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+_________________________ test_format_sizeof[999--999] _________________________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+______________________ test_format_sizeof[1000-B-1.00kB] _______________________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+_____________________ test_format_sizeof[1250000-B-1.25MB] _____________________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+____________________ test_format_sizeof[-1250000-B--1.25MB] ____________________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+____________ test_format_sizeof[1000000000000000000000000-B-1.0YB] _____________
+test_gerado.py:22: in test_format_sizeof
+    result = tqdm.format_sizeof(number, suffix)
+E   AttributeError: type object 'tqdm' has no attribute 'format_sizeof'
+__________ test_format_meter_renderiza_barra_parcial[True-##5       ] __________
+test_gerado.py:34: in test_format_meter_renderiza_barra_parcial
+    result = tqdm.format_meter(1, 4, 2, ascii=ascii_bar, unit="B")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+__ test_format_meter_renderiza_barra_parcial[False-\u2588\u2588\u258c       ] __
+test_gerado.py:34: in test_format_meter_renderiza_barra_parcial
+    result = tqdm.format_meter(1, 4, 2, ascii=ascii_bar, unit="B")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+______________________ test_format_meter_respeita_largura ______________________
+test_gerado.py:41: in test_format_meter_respeita_largura
+    default = tqdm.format_meter(*args, ascii=True)
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+_________ test_format_meter_com_largura_zero_exibe_apenas_estatisticas _________
+test_gerado.py:51: in test_format_meter_com_largura_zero_exibe_apenas_estatisticas
+    result = tqdm.format_meter(1, 4, 2, ncols=0, ascii=True)
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+___________ test_format_meter_sem_total_valido_omite_previsao[None] ____________
+test_gerado.py:61: in test_format_meter_sem_total_valido_omite_previsao
+    result = tqdm.format_meter(3, total, 3, ascii=True, unit="B")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+_____________ test_format_meter_sem_total_valido_omite_previsao[0] _____________
+test_gerado.py:61: in test_format_meter_sem_total_valido_omite_previsao
+    result = tqdm.format_meter(3, total, 3, ascii=True, unit="B")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+_____________ test_format_meter_sem_total_valido_omite_previsao[2] _____________
+test_gerado.py:61: in test_format_meter_sem_total_valido_omite_previsao
+    result = tqdm.format_meter(3, total, 3, ascii=True, unit="B")
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+_______ test_format_meter_sem_tempo_exibe_taxa_e_previsao_desconhecidas ________
+test_gerado.py:67: in test_format_meter_sem_tempo_exibe_taxa_e_previsao_desconhecidas
+    result = tqdm.format_meter(0, 4, 0, ascii=True)
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+__________________ test_format_meter_escala_contadores_e_taxa __________________
+test_gerado.py:73: in test_format_meter_escala_contadores_e_taxa
+    result = tqdm.format_meter(
+E   AttributeError: type object 'tqdm' has no attribute 'format_meter'
+----------- generated xml file: /private/tmp/tmpzhcu291k/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_format_sizeof[1.25--1.25] - AttributeError: type ...
+FAILED test_gerado.py::test_format_sizeof[12.34--12.3] - AttributeError: type...
+FAILED test_gerado.py::test_format_sizeof[123.4-B-123B] - AttributeError: typ...
+FAILED test_gerado.py::test_format_sizeof[999--999] - AttributeError: type ob...
+FAILED test_gerado.py::test_format_sizeof[1000-B-1.00kB] - AttributeError: ty...
+FAILED test_gerado.py::test_format_sizeof[1250000-B-1.25MB] - AttributeError:...
+FAILED test_gerado.py::test_format_sizeof[-1250000-B--1.25MB] - AttributeErro...
+FAILED test_gerado.py::test_format_sizeof[1000000000000000000000000-B-1.0YB]
+FAILED test_gerado.py::test_format_meter_renderiza_barra_parcial[True-##5       ]
+FAILED test_gerado.py::test_format_meter_renderiza_barra_parcial[False-\u2588\u2588\u258c       ]
+FAILED test_gerado.py::test_format_meter_respeita_largura - AttributeError: t...
+FAILED test_gerado.py::test_format_meter_com_largura_zero_exibe_apenas_estatisticas
+FAILED test_gerado.py::test_format_meter_sem_total_valido_omite_previsao[None]
+FAILED test_gerado.py::test_format_meter_sem_total_valido_omite_previsao[0]
+FAILED test_gerado.py::test_format_meter_sem_total_valido_omite_previsao[2]
+FAILED test_gerado.py::test_format_meter_sem_tempo_exibe_taxa_e_previsao_desconhecidas
+FAILED test_gerado.py::test_format_meter_escala_contadores_e_taxa - Attribute...
+17 failed, 6 passed in 0.17s
+
+Código de saída: 1

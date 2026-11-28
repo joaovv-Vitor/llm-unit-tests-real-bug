@@ -1,0 +1,22 @@
+Commit: 08b8ad1ff3bd003ef8309faaa0cc108ffa40317d
+Suíte SHA-256: cd8340e1c1d2ce255e56bc6c85d0d30363e4f3be5c2feb398ead6f0872a49235
+..............F                                                          [100%]
+=================================== FAILURES ===================================
+____________ test_custom_format_sizes_bar_between_formatted_fields _____________
+test_gerado.py:98: in test_custom_format_sizes_bar_between_formatted_fields
+    assert result == "[####    ] 5"
+E   AssertionError: assert ' 50%|5| 5/10...5,  1.00it/s]' == '[####    ] 5'
+E     - [####    ] 5
+E     +  50%|5| 5/10 [00:05<00:05,  1.00it/s]
+=============================== warnings summary ===============================
+tqdm/_main.py:59
+  /private/tmp/tmpijdf4wl6/tqdm/_main.py:59: DeprecationWarning: invalid escape sequence \s
+    argv = re.split('\s*(--\S+)[=\s]*', ' '.join(sys.argv[1:]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /private/tmp/tmpijdf4wl6/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_custom_format_sizes_bar_between_formatted_fields
+1 failed, 14 passed, 1 warning in 0.47s
+
+Código de saída: 1

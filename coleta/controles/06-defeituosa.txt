@@ -1,0 +1,38 @@
+Commit do código: a4b9c86db548b2d0dbb5af7a6bbdc26ab47e1eec
+Commit do teste: 6dad2e89019317e875c46d5a3a82a811ad6de2f9
+Testes: ['tqdm/tests/tests_synchronisation.py::test_imap']
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_imap ___________________________________
+tqdm/tests/tests_synchronisation.py:180: in test_imap
+    res = list(tqdm(pool.imap(incr, range(100)), disable=True))
+/var/folders/nq/gl05y6_n1h53wwmn8gj0hh3c0000gn/T/tmph_kc5hto/tqdm/_tqdm.py:856: in __len__
+    else self.total)
+E   AttributeError: 'tqdm' object has no attribute 'total'
+=============================== warnings summary ===============================
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/config.py:142: DeprecationWarning: invalid escape sequence \.
+    """nose configuration.
+
+../../../../../../tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/nose/importer.py:12: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    from imp import find_module, load_module, acquire_lock, release_lock
+
+tqdm/tests/tests_synchronisation.py::test_imap
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/_pytest/nose.py:24: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tqdm/tests/tests_synchronisation.py::test_imap is using nose method: `pretest` (setup)
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    call_optional(func.obj, "setup", func.nodeid)
+
+tqdm/tests/tests_synchronisation.py::test_imap
+  /private/tmp/artigo-qualidade-pilot-venv-20261127/lib/python3.9/site-packages/_pytest/nose.py:25: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tqdm/tests/tests_synchronisation.py::test_imap is using nose method: `posttest` (teardown)
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    func.addfinalizer(lambda: call_optional(func.obj, "teardown", func.nodeid))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tqdm/tests/tests_synchronisation.py::test_imap - AttributeError: 'tqdm...
+1 failed, 4 warnings in 0.55s
+
+Código de saída: 1
