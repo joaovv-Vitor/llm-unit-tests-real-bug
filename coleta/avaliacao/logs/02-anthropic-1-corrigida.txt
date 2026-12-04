@@ -1,0 +1,84 @@
+Commit: 127af5caf19e7d29c346f5ca8a9c7ef3004b664b
+Suíte SHA-256: 09de2793ad56ef964beef111e6eb9d977f41c1ccd97ea6972a39de4479f10581
+F.F.F..FF..F.F.....F...F........                                         [100%]
+=================================== FAILURES ===================================
+__________________________ test_basic_bar_with_total ___________________________
+test_gerado.py:10: in test_basic_bar_with_total
+    assert '| 5/10 [00:10<00:10,  0.50it/s]' in out
+E   AssertionError: assert '| 5/10 [00:10<00:10,  0.50it/s]' in ' 50%|█████     | 5/10 [00:10<00:10,  2.00s/it]'
+_____________________________ test_full_bar_ascii ______________________________
+test_gerado.py:25: in test_full_bar_ascii
+    assert '##########' in out
+E   AssertionError: assert '##########' in '100%|###| 10/10 [00:10<00:00,  1.00it/s]'
+____________________________ test_ncols_zero_no_bar ____________________________
+test_gerado.py:37: in test_ncols_zero_no_bar
+    assert out == ' 50%| 5/10 [00:10<00:10,  0.50it/s]'
+E   AssertionError: assert ' 50% 5/10 [0...0,  2.00s/it]' == ' 50%| 5/10 [...0,  0.50it/s]'
+E     -  50%| 5/10 [00:10<00:10,  0.50it/s]
+E     ?     -                      --   --
+E     +  50% 5/10 [00:10<00:10,  2.00s/it]
+E     ?                          ++  ++
+__________________________ test_no_total_basic_stats ___________________________
+test_gerado.py:53: in test_no_total_basic_stats
+    assert out == '5it [00:10,  0.50it/s]'
+E   AssertionError: assert '5it [00:10,  2.00s/it]' == '5it [00:10,  0.50it/s]'
+E     - 5it [00:10,  0.50it/s]
+E     ?               --   --
+E     + 5it [00:10,  2.00s/it]
+E     ?              ++  ++
+__________________________ test_no_total_with_prefix ___________________________
+test_gerado.py:58: in test_no_total_with_prefix
+    assert out == 'abc: 5it [00:10,  0.50it/s]'
+E   AssertionError: assert 'abc: 5it [00:10,  2.00s/it]' == 'abc: 5it [00:10,  0.50it/s]'
+E     - abc: 5it [00:10,  0.50it/s]
+E     ?                    --   --
+E     + abc: 5it [00:10,  2.00s/it]
+E     ?                   ++  ++
+_______________________________ test_custom_unit _______________________________
+test_gerado.py:73: in test_custom_unit
+    assert out == '5img [00:10,  0.50img/s]'
+E   AssertionError: assert '5img [00:10,  2.00s/img]' == '5img [00:10,  0.50img/s]'
+E     - 5img [00:10,  0.50img/s]
+E     ?                --    --
+E     + 5img [00:10,  2.00s/img]
+E     ?               ++  ++
+__________________________ test_manual_rate_override ___________________________
+test_gerado.py:85: in test_manual_rate_override
+    assert '<00:03' in out
+E   AssertionError: assert '<00:03' in ' 50%|█████     | 5/10 [00:10<00:02,  2.00it/s]'
+____________________________ test_postfix_no_total _____________________________
+test_gerado.py:117: in test_postfix_no_total
+    assert out == '5it [00:10,  0.50it/s, x=1]'
+E   AssertionError: assert '5it [00:10,  2.00s/it, x=1]' == '5it [00:10,  0.50it/s, x=1]'
+E     - 5it [00:10,  0.50it/s, x=1]
+E     ?               --   --
+E     + 5it [00:10,  2.00s/it, x=1]
+E     ?              ++  ++
+__________________________ test_bar_format_variables ___________________________
+test_gerado.py:137: in test_bar_format_variables
+    assert out == '00:10|00:10| 0.50it/s|it|10'
+E   AssertionError: assert '00:10|00:10| 2.00s/it|it|10' == '00:10|00:10| 0.50it/s|it|10'
+E     - 00:10|00:10| 0.50it/s|it|10
+E     ?               --   --
+E     + 00:10|00:10| 2.00s/it|it|10
+E     ?              ++  ++
+=============================== warnings summary ===============================
+test_gerado.py::test_n_slightly_over_total_within_tolerance
+  /tmp/tmp5tnlz7qt/tqdm/std.py:480: TqdmWarning: clamping frac to range [0, 1]
+    full_bar = Bar(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmp5tnlz7qt/pytest.xml ----------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_basic_bar_with_total - AssertionError: assert '| ...
+FAILED test_gerado.py::test_full_bar_ascii - AssertionError: assert '########...
+FAILED test_gerado.py::test_ncols_zero_no_bar - AssertionError: assert ' 50% ...
+FAILED test_gerado.py::test_no_total_basic_stats - AssertionError: assert '5i...
+FAILED test_gerado.py::test_no_total_with_prefix - AssertionError: assert 'ab...
+FAILED test_gerado.py::test_custom_unit - AssertionError: assert '5img [00:10...
+FAILED test_gerado.py::test_manual_rate_override - AssertionError: assert '<0...
+FAILED test_gerado.py::test_postfix_no_total - AssertionError: assert '5it [0...
+FAILED test_gerado.py::test_bar_format_variables - AssertionError: assert '00...
+9 failed, 23 passed, 1 warning in 0.13s
+
+Código de saída: 1

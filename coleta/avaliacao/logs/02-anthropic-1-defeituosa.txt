@@ -1,0 +1,149 @@
+Commit: bef86db56654d271838b145ad77f7040a73a7b4d
+Suíte SHA-256: 09de2793ad56ef964beef111e6eb9d977f41c1ccd97ea6972a39de4479f10581
+FFF.FFFFF.FFFFFF.FFF...F....FFFF                                         [100%]
+=================================== FAILURES ===================================
+__________________________ test_basic_bar_with_total ___________________________
+test_gerado.py:9: in test_basic_bar_with_total
+    assert out.startswith(' 50%|')
+E   AttributeError: 'NoneType' object has no attribute 'startswith'
+_____________________ test_default_bar_width_without_ncols _____________________
+test_gerado.py:16: in test_default_bar_width_without_ncols
+    l, rest = out.split('|', 1)
+E   AttributeError: 'NoneType' object has no attribute 'split'
+_____________________________ test_full_bar_ascii ______________________________
+test_gerado.py:25: in test_full_bar_ascii
+    assert '##########' in out
+E   AssertionError: assert '##########' in '100%|###| 10/10 [00:10<00:00,  1.00it/s]'
+____________________________ test_ncols_zero_no_bar ____________________________
+test_gerado.py:37: in test_ncols_zero_no_bar
+    assert out == ' 50%| 5/10 [00:10<00:10,  0.50it/s]'
+E   AssertionError: assert ' 50% 5/10 [0...0,  2.00s/it]' == ' 50%| 5/10 [...0,  0.50it/s]'
+E     -  50%| 5/10 [00:10<00:10,  0.50it/s]
+E     ?     -                      --   --
+E     +  50% 5/10 [00:10<00:10,  2.00s/it]
+E     ?                          ++  ++
+____________________________ test_prefix_adds_colon ____________________________
+test_gerado.py:42: in test_prefix_adds_colon
+    assert out.startswith('desc:  50%|')
+E   AttributeError: 'NoneType' object has no attribute 'startswith'
+____________________ test_prefix_with_colon_not_duplicated _____________________
+test_gerado.py:47: in test_prefix_with_colon_not_duplicated
+    assert out.startswith('desc:  50%|')
+E   AttributeError: 'NoneType' object has no attribute 'startswith'
+__________________________ test_no_total_basic_stats ___________________________
+test_gerado.py:53: in test_no_total_basic_stats
+    assert out == '5it [00:10,  0.50it/s]'
+E   AssertionError: assert '5it [00:10,  2.00s/it]' == '5it [00:10,  0.50it/s]'
+E     - 5it [00:10,  0.50it/s]
+E     ?               --   --
+E     + 5it [00:10,  2.00s/it]
+E     ?              ++  ++
+__________________________ test_no_total_with_prefix ___________________________
+test_gerado.py:58: in test_no_total_with_prefix
+    assert out == 'abc: 5it [00:10,  0.50it/s]'
+E   AssertionError: assert 'abc: 5it [00:10,  2.00s/it]' == 'abc: 5it [00:10,  0.50it/s]'
+E     - abc: 5it [00:10,  0.50it/s]
+E     ?                    --   --
+E     + abc: 5it [00:10,  2.00s/it]
+E     ?                   ++  ++
+_________________ test_n_slightly_over_total_within_tolerance __________________
+test_gerado.py:68: in test_n_slightly_over_total_within_tolerance
+    assert '%|' in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_______________________________ test_custom_unit _______________________________
+test_gerado.py:73: in test_custom_unit
+    assert out == '5img [00:10,  0.50img/s]'
+E   AssertionError: assert '5img [00:10,  2.00s/img]' == '5img [00:10,  0.50img/s]'
+E     - 5img [00:10,  0.50img/s]
+E     ?                --    --
+E     + 5img [00:10,  2.00s/img]
+E     ?               ++  ++
+_________________________ test_inverse_rate_when_slow __________________________
+test_gerado.py:78: in test_inverse_rate_when_slow
+    assert 's/it' in out
+E   TypeError: argument of type 'NoneType' is not iterable
+__________________________ test_manual_rate_override ___________________________
+test_gerado.py:84: in test_manual_rate_override
+    assert ' 2.00it/s' in out
+E   TypeError: argument of type 'NoneType' is not iterable
+________________________ test_zero_elapsed_unknown_rate ________________________
+test_gerado.py:90: in test_zero_elapsed_unknown_rate
+    assert '00:00<?' in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_____________________________ test_unit_scale_true _____________________________
+test_gerado.py:96: in test_unit_scale_true
+    assert '1.50k/3.00k' in out
+E   TypeError: argument of type 'NoneType' is not iterable
+______________________________ test_unit_divisor _______________________________
+test_gerado.py:107: in test_unit_divisor
+    assert '1.00k/2.00k' in out
+E   TypeError: argument of type 'NoneType' is not iterable
+_____________________________ test_postfix_string ______________________________
+test_gerado.py:112: in test_postfix_string
+    assert out.endswith(', loss=1]')
+E   AttributeError: 'NoneType' object has no attribute 'endswith'
+____________________________ test_postfix_no_total _____________________________
+test_gerado.py:117: in test_postfix_no_total
+    assert out == '5it [00:10,  0.50it/s, x=1]'
+E   AssertionError: assert '5it [00:10,  2.00s/it, x=1]' == '5it [00:10,  0.50it/s, x=1]'
+E     - 5it [00:10,  0.50it/s, x=1]
+E     ?               --   --
+E     + 5it [00:10,  2.00s/it, x=1]
+E     ?              ++  ++
+__________________________ test_bar_format_variables ___________________________
+test_gerado.py:137: in test_bar_format_variables
+    assert out == '00:10|00:10| 0.50it/s|it|10'
+E   AssertionError: assert '00:10|00:10| 2.00s/it|it|10' == '00:10|00:10| 0.50it/s|it|10'
+E     - 00:10|00:10| 0.50it/s|it|10
+E     ?               --   --
+E     + 00:10|00:10| 2.00s/it|it|10
+E     ?              ++  ++
+______________________________ test_hours_format _______________________________
+test_gerado.py:163: in test_hours_format
+    assert '1:01:01' in out
+E   TypeError: argument of type 'NoneType' is not iterable
+________________________ test_partial_bar_unicode_chars ________________________
+test_gerado.py:168: in test_partial_bar_unicode_chars
+    bar = out.split('|')[1]
+E   AttributeError: 'NoneType' object has no attribute 'split'
+_________________________ test_partial_bar_ascii_chars _________________________
+test_gerado.py:176: in test_partial_bar_ascii_chars
+    bar = out.split('|')[1]
+E   AttributeError: 'NoneType' object has no attribute 'split'
+__________________________ test_custom_ascii_charset ___________________________
+test_gerado.py:183: in test_custom_ascii_charset
+    bar = out.split('|')[1]
+E   AttributeError: 'NoneType' object has no attribute 'split'
+=============================== warnings summary ===============================
+test_gerado.py::test_n_slightly_over_total_within_tolerance
+  /tmp/tmpbli7r2vs/tqdm/std.py:480: TqdmWarning: clamping frac to range [0, 1]
+    full_bar = Bar(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpbli7r2vs/pytest.xml ----------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_basic_bar_with_total - AttributeError: 'NoneType'...
+FAILED test_gerado.py::test_default_bar_width_without_ncols - AttributeError:...
+FAILED test_gerado.py::test_full_bar_ascii - AssertionError: assert '########...
+FAILED test_gerado.py::test_ncols_zero_no_bar - AssertionError: assert ' 50% ...
+FAILED test_gerado.py::test_prefix_adds_colon - AttributeError: 'NoneType' ob...
+FAILED test_gerado.py::test_prefix_with_colon_not_duplicated - AttributeError...
+FAILED test_gerado.py::test_no_total_basic_stats - AssertionError: assert '5i...
+FAILED test_gerado.py::test_no_total_with_prefix - AssertionError: assert 'ab...
+FAILED test_gerado.py::test_n_slightly_over_total_within_tolerance - TypeErro...
+FAILED test_gerado.py::test_custom_unit - AssertionError: assert '5img [00:10...
+FAILED test_gerado.py::test_inverse_rate_when_slow - TypeError: argument of t...
+FAILED test_gerado.py::test_manual_rate_override - TypeError: argument of typ...
+FAILED test_gerado.py::test_zero_elapsed_unknown_rate - TypeError: argument o...
+FAILED test_gerado.py::test_unit_scale_true - TypeError: argument of type 'No...
+FAILED test_gerado.py::test_unit_divisor - TypeError: argument of type 'NoneT...
+FAILED test_gerado.py::test_postfix_string - AttributeError: 'NoneType' objec...
+FAILED test_gerado.py::test_postfix_no_total - AssertionError: assert '5it [0...
+FAILED test_gerado.py::test_bar_format_variables - AssertionError: assert '00...
+FAILED test_gerado.py::test_hours_format - TypeError: argument of type 'NoneT...
+FAILED test_gerado.py::test_partial_bar_unicode_chars - AttributeError: 'None...
+FAILED test_gerado.py::test_partial_bar_ascii_chars - AttributeError: 'NoneTy...
+FAILED test_gerado.py::test_custom_ascii_charset - AttributeError: 'NoneType'...
+22 failed, 10 passed, 1 warning in 0.18s
+
+Código de saída: 1

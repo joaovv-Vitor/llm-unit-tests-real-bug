@@ -1,0 +1,36 @@
+Commit: 127af5caf19e7d29c346f5ca8a9c7ef3004b664b
+Suíte SHA-256: fbe2b65c6ddfd5eb1d9fe275f4a1000438464223ccef115fa9dfb5c11b72c54b
+.....FF.....F...F....................                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_ncols_zero_stats_only __________________________
+test_gerado.py:38: in test_ncols_zero_stats_only
+    assert out == " 50%| 5/10 [00:05<00:05,  1.00it/s]"
+E   AssertionError: assert ' 50% 5/10 [0...5,  1.00it/s]' == ' 50%| 5/10 [...5,  1.00it/s]'
+E     -  50%| 5/10 [00:05<00:05,  1.00it/s]
+E     ?     -
+E     +  50% 5/10 [00:05<00:05,  1.00it/s]
+_________________________ test_ncols_zero_with_prefix __________________________
+test_gerado.py:43: in test_ncols_zero_with_prefix
+    assert out.startswith("desc:  50%|")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7f5fdfef6c90>('desc:  50%|')
+E    +    where <built-in method startswith of str object at 0x7f5fdfef6c90> = 'desc:  50% 5/10 [00:05<00:05,  1.00it/s]'.startswith
+________________________ test_unit_scale_custom_number _________________________
+test_gerado.py:75: in test_unit_scale_custom_number
+    assert " 50%|" in out
+E   AssertionError: assert ' 50%|' in ' 50% 10/20 [00:05<00:05,  2.00it/s]'
+________________________ test_zero_elapsed_unknown_rate ________________________
+test_gerado.py:99: in test_zero_elapsed_unknown_rate
+    assert out.startswith("  0%|")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7f5fdff07bc0>('  0%|')
+E    +    where <built-in method startswith of str object at 0x7f5fdff07bc0> = '  0% 0/10 [00:00<?, ?it/s]'.startswith
+--------------- generated xml file: /tmp/tmpo79iase5/pytest.xml ----------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_ncols_zero_stats_only - AssertionError: assert ' ...
+FAILED test_gerado.py::test_ncols_zero_with_prefix - AssertionError: assert F...
+FAILED test_gerado.py::test_unit_scale_custom_number - AssertionError: assert...
+FAILED test_gerado.py::test_zero_elapsed_unknown_rate - AssertionError: asser...
+4 failed, 33 passed in 0.12s
+
+Código de saída: 1

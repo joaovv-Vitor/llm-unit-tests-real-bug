@@ -18,6 +18,9 @@ import piloto
 CASOS = json.loads((RAIZ / "casos.json").read_text())
 LIMITE = 8192
 TENTATIVAS = (1, 2)
+MODELOS = {**piloto.MODELOS, "anthropic": "claude-sonnet-5-5"}
+# Menor configuração de raciocínio aceita pelo Claude Sonnet 5.5: sem raciocínio prévio.
+RACIOCINIO_ANTHROPIC = "between_tools"
 
 
 def gerar_deepseek(prompt, chave):
@@ -31,6 +34,21 @@ def gerar_deepseek(prompt, chave):
                      data=json.dumps(dados).encode(),
                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {chave}"})
     with urlopen(pedido, timeout=120) as resposta:
+        return json.load(resposta)
+
+
+def gerar_anthropic(prompt, chave):
+    dados = {
+        "model": MODELOS["anthropic"],
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": LIMITE,
+        "thinking": {"type": RACIOCINIO_ANTHROPIC},
+    }
+    pedido = Request("https://api.anthropic.com/v1/messages",
+                     data=json.dumps(dados).encode(),
+                     headers={"content-type": "application/json", "x-api-key": chave,
+                              "anthropic-version": "2023-06-01"})
+    with urlopen(pedido, timeout=240) as resposta:
         return json.load(resposta)
 
 
@@ -67,11 +85,13 @@ def gerar(saida, fornecedor, caso, tentativa, chave):
         raise ValueError(f"Prompt alterado após fixação: {caso}")
     inicio = datetime.now(timezone.utc).isoformat()
     print(f"Início {caso}/{fornecedor}/{tentativa}", flush=True)
-    modo = "low" if fornecedor == "openai" else "disabled"
-    modelo = piloto.MODELOS[fornecedor]
+    modo = {"openai": "low", "deepseek": "disabled", "anthropic": RACIOCINIO_ANTHROPIC}[fornecedor]
+    modelo = MODELOS[fornecedor]
     try:
         if fornecedor == "openai":
             resposta = piloto.gerar_codex(modelo, prompt.decode("utf-8"))
+        elif fornecedor == "anthropic":
+            resposta = gerar_anthropic(prompt.decode("utf-8"), chave)
         else:
             resposta = gerar_deepseek(prompt.decode("utf-8"), chave)
     except (HTTPError, URLError, OSError, subprocess.TimeoutExpired, RuntimeError, ValueError) as erro:
@@ -94,8 +114,9 @@ def gerar(saida, fornecedor, caso, tentativa, chave):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("saida", type=Path)
-    parser.add_argument("fornecedor", choices=piloto.MODELOS)
+    parser.add_argument("fornecedor", choices=MODELOS)
     parser.add_argument("--deepseek-env", type=Path)
+    parser.add_argument("--anthropic-env", type=Path)
     parser.add_argument("--paralelismo", type=int, default=3)
     args = parser.parse_args()
     chave = None
@@ -103,6 +124,10 @@ def main():
         chave = piloto.carregar_chave(args.deepseek_env)
         if not chave:
             parser.error("DEEPSEEK_API_KEY ausente")
+    if args.fornecedor == "anthropic":
+        chave = piloto.carregar_chave(args.anthropic_env, "ANTHROPIC_API_KEY")
+        if not chave:
+            parser.error("ANTHROPIC_API_KEY ausente")
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.paralelismo) as pool:
         tarefas = [pool.submit(gerar, args.saida, args.fornecedor, caso, tentativa, chave)
                    for caso in CASOS for tentativa in TENTATIVAS]

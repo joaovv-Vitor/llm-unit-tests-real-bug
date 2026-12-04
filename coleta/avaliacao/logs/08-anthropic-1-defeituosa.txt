@@ -1,0 +1,13 @@
+Commit: 08b8ad1ff3bd003ef8309faaa0cc108ffa40317d
+Suíte SHA-256: f4cd2a0af49f1e35f719e653420d2e502abccfb75ffb8e7ac2aa099e20edbcb2
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+tqdm/_main.py:59
+  /tmp/tmp1mxt_wog/tqdm/_main.py:59: DeprecationWarning: invalid escape sequence \s
+    argv = re.split('\s*(--\S+)[=\s]*', ' '.join(sys.argv[1:]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmp1mxt_wog/pytest.xml ----------------
+37 passed, 1 warning in 0.10s
+
+Código de saída: 0

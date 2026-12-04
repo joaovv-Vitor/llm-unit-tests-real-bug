@@ -1,0 +1,304 @@
+{
+  "inicio_utc": "2026-12-03T22:28:03.3910050Z",
+  "caso": "05",
+  "tentativa": 1,
+  "prompt_sha256": "a4e4f88c0c426919c76317d8546d0fe6f419a24ea216e6938750f1f321329dff",
+  "modelo_solicitado": "claude-sonnet-5-5",
+  "modo_raciocinio": "effort low (raciocínio adaptativo)",
+  "limite_saida": null,
+  "interface": "Claude Code CLI",
+  "resposta": {
+    "texto": "```python\nimport io\nimport pytest\nfrom tqdm import tqdm\n\n\ndef make(*args, **kwargs):\n    \"\"\"Cria uma barra escrevendo em um StringIO, com ncols fixo.\"\"\"\n    out = io.StringIO()\n    kwargs.setdefault(\"file\", out)\n    kwargs.setdefault(\"ncols\", 80)\n    kwargs.setdefault(\"ascii\", True)\n    return tqdm(*args, **kwargs), out\n\n\n# ---------- __len__ ----------\n\ndef test_len_from_list():\n    t, _ = make(range(10))\n    assert len(t) == 10\n    t.close()\n\n\ndef test_len_from_list_object():\n    t, _ = make([1, 2, 3])\n    assert len(t) == 3\n    t.close()\n\n\ndef test_len_uses_shape_attribute():\n    class Shaped:\n        shape = (7, 3)\n\n        def __iter__(self):\n            return iter(range(7))\n\n    t, _ = make(Shaped(), total=7)\n    assert len(t) == 7\n    t.close()\n\n\ndef test_len_without_iterable_uses_total():\n    t, _ = make(total=42)\n    assert len(t) == 42\n    t.close()\n\n\ndef test_len_generator_uses_total():\n    t, _ = make((i for i in range(5)), total=5)\n    assert len(t) == 5\n    t.close()\n\n\ndef test_len_generator_without_total_is_none():\n    t, _ = make(i for i in range(5))\n    assert t.total is None\n    t.close()\n\n\ndef test_len_disabled_with_iterable():\n    t = tqdm(range(4), disable=True)\n    assert len(t) == 4\n\n\n# ---------- iteração ----------\n\ndef test_iteration_yields_all_items():\n    t, _ = make(range(5))\n    assert list(t) == [0, 1, 2, 3, 4]\n\n\ndef test_iteration_updates_n():\n    t, _ = make(range(5))\n    for _i in t:\n        pass\n    assert t.n == 5\n\n\ndef test_iteration_preserves_order_and_values():\n    data = [\"a\", \"b\", \"c\"]\n    t, _ = make(data)\n    assert [x for x in t] == data\n\n\ndef test_disabled_iteration_still_yields():\n    t = tqdm(range(3), disable=True)\n    assert list(t) == [0, 1, 2]\n\n\ndef test_disabled_produces_no_output():\n    out = io.StringIO()\n    list(tqdm(range(3), file=out, disable=True))\n    assert out.getvalue() == \"\"\n\n\n# ---------- parâmetros / atributos ----------\n\ndef test_total_inferred_from_len():\n    t, _ = make([1, 2, 3, 4])\n    assert t.total == 4\n    t.close()\n\n\ndef test_explicit_total_overrides():\n    t, _ = make([1, 2, 3], total=10)\n    assert t.total == 10\n    t.close()\n\n\ndef test_initial_sets_n():\n    t, _ = make(total=10, initial=3)\n    assert t.n == 3\n    t.close()\n\n\ndef test_initial_when_disabled():\n    t = tqdm(total=10, initial=4, disable=True)\n    assert t.n == 4\n\n\ndef test_desc_stored():\n    t, _ = make(total=1, desc=\"abc\")\n    assert t.desc == \"abc\"\n    t.close()\n\n\ndef test_desc_default_empty():\n    t, _ = make(total=1)\n    assert t.desc == \"\"\n    t.close()\n\n\ndef test_defaults_stored():\n    t, _ = make(total=1)\n    assert t.unit == \"it\"\n    assert t.leave is True\n    assert t.unit_scale is False\n    assert t.unit_divisor == 1000\n    assert t.mininterval == 0.1\n    assert t.maxinterval == 10.0\n    t.close()\n\n\ndef test_none_mininterval_becomes_zero():\n    t, _ = make(total=1, mininterval=None)\n    assert t.mininterval == 0\n    t.close()\n\n\ndef test_none_smoothing_becomes_zero():\n    t, _ = make(total=1, smoothing=None)\n    assert t.smoothing == 0\n    t.close()\n\n\ndef test_miniters_none_enables_dynamic():\n    t, _ = make(total=1)\n    assert t.miniters == 0\n    assert t.dynamic_miniters is True\n    t.close()\n\n\ndef test_miniters_given_disables_dynamic():\n    t, _ = make(total=1, miniters=5)\n    assert t.miniters == 5\n    assert t.dynamic_miniters is False\n    t.close()\n\n\ndef test_position_negative_pos():\n    t, _ = make(total=1, position=2)\n    assert t.pos == -2\n    t.close()\n\n\ndef test_custom_unit_in_output():\n    t, out = make(total=2, unit=\"img\")\n    t.update(1)\n    t.close()\n    assert \"img\" in out.getvalue()\n\n\n# ---------- saída ----------\n\ndef test_initial_output_written():\n    t, out = make(total=10, desc=\"work\")\n    assert \"work\" in out.getvalue()\n    assert \"0/10\" in out.getvalue()\n    t.close()\n\n\ndef test_full_iteration_output_shows_100_percent():\n    t, out = make(range(4), mininterval=0, miniters=1)\n    for _ in t:\n        pass\n    assert \"100%\" in out.getvalue()\n    assert \"4/4\" in out.getvalue()\n\n\ndef test_repr_contains_progress():\n    t, _ = make(total=10, desc=\"x\")\n    t.update(5)\n    r = repr(t)\n    assert \"5/10\" in r\n    assert \"50%\" in r\n    t.close()\n\n\ndef test_update_increments_n():\n    t, _ = make(total=10)\n    t.update(3)\n    t.update(2)\n    assert t.n == 5\n    t.close()\n\n\ndef test_update_default_is_one():\n    t, _ = make(total=10, mininterval=0, miniters=1)\n    t.update()\n    assert t.n == 1\n    t.close()\n\n\ndef test_leave_false_clears_bar():\n    t, out = make(total=2, leave=False, mininterval=0, miniters=1)\n    t.update(2)\n    t.close()\n    assert out.getvalue().rstrip(\" \").endswith(\"\\r\")\n\n\ndef test_bar_format_custom():\n    t, out = make(total=4, bar_format=\"{n}/{total} custom\", mininterval=0, miniters=1)\n    t.update(2)\n    t.close()\n    assert \"2/4 custom\" in out.getvalue()\n\n\ndef test_postfix_dict_in_output():\n    t, _ = make(total=4, postfix={\"loss\": 0.5})\n    assert \"loss=0.5\" in repr(t)\n    t.close()\n\n\ndef test_set_postfix():\n    t, _ = make(total=4)\n    t.set_postfix(acc=1)\n    assert \"acc=1\" in repr(t)\n    t.close()\n\n\ndef test_set_description():\n    t, _ = make(total=4)\n    t.set_description(\"novo\")\n    assert t.desc == \"novo: \" or t.desc == \"novo\"\n    assert \"novo\" in repr(t)\n    t.close()\n\n\n# ---------- erros ----------\n\ndef test_unknown_kwarg_raises():\n    out = io.StringIO()\n    with pytest.raises(Exception) as ei:\n        tqdm(total=1, file=out, bogus=1)\n    assert \"bogus\" in str(ei.value)\n\n\ndef test_nested_kwarg_raises_deprecation():\n    out = io.StringIO()\n    with pytest.raises(Exception) as ei:\n        tqdm(total=1, file=out, nested=True)\n    assert \"nested\" in str(ei.value)\n\n\ndef test_disable_none_on_non_tty_disables():\n    out = io.StringIO()  # isatty() -> False\n    t = tqdm(range(3), file=out, disable=None)\n    assert t.disable is True\n    assert list(t) == [0, 1, 2]\n    assert out.getvalue() == \"\"\n\n\n# ---------- context manager ----------\n\ndef test_context_manager():\n    out = io.StringIO()\n    with tqdm(total=3, file=out, ncols=80, ascii=True) as t:\n        t.update(3)\n        assert t.n == 3\n    assert \"3/3\" in out.getvalue()\n\n\ndef test_unit_scale_output():\n    t, _ = make(total=10000, unit_scale=True)\n    t.update(5000)\n    r = repr(t)\n    assert \"5.00k\" in r or \"5k\" in r\n    t.close()\n```\n\nNão executei os testes neste ambiente; se algum falhar por diferenças de versão do tqdm (por exemplo, formatação de `desc` ou da saída com `leave=False`), me avise e eu ajusto.",
+    "eventos": [
+      {
+        "type": "system",
+        "subtype": "init",
+        "cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-f79145ff-d6a0-49a6-b235-be512fdcccf2",
+        "session_id": "f6c673ad-ed77-484e-91b2-0d8099742f4b",
+        "tools": [],
+        "mcp_servers": [],
+        "model": "claude-sonnet-5-5",
+        "permissionMode": "default",
+        "slash_commands": [],
+        "apiKeySource": "none",
+        "claude_code_version": "2.1.336",
+        "output_style": "default",
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup",
+          "web-fetch"
+        ],
+        "skills": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "capabilities": [
+          "interrupt_receipt_v1",
+          "interrupt_cancel_queued_v1",
+          "interrupt_send_now_v1",
+          "interrupt_requeue_taken_v1",
+          "msg_lifecycle_v1",
+          "request_marker_lists_v1",
+          "ask_user_question_unanswered_v1",
+          "lifecycle_wakeup_source_v1",
+          "sdk_mcp_tools_list_changed",
+          "sdk_mcp_manifests",
+          "mcp_read_resource_v1",
+          "mcp_tool_ui_meta_v1",
+          "ui_surface_v1",
+          "mcp_call_result_not_for_model_v1",
+          "mcp_call_soft_error_result_v1",
+          "mcp_call_check_permissions_v1",
+          "voice_call_talk_line_v1",
+          "withdrawn_files_note_v2",
+          "withdrawn_tools_v1",
+          "file_attachments_keep_existing_v1",
+          "ui_pane_widget_v1",
+          "reload_plugins_refuse_if_busy_v1",
+          "get_usage_detached_v1",
+          "lifecycle_idle_v1",
+          "comment_images_v1"
+        ],
+        "analytics_disabled": false,
+        "product_feedback_disabled": false,
+        "served_by_anthropic": true,
+        "uuid": "41fc0750-6fb4-4290-be7e-d83e327cc8b2",
+        "sandbox_enabled": false,
+        "memory_paths": {
+          "auto": "C:\\Users\\mleti\\.claude\\projects\\C--Users-mleti-AppData-Local-Temp-claude-tqdm-f79145ff-d6a0-49a6-b235-be512fdcccf2\\memory\\"
+        },
+        "original_cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-f79145ff-d6a0-49a6-b235-be512fdcccf2",
+        "additional_directories": [],
+        "messaging_socket_path": "\\\\.\\pipe\\LOCAL\\cc-msg-fa197ac07db52dbf682fac22c298aba0",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "per_turn_effort_active": true,
+        "ultrathink_available": false,
+        "ultrathink_typed_raises": false,
+        "view_mode": "default",
+        "powershell_path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "written_at": "2026-12-03T22:28:03.776Z"
+      },
+      {
+        "type": "assistant",
+        "message": {
+          "model": "claude-sonnet-5-5",
+          "id": "msg_011ChfaeC7pAZs8zQYRQVJ84",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "```python\nimport io\nimport pytest\nfrom tqdm import tqdm\n\n\ndef make(*args, **kwargs):\n    \"\"\"Cria uma barra escrevendo em um StringIO, com ncols fixo.\"\"\"\n    out = io.StringIO()\n    kwargs.setdefault(\"file\", out)\n    kwargs.setdefault(\"ncols\", 80)\n    kwargs.setdefault(\"ascii\", True)\n    return tqdm(*args, **kwargs), out\n\n\n# ---------- __len__ ----------\n\ndef test_len_from_list():\n    t, _ = make(range(10))\n    assert len(t) == 10\n    t.close()\n\n\ndef test_len_from_list_object():\n    t, _ = make([1, 2, 3])\n    assert len(t) == 3\n    t.close()\n\n\ndef test_len_uses_shape_attribute():\n    class Shaped:\n        shape = (7, 3)\n\n        def __iter__(self):\n            return iter(range(7))\n\n    t, _ = make(Shaped(), total=7)\n    assert len(t) == 7\n    t.close()\n\n\ndef test_len_without_iterable_uses_total():\n    t, _ = make(total=42)\n    assert len(t) == 42\n    t.close()\n\n\ndef test_len_generator_uses_total():\n    t, _ = make((i for i in range(5)), total=5)\n    assert len(t) == 5\n    t.close()\n\n\ndef test_len_generator_without_total_is_none():\n    t, _ = make(i for i in range(5))\n    assert t.total is None\n    t.close()\n\n\ndef test_len_disabled_with_iterable():\n    t = tqdm(range(4), disable=True)\n    assert len(t) == 4\n\n\n# ---------- iteração ----------\n\ndef test_iteration_yields_all_items():\n    t, _ = make(range(5))\n    assert list(t) == [0, 1, 2, 3, 4]\n\n\ndef test_iteration_updates_n():\n    t, _ = make(range(5))\n    for _i in t:\n        pass\n    assert t.n == 5\n\n\ndef test_iteration_preserves_order_and_values():\n    data = [\"a\", \"b\", \"c\"]\n    t, _ = make(data)\n    assert [x for x in t] == data\n\n\ndef test_disabled_iteration_still_yields():\n    t = tqdm(range(3), disable=True)\n    assert list(t) == [0, 1, 2]\n\n\ndef test_disabled_produces_no_output():\n    out = io.StringIO()\n    list(tqdm(range(3), file=out, disable=True))\n    assert out.getvalue() == \"\"\n\n\n# ---------- parâmetros / atributos ----------\n\ndef test_total_inferred_from_len():\n    t, _ = make([1, 2, 3, 4])\n    assert t.total == 4\n    t.close()\n\n\ndef test_explicit_total_overrides():\n    t, _ = make([1, 2, 3], total=10)\n    assert t.total == 10\n    t.close()\n\n\ndef test_initial_sets_n():\n    t, _ = make(total=10, initial=3)\n    assert t.n == 3\n    t.close()\n\n\ndef test_initial_when_disabled():\n    t = tqdm(total=10, initial=4, disable=True)\n    assert t.n == 4\n\n\ndef test_desc_stored():\n    t, _ = make(total=1, desc=\"abc\")\n    assert t.desc == \"abc\"\n    t.close()\n\n\ndef test_desc_default_empty():\n    t, _ = make(total=1)\n    assert t.desc == \"\"\n    t.close()\n\n\ndef test_defaults_stored():\n    t, _ = make(total=1)\n    assert t.unit == \"it\"\n    assert t.leave is True\n    assert t.unit_scale is False\n    assert t.unit_divisor == 1000\n    assert t.mininterval == 0.1\n    assert t.maxinterval == 10.0\n    t.close()\n\n\ndef test_none_mininterval_becomes_zero():\n    t, _ = make(total=1, mininterval=None)\n    assert t.mininterval == 0\n    t.close()\n\n\ndef test_none_smoothing_becomes_zero():\n    t, _ = make(total=1, smoothing=None)\n    assert t.smoothing == 0\n    t.close()\n\n\ndef test_miniters_none_enables_dynamic():\n    t, _ = make(total=1)\n    assert t.miniters == 0\n    assert t.dynamic_miniters is True\n    t.close()\n\n\ndef test_miniters_given_disables_dynamic():\n    t, _ = make(total=1, miniters=5)\n    assert t.miniters == 5\n    assert t.dynamic_miniters is False\n    t.close()\n\n\ndef test_position_negative_pos():\n    t, _ = make(total=1, position=2)\n    assert t.pos == -2\n    t.close()\n\n\ndef test_custom_unit_in_output():\n    t, out = make(total=2, unit=\"img\")\n    t.update(1)\n    t.close()\n    assert \"img\" in out.getvalue()\n\n\n# ---------- saída ----------\n\ndef test_initial_output_written():\n    t, out = make(total=10, desc=\"work\")\n    assert \"work\" in out.getvalue()\n    assert \"0/10\" in out.getvalue()\n    t.close()\n\n\ndef test_full_iteration_output_shows_100_percent():\n    t, out = make(range(4), mininterval=0, miniters=1)\n    for _ in t:\n        pass\n    assert \"100%\" in out.getvalue()\n    assert \"4/4\" in out.getvalue()\n\n\ndef test_repr_contains_progress():\n    t, _ = make(total=10, desc=\"x\")\n    t.update(5)\n    r = repr(t)\n    assert \"5/10\" in r\n    assert \"50%\" in r\n    t.close()\n\n\ndef test_update_increments_n():\n    t, _ = make(total=10)\n    t.update(3)\n    t.update(2)\n    assert t.n == 5\n    t.close()\n\n\ndef test_update_default_is_one():\n    t, _ = make(total=10, mininterval=0, miniters=1)\n    t.update()\n    assert t.n == 1\n    t.close()\n\n\ndef test_leave_false_clears_bar():\n    t, out = make(total=2, leave=False, mininterval=0, miniters=1)\n    t.update(2)\n    t.close()\n    assert out.getvalue().rstrip(\" \").endswith(\"\\r\")\n\n\ndef test_bar_format_custom():\n    t, out = make(total=4, bar_format=\"{n}/{total} custom\", mininterval=0, miniters=1)\n    t.update(2)\n    t.close()\n    assert \"2/4 custom\" in out.getvalue()\n\n\ndef test_postfix_dict_in_output():\n    t, _ = make(total=4, postfix={\"loss\": 0.5})\n    assert \"loss=0.5\" in repr(t)\n    t.close()\n\n\ndef test_set_postfix():\n    t, _ = make(total=4)\n    t.set_postfix(acc=1)\n    assert \"acc=1\" in repr(t)\n    t.close()\n\n\ndef test_set_description():\n    t, _ = make(total=4)\n    t.set_description(\"novo\")\n    assert t.desc == \"novo: \" or t.desc == \"novo\"\n    assert \"novo\" in repr(t)\n    t.close()\n\n\n# ---------- erros ----------\n\ndef test_unknown_kwarg_raises():\n    out = io.StringIO()\n    with pytest.raises(Exception) as ei:\n        tqdm(total=1, file=out, bogus=1)\n    assert \"bogus\" in str(ei.value)\n\n\ndef test_nested_kwarg_raises_deprecation():\n    out = io.StringIO()\n    with pytest.raises(Exception) as ei:\n        tqdm(total=1, file=out, nested=True)\n    assert \"nested\" in str(ei.value)\n\n\ndef test_disable_none_on_non_tty_disables():\n    out = io.StringIO()  # isatty() -> False\n    t = tqdm(range(3), file=out, disable=None)\n    assert t.disable is True\n    assert list(t) == [0, 1, 2]\n    assert out.getvalue() == \"\"\n\n\n# ---------- context manager ----------\n\ndef test_context_manager():\n    out = io.StringIO()\n    with tqdm(total=3, file=out, ncols=80, ascii=True) as t:\n        t.update(3)\n        assert t.n == 3\n    assert \"3/3\" in out.getvalue()\n\n\ndef test_unit_scale_output():\n    t, _ = make(total=10000, unit_scale=True)\n    t.update(5000)\n    r = repr(t)\n    assert \"5.00k\" in r or \"5k\" in r\n    t.close()\n```\n\nNão executei os testes neste ambiente; se algum falhar por diferenças de versão do tqdm (por exemplo, formatação de `desc` ou da saída com `leave=False`), me avise e eu ajusto."
+            }
+          ],
+          "container": null,
+          "stop_reason": null,
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5975,
+            "cache_read_input_tokens": 649,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5975
+            },
+            "output_tokens": 7,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "input_transformations": [],
+          "diagnostics": null,
+          "context_management": null
+        },
+        "parent_tool_use_id": null,
+        "session_id": "f6c673ad-ed77-484e-91b2-0d8099742f4b",
+        "uuid": "2974eb87-5e78-4141-a2e4-837f2c8f35ab",
+        "timestamp": "2026-12-03T22:28:19.366Z",
+        "request_id": "req_011ChfaeBvusJkEbMAL6Eyxh"
+      },
+      {
+        "type": "rate_limit_event",
+        "rate_limit_info": {
+          "status": "allowed",
+          "resetsAt": 1796338800,
+          "rateLimitType": "five_hour",
+          "overageStatus": "rejected",
+          "overageDisabledReason": "org_level_disabled",
+          "isUsingOverage": false,
+          "unifiedWindows": {
+            "five_hour": {
+              "utilization": 0.89,
+              "resetsAt": 1796338800,
+              "status": "allowed"
+            },
+            "seven_day": {
+              "utilization": 0.15,
+              "resetsAt": 1796626800,
+              "status": "allowed"
+            }
+          }
+        },
+        "uuid": "2147749a-3a2e-49ae-96bc-24e5257f0b90",
+        "session_id": "f6c673ad-ed77-484e-91b2-0d8099742f4b",
+        "written_at": "2026-12-03T22:28:19.379Z"
+      },
+      {
+        "duration_api_ms": 15429,
+        "stop_reason": "end_turn",
+        "session_id": "f6c673ad-ed77-484e-91b2-0d8099742f4b",
+        "total_cost_usd": 0.0524489,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 5975,
+          "cache_read_input_tokens": 649,
+          "output_tokens": 2848,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 5975,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2848,
+              "cache_read_input_tokens": 649,
+              "cache_creation_input_tokens": 5975,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 5975
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2848,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 5975,
+            "webSearchRequests": 0,
+            "costUSD": 0.0524489,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5975,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 1,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "```python\nimport io\nimport pytest\nfrom tqdm import tqdm\n\n\ndef make(*args, **kwargs):\n    \"\"\"Cria uma barra escrevendo em um StringIO, com ncols fixo.\"\"\"\n    out = io.StringIO()\n    kwargs.setdefault(\"file\", out)\n    kwargs.setdefault(\"ncols\", 80)\n    kwargs.setdefault(\"ascii\", True)\n    return tqdm(*args, **kwargs), out\n\n\n# ---------- __len__ ----------\n\ndef test_len_from_list():\n    t, _ = make(range(10))\n    assert len(t) == 10\n    t.close()\n\n\ndef test_len_from_list_object():\n    t, _ = make([1, 2, 3])\n    assert len(t) == 3\n    t.close()\n\n\ndef test_len_uses_shape_attribute():\n    class Shaped:\n        shape = (7, 3)\n\n        def __iter__(self):\n            return iter(range(7))\n\n    t, _ = make(Shaped(), total=7)\n    assert len(t) == 7\n    t.close()\n\n\ndef test_len_without_iterable_uses_total():\n    t, _ = make(total=42)\n    assert len(t) == 42\n    t.close()\n\n\ndef test_len_generator_uses_total():\n    t, _ = make((i for i in range(5)), total=5)\n    assert len(t) == 5\n    t.close()\n\n\ndef test_len_generator_without_total_is_none():\n    t, _ = make(i for i in range(5))\n    assert t.total is None\n    t.close()\n\n\ndef test_len_disabled_with_iterable():\n    t = tqdm(range(4), disable=True)\n    assert len(t) == 4\n\n\n# ---------- iteração ----------\n\ndef test_iteration_yields_all_items():\n    t, _ = make(range(5))\n    assert list(t) == [0, 1, 2, 3, 4]\n\n\ndef test_iteration_updates_n():\n    t, _ = make(range(5))\n    for _i in t:\n        pass\n    assert t.n == 5\n\n\ndef test_iteration_preserves_order_and_values():\n    data = [\"a\", \"b\", \"c\"]\n    t, _ = make(data)\n    assert [x for x in t] == data\n\n\ndef test_disabled_iteration_still_yields():\n    t = tqdm(range(3), disable=True)\n    assert list(t) == [0, 1, 2]\n\n\ndef test_disabled_produces_no_output():\n    out = io.StringIO()\n    list(tqdm(range(3), file=out, disable=True))\n    assert out.getvalue() == \"\"\n\n\n# ---------- parâmetros / atributos ----------\n\ndef test_total_inferred_from_len():\n    t, _ = make([1, 2, 3, 4])\n    assert t.total == 4\n    t.close()\n\n\ndef test_explicit_total_overrides():\n    t, _ = make([1, 2, 3], total=10)\n    assert t.total == 10\n    t.close()\n\n\ndef test_initial_sets_n():\n    t, _ = make(total=10, initial=3)\n    assert t.n == 3\n    t.close()\n\n\ndef test_initial_when_disabled():\n    t = tqdm(total=10, initial=4, disable=True)\n    assert t.n == 4\n\n\ndef test_desc_stored():\n    t, _ = make(total=1, desc=\"abc\")\n    assert t.desc == \"abc\"\n    t.close()\n\n\ndef test_desc_default_empty():\n    t, _ = make(total=1)\n    assert t.desc == \"\"\n    t.close()\n\n\ndef test_defaults_stored():\n    t, _ = make(total=1)\n    assert t.unit == \"it\"\n    assert t.leave is True\n    assert t.unit_scale is False\n    assert t.unit_divisor == 1000\n    assert t.mininterval == 0.1\n    assert t.maxinterval == 10.0\n    t.close()\n\n\ndef test_none_mininterval_becomes_zero():\n    t, _ = make(total=1, mininterval=None)\n    assert t.mininterval == 0\n    t.close()\n\n\ndef test_none_smoothing_becomes_zero():\n    t, _ = make(total=1, smoothing=None)\n    assert t.smoothing == 0\n    t.close()\n\n\ndef test_miniters_none_enables_dynamic():\n    t, _ = make(total=1)\n    assert t.miniters == 0\n    assert t.dynamic_miniters is True\n    t.close()\n\n\ndef test_miniters_given_disables_dynamic():\n    t, _ = make(total=1, miniters=5)\n    assert t.miniters == 5\n    assert t.dynamic_miniters is False\n    t.close()\n\n\ndef test_position_negative_pos():\n    t, _ = make(total=1, position=2)\n    assert t.pos == -2\n    t.close()\n\n\ndef test_custom_unit_in_output():\n    t, out = make(total=2, unit=\"img\")\n    t.update(1)\n    t.close()\n    assert \"img\" in out.getvalue()\n\n\n# ---------- saída ----------\n\ndef test_initial_output_written():\n    t, out = make(total=10, desc=\"work\")\n    assert \"work\" in out.getvalue()\n    assert \"0/10\" in out.getvalue()\n    t.close()\n\n\ndef test_full_iteration_output_shows_100_percent():\n    t, out = make(range(4), mininterval=0, miniters=1)\n    for _ in t:\n        pass\n    assert \"100%\" in out.getvalue()\n    assert \"4/4\" in out.getvalue()\n\n\ndef test_repr_contains_progress():\n    t, _ = make(total=10, desc=\"x\")\n    t.update(5)\n    r = repr(t)\n    assert \"5/10\" in r\n    assert \"50%\" in r\n    t.close()\n\n\ndef test_update_increments_n():\n    t, _ = make(total=10)\n    t.update(3)\n    t.update(2)\n    assert t.n == 5\n    t.close()\n\n\ndef test_update_default_is_one():\n    t, _ = make(total=10, mininterval=0, miniters=1)\n    t.update()\n    assert t.n == 1\n    t.close()\n\n\ndef test_leave_false_clears_bar():\n    t, out = make(total=2, leave=False, mininterval=0, miniters=1)\n    t.update(2)\n    t.close()\n    assert out.getvalue().rstrip(\" \").endswith(\"\\r\")\n\n\ndef test_bar_format_custom():\n    t, out = make(total=4, bar_format=\"{n}/{total} custom\", mininterval=0, miniters=1)\n    t.update(2)\n    t.close()\n    assert \"2/4 custom\" in out.getvalue()\n\n\ndef test_postfix_dict_in_output():\n    t, _ = make(total=4, postfix={\"loss\": 0.5})\n    assert \"loss=0.5\" in repr(t)\n    t.close()\n\n\ndef test_set_postfix():\n    t, _ = make(total=4)\n    t.set_postfix(acc=1)\n    assert \"acc=1\" in repr(t)\n    t.close()\n\n\ndef test_set_description():\n    t, _ = make(total=4)\n    t.set_description(\"novo\")\n    assert t.desc == \"novo: \" or t.desc == \"novo\"\n    assert \"novo\" in repr(t)\n    t.close()\n\n\n# ---------- erros ----------\n\ndef test_unknown_kwarg_raises():\n    out = io.StringIO()\n    with pytest.raises(Exception) as ei:\n        tqdm(total=1, file=out, bogus=1)\n    assert \"bogus\" in str(ei.value)\n\n\ndef test_nested_kwarg_raises_deprecation():\n    out = io.StringIO()\n    with pytest.raises(Exception) as ei:\n        tqdm(total=1, file=out, nested=True)\n    assert \"nested\" in str(ei.value)\n\n\ndef test_disable_none_on_non_tty_disables():\n    out = io.StringIO()  # isatty() -> False\n    t = tqdm(range(3), file=out, disable=None)\n    assert t.disable is True\n    assert list(t) == [0, 1, 2]\n    assert out.getvalue() == \"\"\n\n\n# ---------- context manager ----------\n\ndef test_context_manager():\n    out = io.StringIO()\n    with tqdm(total=3, file=out, ncols=80, ascii=True) as t:\n        t.update(3)\n        assert t.n == 3\n    assert \"3/3\" in out.getvalue()\n\n\ndef test_unit_scale_output():\n    t, _ = make(total=10000, unit_scale=True)\n    t.update(5000)\n    r = repr(t)\n    assert \"5.00k\" in r or \"5k\" in r\n    t.close()\n```\n\nNão executei os testes neste ambiente; se algum falhar por diferenças de versão do tqdm (por exemplo, formatação de `desc` ou da saída com `leave=False`), me avise e eu ajusto.",
+        "ttft_ms": 15657,
+        "type": "result",
+        "duration_ms": 15676,
+        "uuid": "1fdff309-c900-4b82-a217-86132a1e046b",
+        "ttft_stream_ms": 1297,
+        "time_to_request_ms": 246,
+        "first_content_frame_ms": 1297,
+        "queued_turn_count": 0,
+        "result_index": 0,
+        "model_usage_since_last_result": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2848,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 5975,
+            "webSearchRequests": 0,
+            "costUSD": 0.0524489,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5975,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "credential_expires_at": "2027-01-01T15:40:40.450Z",
+        "written_at": "2026-12-03T22:28:19.387Z"
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "autenticacao_por_assinatura": true,
+    "versao_claude_code": "2.1.336 (Claude Code)",
+    "argumentos": "-p --model claude-sonnet-5-5 --effort low --tools \"\" --strict-mcp-config --setting-sources project --disable-slash-commands --no-session-persistence --output-format stream-json --verbose"
+  },
+  "extracao": "extraida"
+}

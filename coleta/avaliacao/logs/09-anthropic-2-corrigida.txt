@@ -1,0 +1,7 @@
+Commit: d877c1dfb4739852105f7b967a8fceb869ac5042
+Suíte SHA-256: 4ea98cbb6b60758a7af5f97d4e970f923297721d67d40e6cd11851428c6dd0e5
+................................                                         [100%]
+--------------- generated xml file: /tmp/tmp_mv3izkw/pytest.xml ----------------
+32 passed in 0.05s
+
+Código de saída: 0

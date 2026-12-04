@@ -1,0 +1,20 @@
+Commit: c2599e3cd6087429f48bae34347ec5d2473c8392
+Suíte SHA-256: 62862ec33efbf420687c192b4ff3e7f42769af16ba2bde91ba7c176f3aed8dad
+....F.................................F.                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_generator_has_no_total __________________________
+test_gerado.py:50: in test_generator_has_no_total
+    assert len(t) is None or True  # __len__ returning None is implementation-defined
+E   TypeError: 'NoneType' object cannot be interpreted as an integer
+__________________ test_break_out_of_loop_keeps_partial_count __________________
+test_gerado.py:292: in test_break_out_of_loop_keeps_partial_count
+    assert t.n == 3
+E   assert 0 == 3
+E    +  where 0 =   0%|          | 0/10 [00:00<?, ?it/s].n
+--------------- generated xml file: /tmp/tmpzxtpi743/pytest.xml ----------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_generator_has_no_total - TypeError: 'NoneType' ob...
+FAILED test_gerado.py::test_break_out_of_loop_keeps_partial_count - assert 0 ...
+2 failed, 38 passed in 0.41s
+
+Código de saída: 1

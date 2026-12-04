@@ -30,10 +30,16 @@ def executar(repositorio, python, commit, suite, log):
         perfil = ('(version 1) (allow default) (deny network*) '
                   '(deny file-read* (subpath "/Users")) (deny file-write*) '
                   f'(allow file-write* (subpath "{checkout}") (literal "/dev/null"))')
-        if not Path("/usr/bin/sandbox-exec").exists():
-            raise RuntimeError("O executor registrado usa o sandbox do macOS.")
-        comando = [
-            "/usr/bin/sandbox-exec", "-p", perfil, python, "-B", "-m", "pytest", "-q",
+        if Path("/usr/bin/sandbox-exec").exists():
+            isolamento = ["/usr/bin/sandbox-exec", "-p", perfil]
+        elif os.environ.get("EXECUTOR_LINUX") == "1":
+            # Linux: rede bloqueada com namespace próprio (unshare -n).
+            isolamento = ["unshare", "-n"]
+        else:
+            raise RuntimeError("O executor registrado usa o sandbox do macOS. "
+                               "Em Linux, defina EXECUTOR_LINUX=1.")
+        comando = isolamento + [
+            python, "-B", "-m", "pytest", "-q",
             "--tb=short", "-p", "no:cacheprovider", "--junitxml=pytest.xml", "test_gerado.py",
         ]
         with log.open("x", encoding="utf-8") as destino:

@@ -32,11 +32,11 @@ def registrar_json(caminho, dados):
     temporario.replace(caminho)
 
 
-def carregar_chave(arquivo):
-    chave = os.environ.get("DEEPSEEK_API_KEY")
+def carregar_chave(arquivo, variavel="DEEPSEEK_API_KEY"):
+    chave = os.environ.get(variavel)
     if arquivo:
         for linha in arquivo.read_text(encoding="utf-8-sig").splitlines():
-            correspondencia = re.fullmatch(r"\s*(?:export\s+)?DEEPSEEK_API_KEY\s*=\s*(.*)", linha)
+            correspondencia = re.fullmatch(r"\s*(?:export\s+)?" + variavel + r"\s*=\s*(.*)", linha)
             if correspondencia:
                 valores = shlex.split(correspondencia[1], comments=True)
                 if len(valores) == 1:
@@ -122,6 +122,15 @@ def extrair_texto(fornecedor, resposta):
         if resposta["turno_completo"] and resposta["sem_uso_de_ferramentas"]:
             return resposta["texto"]
         return None
+    if fornecedor == "anthropic" and "eventos" in resposta:
+        # Claude Code (claude -p): mesma regra aplicada ao Codex CLI.
+        if resposta["turno_completo"] and resposta["sem_uso_de_ferramentas"]:
+            return resposta["texto"]
+        return None
+    if fornecedor == "anthropic":
+        if resposta.get("stop_reason") != "end_turn":
+            return None
+        return "".join(b.get("text", "") for b in resposta.get("content", []) if b.get("type") == "text")
     escolha = resposta["choices"][0]
     return escolha["message"]["content"] if escolha.get("finish_reason") == "stop" else None
 

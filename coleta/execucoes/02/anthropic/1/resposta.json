@@ -1,0 +1,304 @@
+{
+  "inicio_utc": "2026-12-03T22:26:57.7483770Z",
+  "caso": "02",
+  "tentativa": 1,
+  "prompt_sha256": "17dde20431507cd8da535c2c80a83f1bdc373c4ab8fcff5e8d4770c0cf22abad",
+  "modelo_solicitado": "claude-sonnet-5-5",
+  "modo_raciocinio": "effort low (raciocínio adaptativo)",
+  "limite_saida": null,
+  "interface": "Claude Code CLI",
+  "resposta": {
+    "texto": "```python\nimport pytest\nfrom tqdm import tqdm\n\nfm = tqdm.format_meter\n\n\ndef test_basic_bar_with_total():\n    out = fm(5, 10, 10)\n    assert out.startswith(' 50%|')\n    assert '| 5/10 [00:10<00:10,  0.50it/s]' in out\n    assert out.endswith(']')\n\n\ndef test_default_bar_width_without_ncols():\n    out = fm(0, 10, 1)\n    l, rest = out.split('|', 1)\n    bar = rest.split('|')[0]\n    assert l == '  0%'\n    assert len(bar) == 10\n\n\ndef test_full_bar_ascii():\n    out = fm(10, 10, 10, ncols=40, ascii=True)\n    assert '100%|' in out\n    assert '##########' in out\n    assert len(out) <= 40\n\n\ndef test_ncols_limits_width():\n    out = fm(3, 10, 3, ncols=50)\n    assert len(out) <= 50\n    assert out.startswith(' 30%|')\n\n\ndef test_ncols_zero_no_bar():\n    out = fm(5, 10, 10, ncols=0)\n    assert out == ' 50%| 5/10 [00:10<00:10,  0.50it/s]'\n\n\ndef test_prefix_adds_colon():\n    out = fm(5, 10, 10, prefix='desc')\n    assert out.startswith('desc:  50%|')\n\n\ndef test_prefix_with_colon_not_duplicated():\n    out = fm(5, 10, 10, prefix='desc: ')\n    assert out.startswith('desc:  50%|')\n    assert 'desc: : ' not in out\n\n\ndef test_no_total_basic_stats():\n    out = fm(5, None, 10)\n    assert out == '5it [00:10,  0.50it/s]'\n\n\ndef test_no_total_with_prefix():\n    out = fm(5, None, 10, prefix='abc')\n    assert out == 'abc: 5it [00:10,  0.50it/s]'\n\n\ndef test_n_exceeds_total_treated_as_unknown():\n    out = fm(11, 10, 11)\n    assert out == '11it [00:11,  1.00it/s]'\n\n\ndef test_n_slightly_over_total_within_tolerance():\n    out = fm(10.4, 10, 10)\n    assert '%|' in out\n\n\ndef test_custom_unit():\n    out = fm(5, None, 10, unit='img')\n    assert out == '5img [00:10,  0.50img/s]'\n\n\ndef test_inverse_rate_when_slow():\n    out = fm(1, 10, 4)\n    assert 's/it' in out\n    assert ' 4.00s/it' in out\n\n\ndef test_manual_rate_override():\n    out = fm(5, 10, 10, rate=2.0)\n    assert ' 2.00it/s' in out\n    assert '<00:03' in out\n\n\ndef test_zero_elapsed_unknown_rate():\n    out = fm(0, 10, 0)\n    assert '00:00<?' in out\n    assert '?it/s' in out\n\n\ndef test_unit_scale_true():\n    out = fm(1500, 3000, 1, unit_scale=True)\n    assert '1.50k/3.00k' in out\n    assert '1.50kit/s' in out\n\n\ndef test_unit_scale_numeric_scales_values():\n    out = fm(5, 10, 10, unit_scale=2, ncols=0)\n    assert '10/20' in out\n\n\ndef test_unit_divisor():\n    out = fm(1024, 2048, 1, unit_scale=True, unit_divisor=1024)\n    assert '1.00k/2.00k' in out\n\n\ndef test_postfix_string():\n    out = fm(5, 10, 10, postfix='loss=1')\n    assert out.endswith(', loss=1]')\n\n\ndef test_postfix_no_total():\n    out = fm(5, None, 10, postfix='x=1')\n    assert out == '5it [00:10,  0.50it/s, x=1]'\n\n\ndef test_bar_format_custom():\n    out = fm(5, 10, 10, bar_format='{n_fmt}/{total_fmt} {percentage:.0f}%')\n    assert out == '5/10 50%'\n\n\ndef test_bar_format_desc_removed_when_empty():\n    out = fm(5, 10, 10, bar_format='{desc}: {n_fmt}')\n    assert out == '5'\n\n\ndef test_bar_format_desc_present():\n    out = fm(5, 10, 10, prefix='P', bar_format='{desc}: {n_fmt}')\n    assert out == 'P: 5'\n\n\ndef test_bar_format_variables():\n    out = fm(5, 10, 10, bar_format='{elapsed}|{remaining}|{rate_fmt}|{unit}|{total}')\n    assert out == '00:10|00:10| 0.50it/s|it|10'\n\n\ndef test_bar_format_with_bar_and_ncols():\n    out = fm(5, 10, 10, ncols=30, bar_format='{bar}|end')\n    assert len(out) <= 30\n    assert out.endswith('|end')\n\n\ndef test_bar_format_without_total():\n    out = fm(5, None, 10, bar_format='{n_fmt}it {elapsed}')\n    assert out == '5it 00:10'\n\n\ndef test_bar_format_without_total_with_bar():\n    out = fm(5, None, 10, bar_format='{l_bar}{bar}|', ncols=20)\n    assert len(out) <= 20\n\n\ndef test_extra_kwargs_in_bar_format():\n    out = fm(5, 10, 10, bar_format='{foo}-{n_fmt}', foo='bar')\n    assert out == 'bar-5'\n\n\ndef test_hours_format():\n    out = fm(1, 10, 3661)\n    assert '1:01:01' in out\n\n\ndef test_partial_bar_unicode_chars():\n    out = fm(5, 10, 10, ncols=0 or None)\n    bar = out.split('|')[1]\n    assert len(bar) == 10\n    assert bar.startswith('█████')\n    assert bar.strip() == '█████'\n\n\ndef test_partial_bar_ascii_chars():\n    out = fm(5, 10, 10, ascii=True)\n    bar = out.split('|')[1]\n    assert bar.startswith('#####')\n    assert len(bar) == 10\n\n\ndef test_custom_ascii_charset():\n    out = fm(10, 10, 10, ascii='.#')\n    bar = out.split('|')[1]\n    assert set(bar) == {'#'}\n```",
+    "eventos": [
+      {
+        "type": "system",
+        "subtype": "init",
+        "cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-36fbca61-3666-4e50-9572-b35097a42456",
+        "session_id": "fb2c3f91-1575-40ae-bd57-51ef51044c3b",
+        "tools": [],
+        "mcp_servers": [],
+        "model": "claude-sonnet-5-5",
+        "permissionMode": "default",
+        "slash_commands": [],
+        "apiKeySource": "none",
+        "claude_code_version": "2.1.336",
+        "output_style": "default",
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup",
+          "web-fetch"
+        ],
+        "skills": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "capabilities": [
+          "interrupt_receipt_v1",
+          "interrupt_cancel_queued_v1",
+          "interrupt_send_now_v1",
+          "interrupt_requeue_taken_v1",
+          "msg_lifecycle_v1",
+          "request_marker_lists_v1",
+          "ask_user_question_unanswered_v1",
+          "lifecycle_wakeup_source_v1",
+          "sdk_mcp_tools_list_changed",
+          "sdk_mcp_manifests",
+          "mcp_read_resource_v1",
+          "mcp_tool_ui_meta_v1",
+          "ui_surface_v1",
+          "mcp_call_result_not_for_model_v1",
+          "mcp_call_soft_error_result_v1",
+          "mcp_call_check_permissions_v1",
+          "voice_call_talk_line_v1",
+          "withdrawn_files_note_v2",
+          "withdrawn_tools_v1",
+          "file_attachments_keep_existing_v1",
+          "ui_pane_widget_v1",
+          "reload_plugins_refuse_if_busy_v1",
+          "get_usage_detached_v1",
+          "lifecycle_idle_v1",
+          "comment_images_v1"
+        ],
+        "analytics_disabled": false,
+        "product_feedback_disabled": false,
+        "served_by_anthropic": true,
+        "uuid": "0f2a2dd4-9cdb-4334-b212-5ab3c4c62b78",
+        "sandbox_enabled": false,
+        "memory_paths": {
+          "auto": "C:\\Users\\mleti\\.claude\\projects\\C--Users-mleti-AppData-Local-Temp-claude-tqdm-36fbca61-3666-4e50-9572-b35097a42456\\memory\\"
+        },
+        "original_cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-36fbca61-3666-4e50-9572-b35097a42456",
+        "additional_directories": [],
+        "messaging_socket_path": "\\\\.\\pipe\\LOCAL\\cc-msg-ff51dd8ecfeb012336eb8fc59f3cfcab",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "per_turn_effort_active": true,
+        "ultrathink_available": false,
+        "ultrathink_typed_raises": false,
+        "view_mode": "default",
+        "powershell_path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "written_at": "2026-12-03T22:26:58.710Z"
+      },
+      {
+        "type": "assistant",
+        "message": {
+          "model": "claude-sonnet-5-5",
+          "id": "msg_011ChfaZPivzcbjc3kSssXds",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "```python\nimport pytest\nfrom tqdm import tqdm\n\nfm = tqdm.format_meter\n\n\ndef test_basic_bar_with_total():\n    out = fm(5, 10, 10)\n    assert out.startswith(' 50%|')\n    assert '| 5/10 [00:10<00:10,  0.50it/s]' in out\n    assert out.endswith(']')\n\n\ndef test_default_bar_width_without_ncols():\n    out = fm(0, 10, 1)\n    l, rest = out.split('|', 1)\n    bar = rest.split('|')[0]\n    assert l == '  0%'\n    assert len(bar) == 10\n\n\ndef test_full_bar_ascii():\n    out = fm(10, 10, 10, ncols=40, ascii=True)\n    assert '100%|' in out\n    assert '##########' in out\n    assert len(out) <= 40\n\n\ndef test_ncols_limits_width():\n    out = fm(3, 10, 3, ncols=50)\n    assert len(out) <= 50\n    assert out.startswith(' 30%|')\n\n\ndef test_ncols_zero_no_bar():\n    out = fm(5, 10, 10, ncols=0)\n    assert out == ' 50%| 5/10 [00:10<00:10,  0.50it/s]'\n\n\ndef test_prefix_adds_colon():\n    out = fm(5, 10, 10, prefix='desc')\n    assert out.startswith('desc:  50%|')\n\n\ndef test_prefix_with_colon_not_duplicated():\n    out = fm(5, 10, 10, prefix='desc: ')\n    assert out.startswith('desc:  50%|')\n    assert 'desc: : ' not in out\n\n\ndef test_no_total_basic_stats():\n    out = fm(5, None, 10)\n    assert out == '5it [00:10,  0.50it/s]'\n\n\ndef test_no_total_with_prefix():\n    out = fm(5, None, 10, prefix='abc')\n    assert out == 'abc: 5it [00:10,  0.50it/s]'\n\n\ndef test_n_exceeds_total_treated_as_unknown():\n    out = fm(11, 10, 11)\n    assert out == '11it [00:11,  1.00it/s]'\n\n\ndef test_n_slightly_over_total_within_tolerance():\n    out = fm(10.4, 10, 10)\n    assert '%|' in out\n\n\ndef test_custom_unit():\n    out = fm(5, None, 10, unit='img')\n    assert out == '5img [00:10,  0.50img/s]'\n\n\ndef test_inverse_rate_when_slow():\n    out = fm(1, 10, 4)\n    assert 's/it' in out\n    assert ' 4.00s/it' in out\n\n\ndef test_manual_rate_override():\n    out = fm(5, 10, 10, rate=2.0)\n    assert ' 2.00it/s' in out\n    assert '<00:03' in out\n\n\ndef test_zero_elapsed_unknown_rate():\n    out = fm(0, 10, 0)\n    assert '00:00<?' in out\n    assert '?it/s' in out\n\n\ndef test_unit_scale_true():\n    out = fm(1500, 3000, 1, unit_scale=True)\n    assert '1.50k/3.00k' in out\n    assert '1.50kit/s' in out\n\n\ndef test_unit_scale_numeric_scales_values():\n    out = fm(5, 10, 10, unit_scale=2, ncols=0)\n    assert '10/20' in out\n\n\ndef test_unit_divisor():\n    out = fm(1024, 2048, 1, unit_scale=True, unit_divisor=1024)\n    assert '1.00k/2.00k' in out\n\n\ndef test_postfix_string():\n    out = fm(5, 10, 10, postfix='loss=1')\n    assert out.endswith(', loss=1]')\n\n\ndef test_postfix_no_total():\n    out = fm(5, None, 10, postfix='x=1')\n    assert out == '5it [00:10,  0.50it/s, x=1]'\n\n\ndef test_bar_format_custom():\n    out = fm(5, 10, 10, bar_format='{n_fmt}/{total_fmt} {percentage:.0f}%')\n    assert out == '5/10 50%'\n\n\ndef test_bar_format_desc_removed_when_empty():\n    out = fm(5, 10, 10, bar_format='{desc}: {n_fmt}')\n    assert out == '5'\n\n\ndef test_bar_format_desc_present():\n    out = fm(5, 10, 10, prefix='P', bar_format='{desc}: {n_fmt}')\n    assert out == 'P: 5'\n\n\ndef test_bar_format_variables():\n    out = fm(5, 10, 10, bar_format='{elapsed}|{remaining}|{rate_fmt}|{unit}|{total}')\n    assert out == '00:10|00:10| 0.50it/s|it|10'\n\n\ndef test_bar_format_with_bar_and_ncols():\n    out = fm(5, 10, 10, ncols=30, bar_format='{bar}|end')\n    assert len(out) <= 30\n    assert out.endswith('|end')\n\n\ndef test_bar_format_without_total():\n    out = fm(5, None, 10, bar_format='{n_fmt}it {elapsed}')\n    assert out == '5it 00:10'\n\n\ndef test_bar_format_without_total_with_bar():\n    out = fm(5, None, 10, bar_format='{l_bar}{bar}|', ncols=20)\n    assert len(out) <= 20\n\n\ndef test_extra_kwargs_in_bar_format():\n    out = fm(5, 10, 10, bar_format='{foo}-{n_fmt}', foo='bar')\n    assert out == 'bar-5'\n\n\ndef test_hours_format():\n    out = fm(1, 10, 3661)\n    assert '1:01:01' in out\n\n\ndef test_partial_bar_unicode_chars():\n    out = fm(5, 10, 10, ncols=0 or None)\n    bar = out.split('|')[1]\n    assert len(bar) == 10\n    assert bar.startswith('█████')\n    assert bar.strip() == '█████'\n\n\ndef test_partial_bar_ascii_chars():\n    out = fm(5, 10, 10, ascii=True)\n    bar = out.split('|')[1]\n    assert bar.startswith('#####')\n    assert len(bar) == 10\n\n\ndef test_custom_ascii_charset():\n    out = fm(10, 10, 10, ascii='.#')\n    bar = out.split('|')[1]\n    assert set(bar) == {'#'}\n```"
+            }
+          ],
+          "container": null,
+          "stop_reason": null,
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5907,
+            "cache_read_input_tokens": 649,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5907
+            },
+            "output_tokens": 8,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "input_transformations": [],
+          "diagnostics": null,
+          "context_management": null
+        },
+        "parent_tool_use_id": null,
+        "session_id": "fb2c3f91-1575-40ae-bd57-51ef51044c3b",
+        "uuid": "c05d15da-dfb3-46a5-abd6-299aed42d667",
+        "timestamp": "2026-12-03T22:27:10.993Z",
+        "request_id": "req_011ChfaZPEQeS2soddNLwcvD"
+      },
+      {
+        "type": "rate_limit_event",
+        "rate_limit_info": {
+          "status": "allowed",
+          "resetsAt": 1796338800,
+          "rateLimitType": "five_hour",
+          "overageStatus": "rejected",
+          "overageDisabledReason": "org_level_disabled",
+          "isUsingOverage": false,
+          "unifiedWindows": {
+            "five_hour": {
+              "utilization": 0.87,
+              "resetsAt": 1796338800,
+              "status": "allowed"
+            },
+            "seven_day": {
+              "utilization": 0.14,
+              "resetsAt": 1796626800,
+              "status": "allowed"
+            }
+          }
+        },
+        "uuid": "c2e56eef-c862-46fe-81a8-62e6ace6ac8d",
+        "session_id": "fb2c3f91-1575-40ae-bd57-51ef51044c3b",
+        "written_at": "2026-12-03T22:27:11.003Z"
+      },
+      {
+        "duration_api_ms": 12264,
+        "stop_reason": "end_turn",
+        "session_id": "fb2c3f91-1575-40ae-bd57-51ef51044c3b",
+        "total_cost_usd": 0.045166899999999996,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 5907,
+          "cache_read_input_tokens": 649,
+          "output_tokens": 2147,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 5907,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2147,
+              "cache_read_input_tokens": 649,
+              "cache_creation_input_tokens": 5907,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 5907
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2147,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 5907,
+            "webSearchRequests": 0,
+            "costUSD": 0.045166899999999996,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5907,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 1,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "```python\nimport pytest\nfrom tqdm import tqdm\n\nfm = tqdm.format_meter\n\n\ndef test_basic_bar_with_total():\n    out = fm(5, 10, 10)\n    assert out.startswith(' 50%|')\n    assert '| 5/10 [00:10<00:10,  0.50it/s]' in out\n    assert out.endswith(']')\n\n\ndef test_default_bar_width_without_ncols():\n    out = fm(0, 10, 1)\n    l, rest = out.split('|', 1)\n    bar = rest.split('|')[0]\n    assert l == '  0%'\n    assert len(bar) == 10\n\n\ndef test_full_bar_ascii():\n    out = fm(10, 10, 10, ncols=40, ascii=True)\n    assert '100%|' in out\n    assert '##########' in out\n    assert len(out) <= 40\n\n\ndef test_ncols_limits_width():\n    out = fm(3, 10, 3, ncols=50)\n    assert len(out) <= 50\n    assert out.startswith(' 30%|')\n\n\ndef test_ncols_zero_no_bar():\n    out = fm(5, 10, 10, ncols=0)\n    assert out == ' 50%| 5/10 [00:10<00:10,  0.50it/s]'\n\n\ndef test_prefix_adds_colon():\n    out = fm(5, 10, 10, prefix='desc')\n    assert out.startswith('desc:  50%|')\n\n\ndef test_prefix_with_colon_not_duplicated():\n    out = fm(5, 10, 10, prefix='desc: ')\n    assert out.startswith('desc:  50%|')\n    assert 'desc: : ' not in out\n\n\ndef test_no_total_basic_stats():\n    out = fm(5, None, 10)\n    assert out == '5it [00:10,  0.50it/s]'\n\n\ndef test_no_total_with_prefix():\n    out = fm(5, None, 10, prefix='abc')\n    assert out == 'abc: 5it [00:10,  0.50it/s]'\n\n\ndef test_n_exceeds_total_treated_as_unknown():\n    out = fm(11, 10, 11)\n    assert out == '11it [00:11,  1.00it/s]'\n\n\ndef test_n_slightly_over_total_within_tolerance():\n    out = fm(10.4, 10, 10)\n    assert '%|' in out\n\n\ndef test_custom_unit():\n    out = fm(5, None, 10, unit='img')\n    assert out == '5img [00:10,  0.50img/s]'\n\n\ndef test_inverse_rate_when_slow():\n    out = fm(1, 10, 4)\n    assert 's/it' in out\n    assert ' 4.00s/it' in out\n\n\ndef test_manual_rate_override():\n    out = fm(5, 10, 10, rate=2.0)\n    assert ' 2.00it/s' in out\n    assert '<00:03' in out\n\n\ndef test_zero_elapsed_unknown_rate():\n    out = fm(0, 10, 0)\n    assert '00:00<?' in out\n    assert '?it/s' in out\n\n\ndef test_unit_scale_true():\n    out = fm(1500, 3000, 1, unit_scale=True)\n    assert '1.50k/3.00k' in out\n    assert '1.50kit/s' in out\n\n\ndef test_unit_scale_numeric_scales_values():\n    out = fm(5, 10, 10, unit_scale=2, ncols=0)\n    assert '10/20' in out\n\n\ndef test_unit_divisor():\n    out = fm(1024, 2048, 1, unit_scale=True, unit_divisor=1024)\n    assert '1.00k/2.00k' in out\n\n\ndef test_postfix_string():\n    out = fm(5, 10, 10, postfix='loss=1')\n    assert out.endswith(', loss=1]')\n\n\ndef test_postfix_no_total():\n    out = fm(5, None, 10, postfix='x=1')\n    assert out == '5it [00:10,  0.50it/s, x=1]'\n\n\ndef test_bar_format_custom():\n    out = fm(5, 10, 10, bar_format='{n_fmt}/{total_fmt} {percentage:.0f}%')\n    assert out == '5/10 50%'\n\n\ndef test_bar_format_desc_removed_when_empty():\n    out = fm(5, 10, 10, bar_format='{desc}: {n_fmt}')\n    assert out == '5'\n\n\ndef test_bar_format_desc_present():\n    out = fm(5, 10, 10, prefix='P', bar_format='{desc}: {n_fmt}')\n    assert out == 'P: 5'\n\n\ndef test_bar_format_variables():\n    out = fm(5, 10, 10, bar_format='{elapsed}|{remaining}|{rate_fmt}|{unit}|{total}')\n    assert out == '00:10|00:10| 0.50it/s|it|10'\n\n\ndef test_bar_format_with_bar_and_ncols():\n    out = fm(5, 10, 10, ncols=30, bar_format='{bar}|end')\n    assert len(out) <= 30\n    assert out.endswith('|end')\n\n\ndef test_bar_format_without_total():\n    out = fm(5, None, 10, bar_format='{n_fmt}it {elapsed}')\n    assert out == '5it 00:10'\n\n\ndef test_bar_format_without_total_with_bar():\n    out = fm(5, None, 10, bar_format='{l_bar}{bar}|', ncols=20)\n    assert len(out) <= 20\n\n\ndef test_extra_kwargs_in_bar_format():\n    out = fm(5, 10, 10, bar_format='{foo}-{n_fmt}', foo='bar')\n    assert out == 'bar-5'\n\n\ndef test_hours_format():\n    out = fm(1, 10, 3661)\n    assert '1:01:01' in out\n\n\ndef test_partial_bar_unicode_chars():\n    out = fm(5, 10, 10, ncols=0 or None)\n    bar = out.split('|')[1]\n    assert len(bar) == 10\n    assert bar.startswith('█████')\n    assert bar.strip() == '█████'\n\n\ndef test_partial_bar_ascii_chars():\n    out = fm(5, 10, 10, ascii=True)\n    bar = out.split('|')[1]\n    assert bar.startswith('#####')\n    assert len(bar) == 10\n\n\ndef test_custom_ascii_charset():\n    out = fm(10, 10, 10, ascii='.#')\n    bar = out.split('|')[1]\n    assert set(bar) == {'#'}\n```",
+        "ttft_ms": 12377,
+        "type": "result",
+        "duration_ms": 12395,
+        "uuid": "819c6409-0d45-4449-a4dc-6b1b9150f02d",
+        "ttft_stream_ms": 1251,
+        "time_to_request_ms": 131,
+        "first_content_frame_ms": 1252,
+        "queued_turn_count": 0,
+        "result_index": 0,
+        "model_usage_since_last_result": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2147,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 5907,
+            "webSearchRequests": 0,
+            "costUSD": 0.045166899999999996,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5907,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "credential_expires_at": "2027-01-01T15:40:40.450Z",
+        "written_at": "2026-12-03T22:27:11.013Z"
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "autenticacao_por_assinatura": true,
+    "versao_claude_code": "2.1.336 (Claude Code)",
+    "argumentos": "-p --model claude-sonnet-5-5 --effort low --tools \"\" --strict-mcp-config --setting-sources project --disable-slash-commands --no-session-persistence --output-format stream-json --verbose"
+  },
+  "extracao": "extraida"
+}

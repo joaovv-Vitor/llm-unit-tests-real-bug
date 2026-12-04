@@ -1,0 +1,463 @@
+{
+  "inicio_utc": "2026-12-03T22:29:21.0429935Z",
+  "caso": "08",
+  "tentativa": 1,
+  "prompt_sha256": "79f89a0324b7945da3b32a02accdd526654d43c753a4a6de04d7fa355440a091",
+  "modelo_solicitado": "claude-sonnet-5-5",
+  "modo_raciocinio": "effort low (raciocínio adaptativo)",
+  "limite_saida": null,
+  "interface": "Claude Code CLI",
+  "resposta": {
+    "texto": "```python\n# test_format_meter.py\nimport pytest\n\nfrom tqdm import tqdm\n\nFULL = \"\\u2588\"\n\n\ndef fm(*args, **kwargs):\n    return tqdm.format_meter(*args, **kwargs)\n\n\n# ---------------------------------------------------------------- with total\ndef test_zero_progress_no_elapsed_unicode():\n    out = fm(0, 100, 0)\n    assert out == \"  0%|\" + \" \" * 10 + \"| 0/100 [00:00<?, ?it/s]\"\n\n\ndef test_half_progress_ascii_exact():\n    out = fm(50, 100, 10, ascii=True)\n    assert out == \" 50%|#####     | 50/100 [00:10<00:10,  5.00it/s]\"\n\n\ndef test_half_progress_unicode_exact():\n    out = fm(50, 100, 10)\n    assert out == \" 50%|\" + FULL * 5 + \" \" * 5 + \"| 50/100 [00:10<00:10,  5.00it/s]\"\n\n\ndef test_complete_ascii_exact():\n    out = fm(100, 100, 10, ascii=True)\n    assert out == \"100%|##########| 100/100 [00:10<00:00, 10.00it/s]\"\n\n\ndef test_complete_unicode_bar_is_full():\n    out = fm(100, 100, 10)\n    assert out.startswith(\"100%|\" + FULL * 10 + \"|\")\n\n\ndef test_fractional_bar_ascii():\n    # 25% of 10 chars = 2.5 -> two full chars + fractional digit '5'\n    out = fm(25, 100, 5, ascii=True)\n    assert \" 25%|##5       | 25/100 \" in out\n\n\ndef test_fractional_bar_unicode():\n    # 2.5 chars -> two full blocks + half block (U+258C)\n    out = fm(25, 100, 5)\n    assert \" 25%|\" + FULL * 2 + \"\\u258c\" + \" \" * 7 + \"|\" in out\n\n\ndef test_percentage_text():\n    assert fm(1, 4, 1, ascii=True).startswith(\" 25%|\")\n    assert fm(3, 4, 1, ascii=True).startswith(\" 75%|\")\n\n\ndef test_remaining_time_estimated_from_rate():\n    out = fm(25, 100, 25, ascii=True)  # rate 1/s, 75 left\n    assert \"[00:25<01:15,\" in out\n\n\ndef test_hours_in_interval():\n    out = fm(1, 10, 3661, ascii=True)\n    assert \"[1:01:01<\" in out\n\n\ndef test_manual_rate_overrides_average():\n    out = fm(10, 100, 100, rate=2, ascii=True)\n    # remaining = 90 / 2 = 45s\n    assert \"[01:40<00:45,  2.00it/s]\" in out\n\n\ndef test_slow_rate_shows_seconds_per_item():\n    out = fm(1, 10, 4, ascii=True)  # 0.25 it/s -> 4 s/it\n    assert out.endswith(\" 4.00s/it]\")\n\n\ndef test_custom_unit():\n    out = fm(50, 100, 10, unit=\"B\", ascii=True)\n    assert out.endswith(\"5.00B/s]\")\n\n\ndef test_prefix_included_at_start():\n    out = fm(50, 100, 10, prefix=\"Test: \", ascii=True)\n    assert out.startswith(\"Test:  50%|\")\n\n\n# ---------------------------------------------------------------------- ncols\n@pytest.mark.parametrize(\"ncols\", [50, 60, 80, 120])\ndef test_ncols_total_width_ascii(ncols):\n    assert len(fm(50, 100, 10, ncols=ncols, ascii=True)) == ncols\n\n\n@pytest.mark.parametrize(\"ncols\", [60, 80])\ndef test_ncols_total_width_unicode(ncols):\n    assert len(fm(50, 100, 10, ncols=ncols)) == ncols\n\n\ndef test_ncols_with_prefix_counts_prefix():\n    out = fm(50, 100, 10, ncols=70, prefix=\"abc: \", ascii=True)\n    assert len(out) == 70\n    assert out.startswith(\"abc: \")\n\n\ndef test_ncols_zero_prints_stats_only():\n    out = fm(50, 100, 10, ncols=0)\n    assert out == \" 50% 50/100 [00:10<00:10,  5.00it/s]\"\n    assert \"|\" not in out\n    assert \"#\" not in out and FULL not in out\n\n\ndef test_ncols_too_small_still_has_minimal_bar():\n    out = fm(50, 100, 10, ncols=5, ascii=True)\n    assert \" 50%|\" in out\n    assert \"| 50/100 [\" in out\n\n\n# ---------------------------------------------------------------- no total\ndef test_total_none():\n    out = fm(10, None, 5)\n    assert out == \"10it [00:05,  2.00it/s]\"\n\n\ndef test_total_zero_treated_as_unknown():\n    assert fm(10, 0, 5) == \"10it [00:05,  2.00it/s]\"\n\n\ndef test_total_none_with_prefix_and_unit():\n    out = fm(10, None, 5, prefix=\"dl: \", unit=\"B\")\n    assert out == \"dl: 10B [00:05,  2.00B/s]\"\n\n\ndef test_total_none_zero_elapsed_unknown_rate():\n    assert fm(0, None, 0) == \"0it [00:00, ?it/s]\"\n\n\ndef test_total_none_has_no_bar_or_percent():\n    out = fm(10, None, 5)\n    assert \"%\" not in out and \"|\" not in out\n\n\ndef test_n_greater_than_total_drops_total():\n    out = fm(150, 100, 10)\n    assert out == \"150it [00:10, 15.00it/s]\"\n\n\ndef test_n_equal_total_keeps_total():\n    assert \"100/100\" in fm(100, 100, 10)\n\n\n# ---------------------------------------------------------------- unit_scale\ndef test_unit_scale_uses_si_suffix():\n    out = fm(10000, 100000, 10, unit_scale=True, ascii=True)\n    assert \"K\" in out\n    assert \"10000\" not in out\n    assert \"100000\" not in out\n\n\ndef test_unit_scale_no_total():\n    out = fm(5000, None, 10, unit_scale=True)\n    assert \"K\" in out\n    assert \"5000\" not in out\n    assert out.startswith(\"5.00Kit [00:10,\")\n\n\ndef test_unit_scale_small_numbers_unchanged_scale():\n    out = fm(5, 10, 1, unit_scale=True, ascii=True)\n    assert \"K\" not in out and \"M\" not in out\n\n\n# ---------------------------------------------------------------- bar_format\ndef test_bar_format_without_bar_placeholder():\n    out = fm(50, 100, 10, bar_format=\"{n_fmt}/{total_fmt} {percentage:.0f}%\")\n    assert out == \"50/100 50%\"\n\n\ndef test_bar_format_stats_fields():\n    out = fm(50, 100, 10, bar_format=\"{elapsed}|{remaining}|{rate_fmt}\")\n    assert out == \"00:10|00:10| 5.00it/s\"\n\n\ndef test_bar_format_desc_and_n():\n    out = fm(5, 10, 1, prefix=\"abc\", bar_format=\"{desc}:{n}/{total}\")\n    assert out == \"abc:5/10\"\n\n\ndef test_bar_format_ignored_when_no_total():\n    out = fm(10, None, 5, bar_format=\"{n}\")\n    assert out == \"10it [00:05,  2.00it/s]\"\n```\n\nNão executei a suíte. Os valores esperados foram derivados à mão a partir do código apresentado. Evitei testar `bar_format` com `{bar}`, porque, no trecho mostrado, `l_bar` e `r_bar` são sobrescritos e o formato do usuário não é aplicado de forma clara. Também usei asserções mais frouxas em `unit_scale`, já que `format_sizeof` não aparece no trecho.",
+    "eventos": [
+      {
+        "type": "system",
+        "subtype": "init",
+        "cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-5964534c-1a55-43fd-883e-b2f58e9de014",
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "tools": [],
+        "mcp_servers": [],
+        "model": "claude-sonnet-5-5",
+        "permissionMode": "default",
+        "slash_commands": [],
+        "apiKeySource": "none",
+        "claude_code_version": "2.1.336",
+        "output_style": "default",
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup",
+          "web-fetch"
+        ],
+        "skills": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "capabilities": [
+          "interrupt_receipt_v1",
+          "interrupt_cancel_queued_v1",
+          "interrupt_send_now_v1",
+          "interrupt_requeue_taken_v1",
+          "msg_lifecycle_v1",
+          "request_marker_lists_v1",
+          "ask_user_question_unanswered_v1",
+          "lifecycle_wakeup_source_v1",
+          "sdk_mcp_tools_list_changed",
+          "sdk_mcp_manifests",
+          "mcp_read_resource_v1",
+          "mcp_tool_ui_meta_v1",
+          "ui_surface_v1",
+          "mcp_call_result_not_for_model_v1",
+          "mcp_call_soft_error_result_v1",
+          "mcp_call_check_permissions_v1",
+          "voice_call_talk_line_v1",
+          "withdrawn_files_note_v2",
+          "withdrawn_tools_v1",
+          "file_attachments_keep_existing_v1",
+          "ui_pane_widget_v1",
+          "reload_plugins_refuse_if_busy_v1",
+          "get_usage_detached_v1",
+          "lifecycle_idle_v1",
+          "comment_images_v1"
+        ],
+        "analytics_disabled": false,
+        "product_feedback_disabled": false,
+        "served_by_anthropic": true,
+        "uuid": "4eaf4de2-76f8-4fbe-85a4-e4743ae12f91",
+        "sandbox_enabled": false,
+        "memory_paths": {
+          "auto": "C:\\Users\\mleti\\.claude\\projects\\C--Users-mleti-AppData-Local-Temp-claude-tqdm-5964534c-1a55-43fd-883e-b2f58e9de014\\memory\\"
+        },
+        "original_cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-5964534c-1a55-43fd-883e-b2f58e9de014",
+        "additional_directories": [],
+        "messaging_socket_path": "\\\\.\\pipe\\LOCAL\\cc-msg-45e0131eb878635359964b98f165aae8",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "per_turn_effort_active": true,
+        "ultrathink_available": false,
+        "ultrathink_typed_raises": false,
+        "view_mode": "default",
+        "powershell_path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "written_at": "2026-12-03T22:29:21.486Z"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 50,
+        "estimated_tokens_delta": 50,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "80ba2fba-1b3c-4069-ac36-48eedc726395"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 200,
+        "estimated_tokens_delta": 150,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "bb7e0b64-8364-440a-be8e-3980c8bd1dd0"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 350,
+        "estimated_tokens_delta": 150,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "a2b22d09-3834-47f7-a393-d02c3ce25636"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 550,
+        "estimated_tokens_delta": 200,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "f82d9b57-62a4-480d-a6d8-10564473d0db"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 750,
+        "estimated_tokens_delta": 200,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "f7f0dd33-d0e4-4da6-9f16-9ef1c2dd534c"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 900,
+        "estimated_tokens_delta": 150,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "247bcf75-3d18-4211-9a2a-7b35874db99b"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 1100,
+        "estimated_tokens_delta": 200,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "e12f1123-506f-4010-8b1a-0abaa24eaf31"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 1250,
+        "estimated_tokens_delta": 150,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "c1eaf03c-5512-44fc-9053-975c4dc18ae5"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 1400,
+        "estimated_tokens_delta": 150,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "c9ecf288-2884-44ac-b8fa-3fb542f0af0e"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 1600,
+        "estimated_tokens_delta": 200,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "1c0cfd86-d827-4616-bef3-475d241cb22d"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 1800,
+        "estimated_tokens_delta": 200,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "40d27fdd-e7f2-4db6-b833-b569d5a9c30d"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 1950,
+        "estimated_tokens_delta": 150,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "8de9cd9d-c822-43f1-9a9d-01d578a88dcc"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 2150,
+        "estimated_tokens_delta": 200,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "39bfd8d2-796d-4c82-a449-6a2c8ecbc9ec"
+      },
+      {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "estimated_tokens": 2250,
+        "estimated_tokens_delta": 100,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "1f09f5b9-6ce4-4566-8700-8026bd4a3017"
+      },
+      {
+        "type": "assistant",
+        "message": {
+          "model": "claude-sonnet-5-5",
+          "id": "msg_011ChfajvSQU6q5tthj7KTvg",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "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"
+            }
+          ],
+          "container": null,
+          "stop_reason": null,
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5003,
+            "cache_read_input_tokens": 649,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5003
+            },
+            "output_tokens": 2,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "input_transformations": [],
+          "diagnostics": null,
+          "context_management": null
+        },
+        "parent_tool_use_id": null,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "b2d07ce3-a637-4483-bf69-1fc1422ff2be",
+        "timestamp": "2026-12-03T22:29:39.918Z",
+        "request_id": "req_011Chfajv55gF6moDLJYVKL4",
+        "thinking_duration_ms": 16980,
+        "thinking_display": "updates"
+      },
+      {
+        "type": "assistant",
+        "message": {
+          "model": "claude-sonnet-5-5",
+          "id": "msg_011ChfajvSQU6q5tthj7KTvg",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "```python\n# test_format_meter.py\nimport pytest\n\nfrom tqdm import tqdm\n\nFULL = \"\\u2588\"\n\n\ndef fm(*args, **kwargs):\n    return tqdm.format_meter(*args, **kwargs)\n\n\n# ---------------------------------------------------------------- with total\ndef test_zero_progress_no_elapsed_unicode():\n    out = fm(0, 100, 0)\n    assert out == \"  0%|\" + \" \" * 10 + \"| 0/100 [00:00<?, ?it/s]\"\n\n\ndef test_half_progress_ascii_exact():\n    out = fm(50, 100, 10, ascii=True)\n    assert out == \" 50%|#####     | 50/100 [00:10<00:10,  5.00it/s]\"\n\n\ndef test_half_progress_unicode_exact():\n    out = fm(50, 100, 10)\n    assert out == \" 50%|\" + FULL * 5 + \" \" * 5 + \"| 50/100 [00:10<00:10,  5.00it/s]\"\n\n\ndef test_complete_ascii_exact():\n    out = fm(100, 100, 10, ascii=True)\n    assert out == \"100%|##########| 100/100 [00:10<00:00, 10.00it/s]\"\n\n\ndef test_complete_unicode_bar_is_full():\n    out = fm(100, 100, 10)\n    assert out.startswith(\"100%|\" + FULL * 10 + \"|\")\n\n\ndef test_fractional_bar_ascii():\n    # 25% of 10 chars = 2.5 -> two full chars + fractional digit '5'\n    out = fm(25, 100, 5, ascii=True)\n    assert \" 25%|##5       | 25/100 \" in out\n\n\ndef test_fractional_bar_unicode():\n    # 2.5 chars -> two full blocks + half block (U+258C)\n    out = fm(25, 100, 5)\n    assert \" 25%|\" + FULL * 2 + \"\\u258c\" + \" \" * 7 + \"|\" in out\n\n\ndef test_percentage_text():\n    assert fm(1, 4, 1, ascii=True).startswith(\" 25%|\")\n    assert fm(3, 4, 1, ascii=True).startswith(\" 75%|\")\n\n\ndef test_remaining_time_estimated_from_rate():\n    out = fm(25, 100, 25, ascii=True)  # rate 1/s, 75 left\n    assert \"[00:25<01:15,\" in out\n\n\ndef test_hours_in_interval():\n    out = fm(1, 10, 3661, ascii=True)\n    assert \"[1:01:01<\" in out\n\n\ndef test_manual_rate_overrides_average():\n    out = fm(10, 100, 100, rate=2, ascii=True)\n    # remaining = 90 / 2 = 45s\n    assert \"[01:40<00:45,  2.00it/s]\" in out\n\n\ndef test_slow_rate_shows_seconds_per_item():\n    out = fm(1, 10, 4, ascii=True)  # 0.25 it/s -> 4 s/it\n    assert out.endswith(\" 4.00s/it]\")\n\n\ndef test_custom_unit():\n    out = fm(50, 100, 10, unit=\"B\", ascii=True)\n    assert out.endswith(\"5.00B/s]\")\n\n\ndef test_prefix_included_at_start():\n    out = fm(50, 100, 10, prefix=\"Test: \", ascii=True)\n    assert out.startswith(\"Test:  50%|\")\n\n\n# ---------------------------------------------------------------------- ncols\n@pytest.mark.parametrize(\"ncols\", [50, 60, 80, 120])\ndef test_ncols_total_width_ascii(ncols):\n    assert len(fm(50, 100, 10, ncols=ncols, ascii=True)) == ncols\n\n\n@pytest.mark.parametrize(\"ncols\", [60, 80])\ndef test_ncols_total_width_unicode(ncols):\n    assert len(fm(50, 100, 10, ncols=ncols)) == ncols\n\n\ndef test_ncols_with_prefix_counts_prefix():\n    out = fm(50, 100, 10, ncols=70, prefix=\"abc: \", ascii=True)\n    assert len(out) == 70\n    assert out.startswith(\"abc: \")\n\n\ndef test_ncols_zero_prints_stats_only():\n    out = fm(50, 100, 10, ncols=0)\n    assert out == \" 50% 50/100 [00:10<00:10,  5.00it/s]\"\n    assert \"|\" not in out\n    assert \"#\" not in out and FULL not in out\n\n\ndef test_ncols_too_small_still_has_minimal_bar():\n    out = fm(50, 100, 10, ncols=5, ascii=True)\n    assert \" 50%|\" in out\n    assert \"| 50/100 [\" in out\n\n\n# ---------------------------------------------------------------- no total\ndef test_total_none():\n    out = fm(10, None, 5)\n    assert out == \"10it [00:05,  2.00it/s]\"\n\n\ndef test_total_zero_treated_as_unknown():\n    assert fm(10, 0, 5) == \"10it [00:05,  2.00it/s]\"\n\n\ndef test_total_none_with_prefix_and_unit():\n    out = fm(10, None, 5, prefix=\"dl: \", unit=\"B\")\n    assert out == \"dl: 10B [00:05,  2.00B/s]\"\n\n\ndef test_total_none_zero_elapsed_unknown_rate():\n    assert fm(0, None, 0) == \"0it [00:00, ?it/s]\"\n\n\ndef test_total_none_has_no_bar_or_percent():\n    out = fm(10, None, 5)\n    assert \"%\" not in out and \"|\" not in out\n\n\ndef test_n_greater_than_total_drops_total():\n    out = fm(150, 100, 10)\n    assert out == \"150it [00:10, 15.00it/s]\"\n\n\ndef test_n_equal_total_keeps_total():\n    assert \"100/100\" in fm(100, 100, 10)\n\n\n# ---------------------------------------------------------------- unit_scale\ndef test_unit_scale_uses_si_suffix():\n    out = fm(10000, 100000, 10, unit_scale=True, ascii=True)\n    assert \"K\" in out\n    assert \"10000\" not in out\n    assert \"100000\" not in out\n\n\ndef test_unit_scale_no_total():\n    out = fm(5000, None, 10, unit_scale=True)\n    assert \"K\" in out\n    assert \"5000\" not in out\n    assert out.startswith(\"5.00Kit [00:10,\")\n\n\ndef test_unit_scale_small_numbers_unchanged_scale():\n    out = fm(5, 10, 1, unit_scale=True, ascii=True)\n    assert \"K\" not in out and \"M\" not in out\n\n\n# ---------------------------------------------------------------- bar_format\ndef test_bar_format_without_bar_placeholder():\n    out = fm(50, 100, 10, bar_format=\"{n_fmt}/{total_fmt} {percentage:.0f}%\")\n    assert out == \"50/100 50%\"\n\n\ndef test_bar_format_stats_fields():\n    out = fm(50, 100, 10, bar_format=\"{elapsed}|{remaining}|{rate_fmt}\")\n    assert out == \"00:10|00:10| 5.00it/s\"\n\n\ndef test_bar_format_desc_and_n():\n    out = fm(5, 10, 1, prefix=\"abc\", bar_format=\"{desc}:{n}/{total}\")\n    assert out == \"abc:5/10\"\n\n\ndef test_bar_format_ignored_when_no_total():\n    out = fm(10, None, 5, bar_format=\"{n}\")\n    assert out == \"10it [00:05,  2.00it/s]\"\n```\n\nNão executei a suíte. Os valores esperados foram derivados à mão a partir do código apresentado. Evitei testar `bar_format` com `{bar}`, porque, no trecho mostrado, `l_bar` e `r_bar` são sobrescritos e o formato do usuário não é aplicado de forma clara. Também usei asserções mais frouxas em `unit_scale`, já que `format_sizeof` não aparece no trecho."
+            }
+          ],
+          "container": null,
+          "stop_reason": null,
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5003,
+            "cache_read_input_tokens": 649,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5003
+            },
+            "output_tokens": 2,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "input_transformations": [],
+          "diagnostics": null,
+          "context_management": null
+        },
+        "parent_tool_use_id": null,
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "uuid": "d379a9a4-c66c-48cc-9589-f159f78dd84a",
+        "timestamp": "2026-12-03T22:29:53.754Z",
+        "request_id": "req_011Chfajv55gF6moDLJYVKL4"
+      },
+      {
+        "type": "rate_limit_event",
+        "rate_limit_info": {
+          "status": "allowed_warning",
+          "resetsAt": 1796338800,
+          "rateLimitType": "five_hour",
+          "utilization": 0.91,
+          "overageStatus": "rejected",
+          "overageDisabledReason": "org_level_disabled",
+          "isUsingOverage": false,
+          "surpassedThreshold": 0.9,
+          "unifiedWindows": {
+            "five_hour": {
+              "utilization": 0.91,
+              "resetsAt": 1796338800,
+              "status": "allowed_warning",
+              "surpassedThreshold": 0.9
+            },
+            "seven_day": {
+              "utilization": 0.15,
+              "resetsAt": 1796626800,
+              "status": "allowed"
+            }
+          },
+          "overageEnabled": false
+        },
+        "uuid": "90ffae5c-9ad5-48fd-a593-ec7b4a9063ec",
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "written_at": "2026-12-03T22:29:53.768Z"
+      },
+      {
+        "duration_api_ms": 32150,
+        "stop_reason": "end_turn",
+        "session_id": "7809fbfd-a59b-4afb-9b43-fa176f217881",
+        "total_cost_usd": 0.0708509,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 5003,
+          "cache_read_input_tokens": 649,
+          "output_tokens": 5077,
+          "output_tokens_details": {
+            "thinking_tokens": 2425
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 5003,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 5077,
+              "cache_read_input_tokens": 649,
+              "cache_creation_input_tokens": 5003,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 5003
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 5077,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 5003,
+            "webSearchRequests": 0,
+            "costUSD": 0.0708509,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 2425,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5003,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 1,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "```python\n# test_format_meter.py\nimport pytest\n\nfrom tqdm import tqdm\n\nFULL = \"\\u2588\"\n\n\ndef fm(*args, **kwargs):\n    return tqdm.format_meter(*args, **kwargs)\n\n\n# ---------------------------------------------------------------- with total\ndef test_zero_progress_no_elapsed_unicode():\n    out = fm(0, 100, 0)\n    assert out == \"  0%|\" + \" \" * 10 + \"| 0/100 [00:00<?, ?it/s]\"\n\n\ndef test_half_progress_ascii_exact():\n    out = fm(50, 100, 10, ascii=True)\n    assert out == \" 50%|#####     | 50/100 [00:10<00:10,  5.00it/s]\"\n\n\ndef test_half_progress_unicode_exact():\n    out = fm(50, 100, 10)\n    assert out == \" 50%|\" + FULL * 5 + \" \" * 5 + \"| 50/100 [00:10<00:10,  5.00it/s]\"\n\n\ndef test_complete_ascii_exact():\n    out = fm(100, 100, 10, ascii=True)\n    assert out == \"100%|##########| 100/100 [00:10<00:00, 10.00it/s]\"\n\n\ndef test_complete_unicode_bar_is_full():\n    out = fm(100, 100, 10)\n    assert out.startswith(\"100%|\" + FULL * 10 + \"|\")\n\n\ndef test_fractional_bar_ascii():\n    # 25% of 10 chars = 2.5 -> two full chars + fractional digit '5'\n    out = fm(25, 100, 5, ascii=True)\n    assert \" 25%|##5       | 25/100 \" in out\n\n\ndef test_fractional_bar_unicode():\n    # 2.5 chars -> two full blocks + half block (U+258C)\n    out = fm(25, 100, 5)\n    assert \" 25%|\" + FULL * 2 + \"\\u258c\" + \" \" * 7 + \"|\" in out\n\n\ndef test_percentage_text():\n    assert fm(1, 4, 1, ascii=True).startswith(\" 25%|\")\n    assert fm(3, 4, 1, ascii=True).startswith(\" 75%|\")\n\n\ndef test_remaining_time_estimated_from_rate():\n    out = fm(25, 100, 25, ascii=True)  # rate 1/s, 75 left\n    assert \"[00:25<01:15,\" in out\n\n\ndef test_hours_in_interval():\n    out = fm(1, 10, 3661, ascii=True)\n    assert \"[1:01:01<\" in out\n\n\ndef test_manual_rate_overrides_average():\n    out = fm(10, 100, 100, rate=2, ascii=True)\n    # remaining = 90 / 2 = 45s\n    assert \"[01:40<00:45,  2.00it/s]\" in out\n\n\ndef test_slow_rate_shows_seconds_per_item():\n    out = fm(1, 10, 4, ascii=True)  # 0.25 it/s -> 4 s/it\n    assert out.endswith(\" 4.00s/it]\")\n\n\ndef test_custom_unit():\n    out = fm(50, 100, 10, unit=\"B\", ascii=True)\n    assert out.endswith(\"5.00B/s]\")\n\n\ndef test_prefix_included_at_start():\n    out = fm(50, 100, 10, prefix=\"Test: \", ascii=True)\n    assert out.startswith(\"Test:  50%|\")\n\n\n# ---------------------------------------------------------------------- ncols\n@pytest.mark.parametrize(\"ncols\", [50, 60, 80, 120])\ndef test_ncols_total_width_ascii(ncols):\n    assert len(fm(50, 100, 10, ncols=ncols, ascii=True)) == ncols\n\n\n@pytest.mark.parametrize(\"ncols\", [60, 80])\ndef test_ncols_total_width_unicode(ncols):\n    assert len(fm(50, 100, 10, ncols=ncols)) == ncols\n\n\ndef test_ncols_with_prefix_counts_prefix():\n    out = fm(50, 100, 10, ncols=70, prefix=\"abc: \", ascii=True)\n    assert len(out) == 70\n    assert out.startswith(\"abc: \")\n\n\ndef test_ncols_zero_prints_stats_only():\n    out = fm(50, 100, 10, ncols=0)\n    assert out == \" 50% 50/100 [00:10<00:10,  5.00it/s]\"\n    assert \"|\" not in out\n    assert \"#\" not in out and FULL not in out\n\n\ndef test_ncols_too_small_still_has_minimal_bar():\n    out = fm(50, 100, 10, ncols=5, ascii=True)\n    assert \" 50%|\" in out\n    assert \"| 50/100 [\" in out\n\n\n# ---------------------------------------------------------------- no total\ndef test_total_none():\n    out = fm(10, None, 5)\n    assert out == \"10it [00:05,  2.00it/s]\"\n\n\ndef test_total_zero_treated_as_unknown():\n    assert fm(10, 0, 5) == \"10it [00:05,  2.00it/s]\"\n\n\ndef test_total_none_with_prefix_and_unit():\n    out = fm(10, None, 5, prefix=\"dl: \", unit=\"B\")\n    assert out == \"dl: 10B [00:05,  2.00B/s]\"\n\n\ndef test_total_none_zero_elapsed_unknown_rate():\n    assert fm(0, None, 0) == \"0it [00:00, ?it/s]\"\n\n\ndef test_total_none_has_no_bar_or_percent():\n    out = fm(10, None, 5)\n    assert \"%\" not in out and \"|\" not in out\n\n\ndef test_n_greater_than_total_drops_total():\n    out = fm(150, 100, 10)\n    assert out == \"150it [00:10, 15.00it/s]\"\n\n\ndef test_n_equal_total_keeps_total():\n    assert \"100/100\" in fm(100, 100, 10)\n\n\n# ---------------------------------------------------------------- unit_scale\ndef test_unit_scale_uses_si_suffix():\n    out = fm(10000, 100000, 10, unit_scale=True, ascii=True)\n    assert \"K\" in out\n    assert \"10000\" not in out\n    assert \"100000\" not in out\n\n\ndef test_unit_scale_no_total():\n    out = fm(5000, None, 10, unit_scale=True)\n    assert \"K\" in out\n    assert \"5000\" not in out\n    assert out.startswith(\"5.00Kit [00:10,\")\n\n\ndef test_unit_scale_small_numbers_unchanged_scale():\n    out = fm(5, 10, 1, unit_scale=True, ascii=True)\n    assert \"K\" not in out and \"M\" not in out\n\n\n# ---------------------------------------------------------------- bar_format\ndef test_bar_format_without_bar_placeholder():\n    out = fm(50, 100, 10, bar_format=\"{n_fmt}/{total_fmt} {percentage:.0f}%\")\n    assert out == \"50/100 50%\"\n\n\ndef test_bar_format_stats_fields():\n    out = fm(50, 100, 10, bar_format=\"{elapsed}|{remaining}|{rate_fmt}\")\n    assert out == \"00:10|00:10| 5.00it/s\"\n\n\ndef test_bar_format_desc_and_n():\n    out = fm(5, 10, 1, prefix=\"abc\", bar_format=\"{desc}:{n}/{total}\")\n    assert out == \"abc:5/10\"\n\n\ndef test_bar_format_ignored_when_no_total():\n    out = fm(10, None, 5, bar_format=\"{n}\")\n    assert out == \"10it [00:05,  2.00it/s]\"\n```\n\nNão executei a suíte. Os valores esperados foram derivados à mão a partir do código apresentado. Evitei testar `bar_format` com `{bar}`, porque, no trecho mostrado, `l_bar` e `r_bar` são sobrescritos e o formato do usuário não é aplicado de forma clara. Também usei asserções mais frouxas em `unit_scale`, já que `format_sizeof` não aparece no trecho.",
+        "ttft_ms": 18536,
+        "type": "result",
+        "duration_ms": 32393,
+        "uuid": "0b03a26e-1c01-421d-a0a1-ed779931ac8f",
+        "ttft_stream_ms": 1553,
+        "time_to_request_ms": 243,
+        "first_content_frame_ms": 1553,
+        "queued_turn_count": 0,
+        "result_index": 0,
+        "model_usage_since_last_result": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 5077,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 5003,
+            "webSearchRequests": 0,
+            "costUSD": 0.0708509,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 2425,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5003,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "credential_expires_at": "2027-01-01T15:40:40.450Z",
+        "written_at": "2026-12-03T22:29:53.777Z"
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "autenticacao_por_assinatura": true,
+    "versao_claude_code": "2.1.336 (Claude Code)",
+    "argumentos": "-p --model claude-sonnet-5-5 --effort low --tools \"\" --strict-mcp-config --setting-sources project --disable-slash-commands --no-session-persistence --output-format stream-json --verbose"
+  },
+  "extracao": "extraida"
+}

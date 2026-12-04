@@ -10,7 +10,7 @@ from statistics import NormalDist
 
 
 RAIZ = Path(__file__).resolve().parent
-MODELOS = {"openai": "GPT-6.2 Sol", "deepseek": "DeepSeek Flash"}
+MODELOS = {"openai": "GPT-6.2 Sol", "deepseek": "DeepSeek Flash", "anthropic": "Claude Sonnet 5.5"}
 
 
 def intervalo_wilson(sucessos, total):
@@ -69,11 +69,19 @@ def analisar(execucoes, classificacoes):
 
         if corrigida.get("codigo") != 1 or defeituosa.get("codigo") != 1:
             continue
+        # O JUnit registra só o nome do teste; nomes repetidos em classes distintas
+        # ficam fora do pareamento por serem ambíguos.
+        repetidos = {
+            nome for testes_versao in (resultados_corrigida, defeituosa["testes"])
+            for nome, vezes in Counter(teste["nome"] for teste in testes_versao).items() if vezes > 1
+        }
         aprovados_corrigida = {
-            teste["nome"] for teste in resultados_corrigida if teste["resultado"] == "passed"
+            teste["nome"] for teste in resultados_corrigida
+            if teste["resultado"] == "passed" and teste["nome"] not in repetidos
         }
         falharam_defeituosa = {
-            teste["nome"] for teste in defeituosa["testes"] if teste["resultado"] == "failure"
+            teste["nome"] for teste in defeituosa["testes"]
+            if teste["resultado"] == "failure" and teste["nome"] not in repetidos
         }
         quantidade = len(aprovados_corrigida & falharam_defeituosa)
         if quantidade:

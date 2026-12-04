@@ -1,0 +1,7 @@
+Commit: 19b08ab34fdbfa0275bc5cb2430436c724c7e759
+Suíte SHA-256: 9eefe21de0ce7658a0df855d2c8b93c4b1a2cfd2cb51ac362ce028103e31296f
+........................................                                 [100%]
+--------------- generated xml file: /tmp/tmp4sxqyiyt/pytest.xml ----------------
+40 passed in 0.22s
+
+Código de saída: 0

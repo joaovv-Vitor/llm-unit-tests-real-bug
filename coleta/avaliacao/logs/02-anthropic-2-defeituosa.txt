@@ -1,0 +1,68 @@
+Commit: bef86db56654d271838b145ad77f7040a73a7b4d
+Suíte SHA-256: fbe2b65c6ddfd5eb1d9fe275f4a1000438464223ccef115fa9dfb5c11b72c54b
+.....FF.....F...FF.FFFF.............F                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_ncols_zero_stats_only __________________________
+test_gerado.py:38: in test_ncols_zero_stats_only
+    assert out == " 50%| 5/10 [00:05<00:05,  1.00it/s]"
+E   AssertionError: assert ' 50% 5/10 [0...5,  1.00it/s]' == ' 50%| 5/10 [...5,  1.00it/s]'
+E     -  50%| 5/10 [00:05<00:05,  1.00it/s]
+E     ?     -
+E     +  50% 5/10 [00:05<00:05,  1.00it/s]
+_________________________ test_ncols_zero_with_prefix __________________________
+test_gerado.py:43: in test_ncols_zero_with_prefix
+    assert out.startswith("desc:  50%|")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7fe8b50b5c90>('desc:  50%|')
+E    +    where <built-in method startswith of str object at 0x7fe8b50b5c90> = 'desc:  50% 5/10 [00:05<00:05,  1.00it/s]'.startswith
+________________________ test_unit_scale_custom_number _________________________
+test_gerado.py:75: in test_unit_scale_custom_number
+    assert " 50%|" in out
+E   AssertionError: assert ' 50%|' in ' 50% 10/20 [00:05<00:05,  2.00it/s]'
+________________________ test_zero_elapsed_unknown_rate ________________________
+test_gerado.py:99: in test_zero_elapsed_unknown_rate
+    assert out.startswith("  0%|")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7fe8b4fd3030>('  0%|')
+E    +    where <built-in method startswith of str object at 0x7fe8b4fd3030> = '  0% 0/10 [00:00<?, ?it/s]'.startswith
+___________________ test_default_bar_width_ten_when_no_ncols ___________________
+test_gerado.py:104: in test_default_bar_width_ten_when_no_ncols
+    bar = out.split("|")[1]
+E   AttributeError: 'NoneType' object has no attribute 'split'
+_____________________________ test_full_bar_ascii ______________________________
+test_gerado.py:120: in test_full_bar_ascii
+    assert out.split("|")[1] == "#" * 10
+E   AttributeError: 'NoneType' object has no attribute 'split'
+_____________________________ test_empty_bar_ascii _____________________________
+test_gerado.py:125: in test_empty_bar_ascii
+    assert out.split("|")[1] == " " * 10
+E   AttributeError: 'NoneType' object has no attribute 'split'
+____________________________ test_unicode_bar_chars ____________________________
+test_gerado.py:130: in test_unicode_bar_chars
+    assert out.split("|")[1] == "█" * 10
+E   AttributeError: 'NoneType' object has no attribute 'split'
+__________________________ test_custom_ascii_charset ___________________________
+test_gerado.py:135: in test_custom_ascii_charset
+    bar = out.split("|")[1]
+E   AttributeError: 'NoneType' object has no attribute 'split'
+_______________________________ test_returns_str _______________________________
+test_gerado.py:209: in test_returns_str
+    assert isinstance(fm(1, 2, 1), str)
+E   assert False
+E    +  where False = isinstance(None, str)
+E    +    where None = fm(1, 2, 1)
+--------------- generated xml file: /tmp/tmpm0_3rqt_/pytest.xml ----------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_ncols_zero_stats_only - AssertionError: assert ' ...
+FAILED test_gerado.py::test_ncols_zero_with_prefix - AssertionError: assert F...
+FAILED test_gerado.py::test_unit_scale_custom_number - AssertionError: assert...
+FAILED test_gerado.py::test_zero_elapsed_unknown_rate - AssertionError: asser...
+FAILED test_gerado.py::test_default_bar_width_ten_when_no_ncols - AttributeEr...
+FAILED test_gerado.py::test_full_bar_ascii - AttributeError: 'NoneType' objec...
+FAILED test_gerado.py::test_empty_bar_ascii - AttributeError: 'NoneType' obje...
+FAILED test_gerado.py::test_unicode_bar_chars - AttributeError: 'NoneType' ob...
+FAILED test_gerado.py::test_custom_ascii_charset - AttributeError: 'NoneType'...
+FAILED test_gerado.py::test_returns_str - assert False
+10 failed, 27 passed in 0.14s
+
+Código de saída: 1

@@ -1,0 +1,68 @@
+Commit: caefe02fd6f3165e5634460ab20caf4c60400120
+Suíte SHA-256: 4c23af093f88534fca30fb2b95f548acbc857b0dcb434e15a70e4f4924080a87
+..........................F.F.FF.......                                  [100%]
+=================================== FAILURES ===================================
+_________________________ TestMain.test_desc_and_total _________________________
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   ValueError: invalid literal for int() with base 10: '=3'
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:188: in test_desc_and_total
+    out, err = run_main(["--desc=myjob", "--total=3"], "a\nb\nc\n")
+test_gerado.py:24: in _run
+    main(fp=err)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:34: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =3 : int
+___________________________ TestMain.test_bytes_mode ___________________________
+test_gerado.py:200: in test_bytes_mode
+    out, err = run_main(["--bytes=True", "--total=2048"], data)
+test_gerado.py:24: in _run
+    main(fp=err)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:27: in cast
+    raise TqdmTypeError(val + ' : ' + typ)
+E   tqdm._tqdm.TqdmTypeError: =True : bool
+__________________________ TestMain.test_custom_delim __________________________
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   TypeError: an integer is required (got type str)
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:211: in test_custom_delim
+    out, err = run_main(["--delim=,", "--total=3"], "a,b,c,")
+test_gerado.py:24: in _run
+    main(fp=err)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:32: in cast
+    return chr(ord(eval('"' + val + '"')))
+E   TypeError: ord() expected a character, but string of length 2 found
+____________________________ TestMain.test_buf_size ____________________________
+tqdm/_main.py:29: in cast
+    return eval(typ + '("' + val + '")')
+E   TypeError: an integer is required (got type str)
+
+During handling of the above exception, another exception occurred:
+test_gerado.py:216: in test_buf_size
+    out, _ = run_main(["--delim=,", "--buf_size=2"], "aa,bb,cc,")
+test_gerado.py:24: in _run
+    main(fp=err)
+tqdm/_main.py:177: in main
+    tqdm_args[o] = cast(v, opt_types[o])
+tqdm/_main.py:32: in cast
+    return chr(ord(eval('"' + val + '"')))
+E   TypeError: ord() expected a character, but string of length 2 found
+--------------- generated xml file: /tmp/tmpgq1yy1dc/pytest.xml ----------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::TestMain::test_desc_and_total - tqdm._tqdm.TqdmTypeErr...
+FAILED test_gerado.py::TestMain::test_bytes_mode - tqdm._tqdm.TqdmTypeError: ...
+FAILED test_gerado.py::TestMain::test_custom_delim - TypeError: ord() expecte...
+FAILED test_gerado.py::TestMain::test_buf_size - TypeError: ord() expected a ...
+4 failed, 35 passed in 0.34s
+
+Código de saída: 1

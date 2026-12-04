@@ -1,0 +1,304 @@
+{
+  "inicio_utc": "2026-12-03T22:28:41.7487265Z",
+  "caso": "07",
+  "tentativa": 1,
+  "prompt_sha256": "2e5b866b73f61cca277ade4ca7f0ff1907d5e4065dcedc29d3bfaa3c8b732564",
+  "modelo_solicitado": "claude-sonnet-5-5",
+  "modo_raciocinio": "effort low (raciocínio adaptativo)",
+  "limite_saida": null,
+  "interface": "Claude Code CLI",
+  "resposta": {
+    "texto": "```python\nimport io\nimport logging\nimport sys\n\nimport pytest\n\nfrom tqdm import main\nfrom tqdm._main import cast, posix_pipe, TqdmTypeError, TqdmKeyError\n\n\nclass FakeStdin(io.StringIO):\n    \"\"\"StringIO que também pode ser iterado por linhas.\"\"\"\n\n\n@pytest.fixture\ndef run_main(monkeypatch):\n    \"\"\"Executa main() com argv/stdin simulados e devolve (stdout, stderr).\"\"\"\n    def _run(args, stdin_text=\"\"):\n        out = io.StringIO()\n        err = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\"] + list(args))\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(stdin_text))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        main(fp=err)\n        return out.getvalue(), err.getvalue()\n    return _run\n\n\n@pytest.fixture(autouse=True)\ndef _reset_logging():\n    yield\n    logging.getLogger().setLevel(logging.WARNING)\n\n\n# ---------------- cast ----------------\n\nclass TestCast:\n    def test_bool_true(self):\n        assert cast(\"True\", \"bool\") is True\n\n    def test_bool_empty_is_true(self):\n        assert cast(\"\", \"bool\") is True\n\n    def test_bool_false(self):\n        assert cast(\"False\", \"bool\") is False\n\n    def test_bool_invalid(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"maybe\", \"bool\")\n\n    def test_int(self):\n        assert cast(\"42\", \"int\") == 42\n\n    def test_float(self):\n        assert cast(\"1.5\", \"float\") == 1.5\n\n    def test_str(self):\n        assert cast(\"abc\", \"str\") == \"abc\"\n\n    def test_int_invalid(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"abc\", \"int\")\n\n    def test_or_picks_first_valid(self):\n        assert cast(\"5\", \"int or float\") == 5\n        assert isinstance(cast(\"5\", \"int or float\"), int)\n\n    def test_or_falls_back(self):\n        assert cast(\"5.5\", \"int or float\") == 5.5\n\n    def test_or_all_fail(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"x\", \"int or float\")\n\n    def test_bool_or_int(self):\n        assert cast(\"True\", \"bool or int\") is True\n        assert cast(\"3\", \"bool or int\") == 3\n\n    def test_chr_escape(self):\n        assert cast(\"\\\\n\", \"chr\") == \"\\n\"\n        assert cast(\"\\\\t\", \"chr\") == \"\\t\"\n\n\n# ---------------- posix_pipe ----------------\n\nclass TestPosixPipe:\n    def test_delim_lines(self):\n        fin, fout, calls = io.StringIO(\"a\\nb\\nc\\n\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 4, calls.append)\n        assert fout.getvalue() == \"a\\nb\\nc\\n\"\n        assert sum(calls) == 3\n\n    def test_trailing_without_delim(self):\n        fin, fout, calls = io.StringIO(\"a\\nb\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 256, calls.append)\n        assert fout.getvalue() == \"a\\nb\"\n        assert sum(calls) == 2\n\n    def test_custom_delim(self):\n        fin, fout, calls = io.StringIO(\"a,b,c,\"), io.StringIO(), []\n        posix_pipe(fin, fout, \",\", 2, calls.append)\n        assert fout.getvalue() == \"a,b,c,\"\n        assert sum(calls) == 3\n\n    def test_multichar_delim_across_buffers(self):\n        fin, fout, calls = io.StringIO(\"a||b||c\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"||\", 256, calls.append)\n        assert fout.getvalue() == \"a||b||c\"\n        assert sum(calls) == 3\n\n    def test_no_delim_counts_chars(self):\n        fin, fout, calls = io.StringIO(\"abcdefg\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\", 3, calls.append)\n        assert fout.getvalue() == \"abcdefg\"\n        assert sum(calls) == 7\n        assert calls == [3, 3, 1]\n\n    def test_empty_input(self):\n        fin, fout, calls = io.StringIO(\"\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 4, calls.append)\n        assert fout.getvalue() == \"\"\n        assert calls == []\n\n    def test_fout_without_flush(self):\n        class W:\n            def __init__(self):\n                self.data = \"\"\n\n            def write(self, s):\n                self.data += s\n\n        w = W()\n        posix_pipe(io.StringIO(\"x\\ny\\n\"), w, \"\\n\", 2)\n        assert w.data == \"x\\ny\\n\"\n\n\n# ---------------- main ----------------\n\nclass TestMain:\n    def test_passthrough_lines(self, run_main):\n        out, err = run_main([], \"a\\nb\\nc\\n\")\n        assert out == \"a\\nb\\nc\\n\"\n        assert \"3\" in err\n\n    def test_empty_stdin(self, run_main):\n        out, _ = run_main([], \"\")\n        assert out == \"\"\n\n    def test_version(self, run_main):\n        from tqdm import __version__\n        for flag in (\"-v\", \"--version\"):\n            with pytest.raises(SystemExit) as e:\n                run_main([flag])\n            assert e.value.code == 0\n\n    def test_version_output(self, monkeypatch):\n        from tqdm import __version__\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--version\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit):\n            main(fp=io.StringIO())\n        assert out.getvalue().strip() == __version__\n\n    def test_help(self, monkeypatch):\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--help\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit) as e:\n            main(fp=io.StringIO())\n        assert e.value.code == 0\n        text = out.getvalue()\n        assert \"Usage:\" in text\n        assert \"--desc=<desc>\" in text\n        assert \"--total=<total>\" in text\n        for unsupported in (\"--iterable\", \"--gui=\", \"--out=\", \"--file=\"):\n            assert unsupported not in text\n\n    def test_short_help(self, monkeypatch):\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"-h\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit):\n            main(fp=io.StringIO())\n        assert \"Usage:\" in out.getvalue()\n\n    def test_desc_and_total(self, run_main):\n        out, err = run_main([\"--desc=myjob\", \"--total=3\"], \"a\\nb\\nc\\n\")\n        assert out == \"a\\nb\\nc\\n\"\n        assert \"myjob\" in err\n        assert \"3/3\" in err\n\n    def test_space_separated_option(self, run_main):\n        out, err = run_main([\"--desc\", \"spaced\"], \"a\\n\")\n        assert out == \"a\\n\"\n        assert \"spaced\" in err\n\n    def test_bytes_mode(self, run_main):\n        data = \"x\" * 2048\n        out, err = run_main([\"--bytes=True\", \"--total=2048\"], data)\n        assert out == data\n        assert \"KiB\" in err or \"B\" in err\n        assert \"2.00k\" in err or \"2048\" in err\n\n    def test_bytes_flag_without_value(self, run_main):\n        data = \"hello world\"\n        out, _ = run_main([\"--bytes\"], data)\n        assert out == data\n\n    def test_custom_delim(self, run_main):\n        out, err = run_main([\"--delim=,\", \"--total=3\"], \"a,b,c,\")\n        assert out == \"a,b,c,\"\n        assert \"3/3\" in err\n\n    def test_buf_size(self, run_main):\n        out, _ = run_main([\"--delim=,\", \"--buf_size=2\"], \"aa,bb,cc,\")\n        assert out == \"aa,bb,cc,\"\n\n    def test_log_option_not_passed_to_tqdm(self, run_main):\n        out, _ = run_main([\"--log\", \"DEBUG\"], \"a\\n\")\n        assert out == \"a\\n\"\n\n    def test_unknown_option_raises_and_echoes_stdin(self, monkeypatch):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--bogus=1\"])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"l1\\nl2\\n\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmKeyError):\n            main(fp=err)\n        assert \"Usage\" in err.getvalue()\n        assert out.getvalue() == \"l1\\nl2\\n\"\n\n    def test_invalid_value_raises(self, monkeypatch):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--total=notanumber\"])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"a\\n\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmTypeError):\n            main(fp=err)\n        assert \"Error\" in err.getvalue()\n        assert out.getvalue() == \"a\\n\"\n\n    @pytest.mark.parametrize(\"opt\", [\"--file=x\", \"--gui=True\", \"--out=x\",\n                                     \"--iterable=x\"])\n    def test_unsupported_options_rejected(self, monkeypatch, opt):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", opt])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmKeyError):\n            main(fp=err)\n```\n\nObservações: não executei a suíte neste ambiente, então alguns detalhes (por exemplo, o texto exato da barra em `--bytes`, ou a importação de `TqdmKeyError`/`TqdmTypeError` de `tqdm._main`) podem precisar de ajuste conforme a versão instalada do tqdm.",
+    "eventos": [
+      {
+        "type": "system",
+        "subtype": "init",
+        "cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-3eb29181-0011-4b5e-9835-ad4ae63ccfed",
+        "session_id": "f3782068-80c2-4e6a-a91e-c0189a4b5691",
+        "tools": [],
+        "mcp_servers": [],
+        "model": "claude-sonnet-5-5",
+        "permissionMode": "default",
+        "slash_commands": [],
+        "apiKeySource": "none",
+        "claude_code_version": "2.1.336",
+        "output_style": "default",
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup",
+          "web-fetch"
+        ],
+        "skills": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "capabilities": [
+          "interrupt_receipt_v1",
+          "interrupt_cancel_queued_v1",
+          "interrupt_send_now_v1",
+          "interrupt_requeue_taken_v1",
+          "msg_lifecycle_v1",
+          "request_marker_lists_v1",
+          "ask_user_question_unanswered_v1",
+          "lifecycle_wakeup_source_v1",
+          "sdk_mcp_tools_list_changed",
+          "sdk_mcp_manifests",
+          "mcp_read_resource_v1",
+          "mcp_tool_ui_meta_v1",
+          "ui_surface_v1",
+          "mcp_call_result_not_for_model_v1",
+          "mcp_call_soft_error_result_v1",
+          "mcp_call_check_permissions_v1",
+          "voice_call_talk_line_v1",
+          "withdrawn_files_note_v2",
+          "withdrawn_tools_v1",
+          "file_attachments_keep_existing_v1",
+          "ui_pane_widget_v1",
+          "reload_plugins_refuse_if_busy_v1",
+          "get_usage_detached_v1",
+          "lifecycle_idle_v1",
+          "comment_images_v1"
+        ],
+        "analytics_disabled": false,
+        "product_feedback_disabled": false,
+        "served_by_anthropic": true,
+        "uuid": "bdf23ddc-d39e-491e-948d-347c57277860",
+        "sandbox_enabled": false,
+        "memory_paths": {
+          "auto": "C:\\Users\\mleti\\.claude\\projects\\C--Users-mleti-AppData-Local-Temp-claude-tqdm-3eb29181-0011-4b5e-9835-ad4ae63ccfed\\memory\\"
+        },
+        "original_cwd": "C:\\Users\\mleti\\AppData\\Local\\Temp\\claude-tqdm-3eb29181-0011-4b5e-9835-ad4ae63ccfed",
+        "additional_directories": [],
+        "messaging_socket_path": "\\\\.\\pipe\\LOCAL\\cc-msg-7dc74a2d1e33c73d847ba7d25b094774",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "per_turn_effort_active": true,
+        "ultrathink_available": false,
+        "ultrathink_typed_raises": false,
+        "view_mode": "default",
+        "powershell_path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "written_at": "2026-12-03T22:28:42.185Z"
+      },
+      {
+        "type": "assistant",
+        "message": {
+          "model": "claude-sonnet-5-5",
+          "id": "msg_011Chfah1m4f3Va1zy3yfsJK",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "```python\nimport io\nimport logging\nimport sys\n\nimport pytest\n\nfrom tqdm import main\nfrom tqdm._main import cast, posix_pipe, TqdmTypeError, TqdmKeyError\n\n\nclass FakeStdin(io.StringIO):\n    \"\"\"StringIO que também pode ser iterado por linhas.\"\"\"\n\n\n@pytest.fixture\ndef run_main(monkeypatch):\n    \"\"\"Executa main() com argv/stdin simulados e devolve (stdout, stderr).\"\"\"\n    def _run(args, stdin_text=\"\"):\n        out = io.StringIO()\n        err = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\"] + list(args))\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(stdin_text))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        main(fp=err)\n        return out.getvalue(), err.getvalue()\n    return _run\n\n\n@pytest.fixture(autouse=True)\ndef _reset_logging():\n    yield\n    logging.getLogger().setLevel(logging.WARNING)\n\n\n# ---------------- cast ----------------\n\nclass TestCast:\n    def test_bool_true(self):\n        assert cast(\"True\", \"bool\") is True\n\n    def test_bool_empty_is_true(self):\n        assert cast(\"\", \"bool\") is True\n\n    def test_bool_false(self):\n        assert cast(\"False\", \"bool\") is False\n\n    def test_bool_invalid(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"maybe\", \"bool\")\n\n    def test_int(self):\n        assert cast(\"42\", \"int\") == 42\n\n    def test_float(self):\n        assert cast(\"1.5\", \"float\") == 1.5\n\n    def test_str(self):\n        assert cast(\"abc\", \"str\") == \"abc\"\n\n    def test_int_invalid(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"abc\", \"int\")\n\n    def test_or_picks_first_valid(self):\n        assert cast(\"5\", \"int or float\") == 5\n        assert isinstance(cast(\"5\", \"int or float\"), int)\n\n    def test_or_falls_back(self):\n        assert cast(\"5.5\", \"int or float\") == 5.5\n\n    def test_or_all_fail(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"x\", \"int or float\")\n\n    def test_bool_or_int(self):\n        assert cast(\"True\", \"bool or int\") is True\n        assert cast(\"3\", \"bool or int\") == 3\n\n    def test_chr_escape(self):\n        assert cast(\"\\\\n\", \"chr\") == \"\\n\"\n        assert cast(\"\\\\t\", \"chr\") == \"\\t\"\n\n\n# ---------------- posix_pipe ----------------\n\nclass TestPosixPipe:\n    def test_delim_lines(self):\n        fin, fout, calls = io.StringIO(\"a\\nb\\nc\\n\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 4, calls.append)\n        assert fout.getvalue() == \"a\\nb\\nc\\n\"\n        assert sum(calls) == 3\n\n    def test_trailing_without_delim(self):\n        fin, fout, calls = io.StringIO(\"a\\nb\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 256, calls.append)\n        assert fout.getvalue() == \"a\\nb\"\n        assert sum(calls) == 2\n\n    def test_custom_delim(self):\n        fin, fout, calls = io.StringIO(\"a,b,c,\"), io.StringIO(), []\n        posix_pipe(fin, fout, \",\", 2, calls.append)\n        assert fout.getvalue() == \"a,b,c,\"\n        assert sum(calls) == 3\n\n    def test_multichar_delim_across_buffers(self):\n        fin, fout, calls = io.StringIO(\"a||b||c\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"||\", 256, calls.append)\n        assert fout.getvalue() == \"a||b||c\"\n        assert sum(calls) == 3\n\n    def test_no_delim_counts_chars(self):\n        fin, fout, calls = io.StringIO(\"abcdefg\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\", 3, calls.append)\n        assert fout.getvalue() == \"abcdefg\"\n        assert sum(calls) == 7\n        assert calls == [3, 3, 1]\n\n    def test_empty_input(self):\n        fin, fout, calls = io.StringIO(\"\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 4, calls.append)\n        assert fout.getvalue() == \"\"\n        assert calls == []\n\n    def test_fout_without_flush(self):\n        class W:\n            def __init__(self):\n                self.data = \"\"\n\n            def write(self, s):\n                self.data += s\n\n        w = W()\n        posix_pipe(io.StringIO(\"x\\ny\\n\"), w, \"\\n\", 2)\n        assert w.data == \"x\\ny\\n\"\n\n\n# ---------------- main ----------------\n\nclass TestMain:\n    def test_passthrough_lines(self, run_main):\n        out, err = run_main([], \"a\\nb\\nc\\n\")\n        assert out == \"a\\nb\\nc\\n\"\n        assert \"3\" in err\n\n    def test_empty_stdin(self, run_main):\n        out, _ = run_main([], \"\")\n        assert out == \"\"\n\n    def test_version(self, run_main):\n        from tqdm import __version__\n        for flag in (\"-v\", \"--version\"):\n            with pytest.raises(SystemExit) as e:\n                run_main([flag])\n            assert e.value.code == 0\n\n    def test_version_output(self, monkeypatch):\n        from tqdm import __version__\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--version\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit):\n            main(fp=io.StringIO())\n        assert out.getvalue().strip() == __version__\n\n    def test_help(self, monkeypatch):\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--help\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit) as e:\n            main(fp=io.StringIO())\n        assert e.value.code == 0\n        text = out.getvalue()\n        assert \"Usage:\" in text\n        assert \"--desc=<desc>\" in text\n        assert \"--total=<total>\" in text\n        for unsupported in (\"--iterable\", \"--gui=\", \"--out=\", \"--file=\"):\n            assert unsupported not in text\n\n    def test_short_help(self, monkeypatch):\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"-h\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit):\n            main(fp=io.StringIO())\n        assert \"Usage:\" in out.getvalue()\n\n    def test_desc_and_total(self, run_main):\n        out, err = run_main([\"--desc=myjob\", \"--total=3\"], \"a\\nb\\nc\\n\")\n        assert out == \"a\\nb\\nc\\n\"\n        assert \"myjob\" in err\n        assert \"3/3\" in err\n\n    def test_space_separated_option(self, run_main):\n        out, err = run_main([\"--desc\", \"spaced\"], \"a\\n\")\n        assert out == \"a\\n\"\n        assert \"spaced\" in err\n\n    def test_bytes_mode(self, run_main):\n        data = \"x\" * 2048\n        out, err = run_main([\"--bytes=True\", \"--total=2048\"], data)\n        assert out == data\n        assert \"KiB\" in err or \"B\" in err\n        assert \"2.00k\" in err or \"2048\" in err\n\n    def test_bytes_flag_without_value(self, run_main):\n        data = \"hello world\"\n        out, _ = run_main([\"--bytes\"], data)\n        assert out == data\n\n    def test_custom_delim(self, run_main):\n        out, err = run_main([\"--delim=,\", \"--total=3\"], \"a,b,c,\")\n        assert out == \"a,b,c,\"\n        assert \"3/3\" in err\n\n    def test_buf_size(self, run_main):\n        out, _ = run_main([\"--delim=,\", \"--buf_size=2\"], \"aa,bb,cc,\")\n        assert out == \"aa,bb,cc,\"\n\n    def test_log_option_not_passed_to_tqdm(self, run_main):\n        out, _ = run_main([\"--log\", \"DEBUG\"], \"a\\n\")\n        assert out == \"a\\n\"\n\n    def test_unknown_option_raises_and_echoes_stdin(self, monkeypatch):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--bogus=1\"])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"l1\\nl2\\n\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmKeyError):\n            main(fp=err)\n        assert \"Usage\" in err.getvalue()\n        assert out.getvalue() == \"l1\\nl2\\n\"\n\n    def test_invalid_value_raises(self, monkeypatch):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--total=notanumber\"])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"a\\n\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmTypeError):\n            main(fp=err)\n        assert \"Error\" in err.getvalue()\n        assert out.getvalue() == \"a\\n\"\n\n    @pytest.mark.parametrize(\"opt\", [\"--file=x\", \"--gui=True\", \"--out=x\",\n                                     \"--iterable=x\"])\n    def test_unsupported_options_rejected(self, monkeypatch, opt):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", opt])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmKeyError):\n            main(fp=err)\n```\n\nObservações: não executei a suíte neste ambiente, então alguns detalhes (por exemplo, o texto exato da barra em `--bytes`, ou a importação de `TqdmKeyError`/`TqdmTypeError` de `tqdm._main`) podem precisar de ajuste conforme a versão instalada do tqdm."
+            }
+          ],
+          "container": null,
+          "stop_reason": null,
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4832,
+            "cache_read_input_tokens": 649,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4832
+            },
+            "output_tokens": 4,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "input_transformations": [],
+          "diagnostics": null,
+          "context_management": null
+        },
+        "parent_tool_use_id": null,
+        "session_id": "f3782068-80c2-4e6a-a91e-c0189a4b5691",
+        "uuid": "26a9b31e-e5bf-4dea-b43d-8c032159c522",
+        "timestamp": "2026-12-03T22:29:01.083Z",
+        "request_id": "req_011Chfah1dMymrcncuxc8sp3"
+      },
+      {
+        "type": "rate_limit_event",
+        "rate_limit_info": {
+          "status": "allowed",
+          "resetsAt": 1796338800,
+          "rateLimitType": "five_hour",
+          "overageStatus": "rejected",
+          "overageDisabledReason": "org_level_disabled",
+          "isUsingOverage": false,
+          "unifiedWindows": {
+            "five_hour": {
+              "utilization": 0.9,
+              "resetsAt": 1796338800,
+              "status": "allowed"
+            },
+            "seven_day": {
+              "utilization": 0.15,
+              "resetsAt": 1796626800,
+              "status": "allowed"
+            }
+          }
+        },
+        "uuid": "1bbeb8ed-fe31-4bfb-8da1-6e0af53d50a7",
+        "session_id": "f3782068-80c2-4e6a-a91e-c0189a4b5691",
+        "written_at": "2026-12-03T22:29:01.098Z"
+      },
+      {
+        "duration_api_ms": 18883,
+        "stop_reason": "end_turn",
+        "session_id": "f3782068-80c2-4e6a-a91e-c0189a4b5691",
+        "total_cost_usd": 0.055906899999999995,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4832,
+          "cache_read_input_tokens": 649,
+          "output_tokens": 3651,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4832,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3651,
+              "cache_read_input_tokens": 649,
+              "cache_creation_input_tokens": 4832,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4832
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3651,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 4832,
+            "webSearchRequests": 0,
+            "costUSD": 0.055906899999999995,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4832,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 1,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "```python\nimport io\nimport logging\nimport sys\n\nimport pytest\n\nfrom tqdm import main\nfrom tqdm._main import cast, posix_pipe, TqdmTypeError, TqdmKeyError\n\n\nclass FakeStdin(io.StringIO):\n    \"\"\"StringIO que também pode ser iterado por linhas.\"\"\"\n\n\n@pytest.fixture\ndef run_main(monkeypatch):\n    \"\"\"Executa main() com argv/stdin simulados e devolve (stdout, stderr).\"\"\"\n    def _run(args, stdin_text=\"\"):\n        out = io.StringIO()\n        err = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\"] + list(args))\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(stdin_text))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        main(fp=err)\n        return out.getvalue(), err.getvalue()\n    return _run\n\n\n@pytest.fixture(autouse=True)\ndef _reset_logging():\n    yield\n    logging.getLogger().setLevel(logging.WARNING)\n\n\n# ---------------- cast ----------------\n\nclass TestCast:\n    def test_bool_true(self):\n        assert cast(\"True\", \"bool\") is True\n\n    def test_bool_empty_is_true(self):\n        assert cast(\"\", \"bool\") is True\n\n    def test_bool_false(self):\n        assert cast(\"False\", \"bool\") is False\n\n    def test_bool_invalid(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"maybe\", \"bool\")\n\n    def test_int(self):\n        assert cast(\"42\", \"int\") == 42\n\n    def test_float(self):\n        assert cast(\"1.5\", \"float\") == 1.5\n\n    def test_str(self):\n        assert cast(\"abc\", \"str\") == \"abc\"\n\n    def test_int_invalid(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"abc\", \"int\")\n\n    def test_or_picks_first_valid(self):\n        assert cast(\"5\", \"int or float\") == 5\n        assert isinstance(cast(\"5\", \"int or float\"), int)\n\n    def test_or_falls_back(self):\n        assert cast(\"5.5\", \"int or float\") == 5.5\n\n    def test_or_all_fail(self):\n        with pytest.raises(TqdmTypeError):\n            cast(\"x\", \"int or float\")\n\n    def test_bool_or_int(self):\n        assert cast(\"True\", \"bool or int\") is True\n        assert cast(\"3\", \"bool or int\") == 3\n\n    def test_chr_escape(self):\n        assert cast(\"\\\\n\", \"chr\") == \"\\n\"\n        assert cast(\"\\\\t\", \"chr\") == \"\\t\"\n\n\n# ---------------- posix_pipe ----------------\n\nclass TestPosixPipe:\n    def test_delim_lines(self):\n        fin, fout, calls = io.StringIO(\"a\\nb\\nc\\n\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 4, calls.append)\n        assert fout.getvalue() == \"a\\nb\\nc\\n\"\n        assert sum(calls) == 3\n\n    def test_trailing_without_delim(self):\n        fin, fout, calls = io.StringIO(\"a\\nb\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 256, calls.append)\n        assert fout.getvalue() == \"a\\nb\"\n        assert sum(calls) == 2\n\n    def test_custom_delim(self):\n        fin, fout, calls = io.StringIO(\"a,b,c,\"), io.StringIO(), []\n        posix_pipe(fin, fout, \",\", 2, calls.append)\n        assert fout.getvalue() == \"a,b,c,\"\n        assert sum(calls) == 3\n\n    def test_multichar_delim_across_buffers(self):\n        fin, fout, calls = io.StringIO(\"a||b||c\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"||\", 256, calls.append)\n        assert fout.getvalue() == \"a||b||c\"\n        assert sum(calls) == 3\n\n    def test_no_delim_counts_chars(self):\n        fin, fout, calls = io.StringIO(\"abcdefg\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\", 3, calls.append)\n        assert fout.getvalue() == \"abcdefg\"\n        assert sum(calls) == 7\n        assert calls == [3, 3, 1]\n\n    def test_empty_input(self):\n        fin, fout, calls = io.StringIO(\"\"), io.StringIO(), []\n        posix_pipe(fin, fout, \"\\n\", 4, calls.append)\n        assert fout.getvalue() == \"\"\n        assert calls == []\n\n    def test_fout_without_flush(self):\n        class W:\n            def __init__(self):\n                self.data = \"\"\n\n            def write(self, s):\n                self.data += s\n\n        w = W()\n        posix_pipe(io.StringIO(\"x\\ny\\n\"), w, \"\\n\", 2)\n        assert w.data == \"x\\ny\\n\"\n\n\n# ---------------- main ----------------\n\nclass TestMain:\n    def test_passthrough_lines(self, run_main):\n        out, err = run_main([], \"a\\nb\\nc\\n\")\n        assert out == \"a\\nb\\nc\\n\"\n        assert \"3\" in err\n\n    def test_empty_stdin(self, run_main):\n        out, _ = run_main([], \"\")\n        assert out == \"\"\n\n    def test_version(self, run_main):\n        from tqdm import __version__\n        for flag in (\"-v\", \"--version\"):\n            with pytest.raises(SystemExit) as e:\n                run_main([flag])\n            assert e.value.code == 0\n\n    def test_version_output(self, monkeypatch):\n        from tqdm import __version__\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--version\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit):\n            main(fp=io.StringIO())\n        assert out.getvalue().strip() == __version__\n\n    def test_help(self, monkeypatch):\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--help\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit) as e:\n            main(fp=io.StringIO())\n        assert e.value.code == 0\n        text = out.getvalue()\n        assert \"Usage:\" in text\n        assert \"--desc=<desc>\" in text\n        assert \"--total=<total>\" in text\n        for unsupported in (\"--iterable\", \"--gui=\", \"--out=\", \"--file=\"):\n            assert unsupported not in text\n\n    def test_short_help(self, monkeypatch):\n        out = io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"-h\"])\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(SystemExit):\n            main(fp=io.StringIO())\n        assert \"Usage:\" in out.getvalue()\n\n    def test_desc_and_total(self, run_main):\n        out, err = run_main([\"--desc=myjob\", \"--total=3\"], \"a\\nb\\nc\\n\")\n        assert out == \"a\\nb\\nc\\n\"\n        assert \"myjob\" in err\n        assert \"3/3\" in err\n\n    def test_space_separated_option(self, run_main):\n        out, err = run_main([\"--desc\", \"spaced\"], \"a\\n\")\n        assert out == \"a\\n\"\n        assert \"spaced\" in err\n\n    def test_bytes_mode(self, run_main):\n        data = \"x\" * 2048\n        out, err = run_main([\"--bytes=True\", \"--total=2048\"], data)\n        assert out == data\n        assert \"KiB\" in err or \"B\" in err\n        assert \"2.00k\" in err or \"2048\" in err\n\n    def test_bytes_flag_without_value(self, run_main):\n        data = \"hello world\"\n        out, _ = run_main([\"--bytes\"], data)\n        assert out == data\n\n    def test_custom_delim(self, run_main):\n        out, err = run_main([\"--delim=,\", \"--total=3\"], \"a,b,c,\")\n        assert out == \"a,b,c,\"\n        assert \"3/3\" in err\n\n    def test_buf_size(self, run_main):\n        out, _ = run_main([\"--delim=,\", \"--buf_size=2\"], \"aa,bb,cc,\")\n        assert out == \"aa,bb,cc,\"\n\n    def test_log_option_not_passed_to_tqdm(self, run_main):\n        out, _ = run_main([\"--log\", \"DEBUG\"], \"a\\n\")\n        assert out == \"a\\n\"\n\n    def test_unknown_option_raises_and_echoes_stdin(self, monkeypatch):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--bogus=1\"])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"l1\\nl2\\n\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmKeyError):\n            main(fp=err)\n        assert \"Usage\" in err.getvalue()\n        assert out.getvalue() == \"l1\\nl2\\n\"\n\n    def test_invalid_value_raises(self, monkeypatch):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", \"--total=notanumber\"])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"a\\n\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmTypeError):\n            main(fp=err)\n        assert \"Error\" in err.getvalue()\n        assert out.getvalue() == \"a\\n\"\n\n    @pytest.mark.parametrize(\"opt\", [\"--file=x\", \"--gui=True\", \"--out=x\",\n                                     \"--iterable=x\"])\n    def test_unsupported_options_rejected(self, monkeypatch, opt):\n        out, err = io.StringIO(), io.StringIO()\n        monkeypatch.setattr(sys, \"argv\", [\"tqdm\", opt])\n        monkeypatch.setattr(sys, \"stdin\", FakeStdin(\"\"))\n        monkeypatch.setattr(sys, \"stdout\", out)\n        with pytest.raises(TqdmKeyError):\n            main(fp=err)\n```\n\nObservações: não executei a suíte neste ambiente, então alguns detalhes (por exemplo, o texto exato da barra em `--bytes`, ou a importação de `TqdmKeyError`/`TqdmTypeError` de `tqdm._main`) podem precisar de ajuste conforme a versão instalada do tqdm.",
+        "ttft_ms": 18966,
+        "type": "result",
+        "duration_ms": 18991,
+        "uuid": "1c5682a2-913d-4cd2-92ec-45667feb4821",
+        "ttft_stream_ms": 1228,
+        "time_to_request_ms": 107,
+        "first_content_frame_ms": 1228,
+        "queued_turn_count": 0,
+        "result_index": 0,
+        "model_usage_since_last_result": {
+          "claude-sonnet-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3651,
+            "cacheReadInputTokens": 649,
+            "cacheCreationInputTokens": 4832,
+            "webSearchRequests": 0,
+            "costUSD": 0.055906899999999995,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4832,
+            "canonicalModel": "claude-sonnet-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "credential_expires_at": "2027-01-01T15:40:40.450Z",
+        "written_at": "2026-12-03T22:29:01.110Z"
+      }
+    ],
+    "turno_completo": true,
+    "sem_uso_de_ferramentas": true,
+    "autenticacao_por_assinatura": true,
+    "versao_claude_code": "2.1.336 (Claude Code)",
+    "argumentos": "-p --model claude-sonnet-5-5 --effort low --tools \"\" --strict-mcp-config --setting-sources project --disable-slash-commands --no-session-persistence --output-format stream-json --verbose"
+  },
+  "extracao": "extraida"
+}

@@ -1,0 +1,20 @@
+Commit: d877c1dfb4739852105f7b967a8fceb869ac5042
+Suíte SHA-256: 958b5fc1588c38bb72115120301d077e53347aa3f0a9ce13cfc804e7d497e77e
+.........FF................                                              [100%]
+=================================== FAILURES ===================================
+_________________________ test_update_prints_progress __________________________
+test_gerado.py:82: in test_update_prints_progress
+    assert ' 30%' in last_msg(buf)
+E   AssertionError: assert ' 30%' in '30%|###       | 3/10 [00:00<00:00, 1572864.00it/s]'
+E    +  where '30%|###       | 3/10 [00:00<00:00, 1572864.00it/s]' = last_msg(<_io.StringIO object at 0x7fb586d18f70>)
+_____________________________ test_ascii_bar_half ______________________________
+test_gerado.py:89: in test_ascii_bar_half
+    assert ' 50%|#####' in msg
+E   AssertionError: assert ' 50%|#####' in '50%|#####     | 5/10 [00:00<00:00, 2330168.89it/s]'
+--------------- generated xml file: /tmp/tmpqkscc3ze/pytest.xml ----------------
+=========================== short test summary info ============================
+FAILED test_gerado.py::test_update_prints_progress - AssertionError: assert '...
+FAILED test_gerado.py::test_ascii_bar_half - AssertionError: assert ' 50%|###...
+2 failed, 25 passed in 0.09s
+
+Código de saída: 1
